@@ -1,3 +1,4 @@
+import { fixupPluginRules } from '@eslint/compat';
 import js from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import filenameExportPlugin from 'eslint-plugin-filename-export';
@@ -22,7 +23,7 @@ const jsLintConfig = [
         plugins: {
             prettier: prettierPlugin,
             'no-null': noNullPlugin,
-            'filename-export': filenameExportPlugin,
+            'filename-export': fixupPluginRules(filenameExportPlugin),
         },
         languageOptions: {
             ecmaVersion: 2023,
