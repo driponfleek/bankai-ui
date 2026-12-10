@@ -1,0 +1,1 @@
+import{j as t}from"./jsx-runtime-DqLzWE3d.js";import{L as e}from"./List-CDkUsP2O.js";import{g as r}from"./iframe-YZHgPysV.js";const i=o=>{const s=r("color-token-palette-list");return t.jsx(e,{...o,contextCls:s})};i.__docgenInfo={description:"",methods:[],displayName:"ColorTokenTileList"};export{i as C};

@@ -1,1 +1,0 @@
-import{g as o}from"./localeUtils-Dl9114zN.js";import{g as s}from"./storiesConfigUtils-BVjbPjYX.js";const t="0.1.0",n={version:t},e="0.1.0",T={version:e},E=s(o("stories.components.formElements.categoryTitle")),a=n,i=T,m={PROTECTED:"PROTECTED",TEXTAREA:"TEXTAREA"};export{m as I,a as P,E as S,i as a};
