@@ -28,6 +28,7 @@
         "pre:build": "rimraf dist/",
         "build": "npm run pre:build && node ../../../scripts/build/build-packages.js"
     },
+    "sideEffects": false,
     "type": "module",
     "version": "0.1.0"
 }
