@@ -13,6 +13,7 @@ const config = {
         '@storybook/addon-links',
         '@storybook/addon-a11y',
         '@storybook/addon-docs',
+        '@storybook-community/storybook-dark-mode',
         // getAbsolutePath('@storybook/addon-links'),
         // getAbsolutePath('@storybook/addon-a11y'),
         // getAbsolutePath("storybook-dark-mode"),
