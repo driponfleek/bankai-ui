@@ -1,0 +1,11 @@
+import{j as o,a as m}from"./iframe-H3ocWOPp.js";import{S as d,a as l}from"./storyConst-CtpaaegC.js";import{C as c}from"./CompImportAndUsage-B1vrwAfu.js";import{d as s}from"./menuMocks-BoXOegGn.js";import{S as n,g as p}from"./localeUtils-BZvZwt2h.js";import{S as f}from"./SectionTitle-DUWh5Yct.js";import{C as u}from"./ComponentPreview-JtH2-Pq3.js";import{D as i}from"./Dropdown-D2wbyfys.js";import{S}from"./StoryLayout-lKVn4BmE.js";import{c as x,i as w,a as D}from"./sharedArgs-DFReBjT8.js";import"./preload-helper-D9Z9MdNV.js";import"./storiesConfigUtils-Blfv52A5.js";import"./CodeBlock-CFcRs_kF.js";import"./clipboardUtils-DU0Y7-h4.js";import"./extends-V8a3TPL4.js";import"./Button-3nkzA97W.js";import"./BankaiSpinner-DzT7vLIk.js";import"./shared-D86B7IjC.js";import"./Paragraph-0m3OXELy.js";import"./extantPropsUtils-B0y0GyKk.js";import"./SelectIcon-C3hytNOh.js";import"./useDropdownToggle-C9p9YsVt.js";import"./useMergedRefs-BNMStm8c.js";import"./BankaiChevronDown-B8PdwH-n.js";import"./PickerCaret-I9QemEh6.js";import"./useAutoFocus-BRyt_hp6.js";import"./Localization-C8NJ0z0U.js";import"./argTypesUtils-By8Yfhfe.js";const g=()=>{const r=JSON.stringify([s[0],s[1]],void 0,4),e="import { Dropdown } from '@driponfleek/bankai-ui-form-elements-rw';",a=`const menuOps = ${r}
+
+<Dropdown
+    data={menuOps}
+    dataKey="id"
+    textField="text"
+/>`;return o.jsxs(n,{children:[o.jsx(f,{children:p("titles.implementation")}),o.jsx(n,{children:o.jsx(c,{importCodeStr:e,usageCodeStr:a,shouldShowUsageCopy:!1})})]})},y=r=>o.jsx(n,{children:o.jsx(u,{shouldCheckA11Y:!0,children:o.jsx(i,{...r})})}),h=r=>{const e=m("dropdown");return o.jsxs(S,{contextCls:e,pkgVer:l.version,title:p("stories.components.formElements.dropdown.title"),subTitle:d,children:[o.jsx(y,{...r}),o.jsx(g,{})]})},C={...x,dataKey:"id",placeholder:"Please select one...",textField:"text",shouldAutoFocus:!1,hasError:!1,isBusy:!1,isDefaultOpen:!1,isDisabled:!1,isReadOnly:!1,shouldDropUp:!1,data:s},j={...D,...w},X={title:"Components/Form Elements",component:i,argTypes:j,args:C},t={name:"Dropdown",render:h,component:i},Z=["Dropdown"];t.parameters={...t.parameters,docs:{...t.parameters?.docs,source:{originalSource:`{
+    name: 'Dropdown',
+    render: StoryDropdown,
+    component: BankaiDropdown,
+}`,...t.parameters?.docs?.source}}};export{t as Dropdown,Z as __namedExportsOrder,X as default};
