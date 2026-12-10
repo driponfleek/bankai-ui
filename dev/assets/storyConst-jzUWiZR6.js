@@ -1,0 +1,1 @@
+import{g as o}from"./localeUtils-DWAFYLJ2.js";import{g as t}from"./storiesConfigUtils-BtCaWv7W.js";const s="0.1.0",e={version:s},a=t(o("stories.components.loading.categoryTitle")),c=e;export{c as P,a as S};
