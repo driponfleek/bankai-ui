@@ -4,7 +4,7 @@ import {
     convertColorToHex,
     fixHexMissingHash,
 } from '@driponfleek/bankai-lib-color-utils';
-import { debounce } from '@driponfleek/bankai-lib-helper-utils';
+import { useDebouncedCallback } from '@driponfleek/bankai-lib-react-hooks';
 import TextInput from './TextInput';
 import ColorPicker from './ColorPicker';
 import ColorPickerInputTrigger from './components/color-picker/ColorPickerInputTrigger';
@@ -20,6 +20,10 @@ import {
 
 // Styles
 import './styles/color-picker-input.scss';
+
+const renderDefaultColorPicker = (pickerProps) => (
+    <ColorPicker {...pickerProps} />
+);
 
 /**
  * @param {Object} props
@@ -52,7 +56,7 @@ const ColorPickerInput = (props) => {
         // triggerProps = {},
         onChange = ColorPickerInput.onChange,
         onChangeComplete = ColorPickerInput.onChangeComplete,
-        renderColorPicker = ColorPicker,
+        renderColorPicker = renderDefaultColorPicker,
         renderTriggerContent,
     } = props;
     const [shouldShowPicker, setShouldShowPicker] = useState(false);
@@ -99,9 +103,10 @@ const ColorPickerInput = (props) => {
         };
     }, [handleKeyDown, handleMouseUp]);
 
-    const handleChangeComplete = debounce((newColor) => {
-        onChangeComplete(newColor);
-    }, changeCompleteThreshold);
+    const handleChangeComplete = useDebouncedCallback(
+        onChangeComplete,
+        changeCompleteThreshold,
+    );
     const handleChange = (newColor) => {
         const fixedColor = fixHexMissingHash(newColor);
         onChange(fixedColor);

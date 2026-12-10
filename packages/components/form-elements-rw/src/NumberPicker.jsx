@@ -1,5 +1,5 @@
 import cx from 'classnames';
-import { debounce } from '@driponfleek/bankai-lib-helper-utils';
+import { useDebouncedCallback } from '@driponfleek/bankai-lib-react-hooks';
 import RWNumberPicker from 'react-widgets/NumberPicker';
 import IncrementIcon from './components/number-picker/IncrementIcon';
 import DecrementIcon from './components/number-picker/DecrementIcon';
@@ -83,9 +83,7 @@ const NumberPicker = (props) => {
     const decrementIcon = renderDecrementIcon({
         baseCls,
     });
-    const handleChangeComplete = debounce((params) => {
-        onChangeComplete(params);
-    }, 300);
+    const handleChangeComplete = useDebouncedCallback(onChangeComplete, 300);
     const handleChange = (newValue) => {
         const { name, value } = props;
 
