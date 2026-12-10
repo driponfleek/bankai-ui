@@ -1,2 +1,0 @@
-import{j as e}from"./jsx-runtime-ByIDvjii.js";import{g as a,a as s}from"./localeUtils-DtsU2eKj.js";const p=t=>{const{pkgVer:o}=t,r=o!==void 0?`${a("shared.version")} ${o}`:void 0;return e.jsx(s,{...t,pkgVerAltText:r})};p.__docgenInfo={description:`@param {Object} props
-@param {string} [props.pkgVer] - Package version string; used to auto-generate pkgVerAltText`,methods:[],displayName:"StoryLayout"};export{p as S};

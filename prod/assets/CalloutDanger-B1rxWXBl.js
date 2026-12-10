@@ -1,2 +1,0 @@
-import{j as a}from"./jsx-runtime-ByIDvjii.js";import{c as e}from"./localeUtils-DtsU2eKj.js";import{C as r}from"./Callout-C9xL9MPx.js";const n=t=>{const{contextCls:o,...s}=t;return a.jsx(r,{...s,contextCls:e("bankai-callout--danger",o)})};n.__docgenInfo={description:`@param {Object} props
-@param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element`,methods:[],displayName:"CalloutDanger"};export{n as C};
