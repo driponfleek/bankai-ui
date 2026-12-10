@@ -7,7 +7,7 @@
         "@driponfleek/bankai-ui-icons": "^0.1.0",
         "@driponfleek/bankai-ui-loading": "^0.1.0",
         "@driponfleek/bankai-ui-typography": "^0.1.0",
-        "react-modal": "3.16.1",
+        "react-modal": "3.16.3",
         "uuid": "9.0.1"
     },
     "description": "Bankai modals",
@@ -16,7 +16,7 @@
     },
     "exports": {
         ".": {
-            "storybook-dev":"./index.js",
+            "storybook-dev": "./index.js",
             "default": "./dist/bankai-ui-modals.js"
         },
         "./package.json": "./package.json"
