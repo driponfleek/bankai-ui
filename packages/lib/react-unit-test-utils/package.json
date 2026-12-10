@@ -1,11 +1,8 @@
 {
     "author": "dyearwood@envisionedprototype.com",
     "dependencies": {
-        "@testing-library/react": "14.1.0",
+        "@testing-library/react": "16.3.3",
         "@testing-library/user-event": "14.5.1"
-    },
-    "devDependencies": {
-
     },
     "description": "Bankai UI library of helper utilities for unit testing applications with React framework",
     "license": "MIT",
