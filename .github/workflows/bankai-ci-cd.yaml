@@ -40,8 +40,6 @@ jobs:
         cache: 'npm'
     - name: Install, Validate & Build
       run: |
-        npm config set save-exact true
-        npm config set legacy-peer-deps true
         npm ci
         npm run lint:js
         npm run lint:scss
@@ -51,8 +49,7 @@ jobs:
     - name: publish-snapshot
       if: steps.vars.outputs.branch == 'main' && (github.event.inputs.type == '' || github.event.inputs.type == 'snapshot')
       run: |
-        echo "@driponfleek:registry=https://npm.pkg.github.com/driponfleek" > ./.npmrc
-        echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ./.npmrc
+        echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ~/.npmrc
         npm run publish-snapshot -- --no-verify-access --preid alpha.${{ github.run_number }}
 
     - name: publish-release
@@ -60,8 +57,7 @@ jobs:
       run: |
         git config --global user.name 'github-actions[bot]'
         git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-        echo "@driponfleek:registry=https://npm.pkg.github.com/driponfleek" > ./.npmrc
-        echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ./.npmrc
+        echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ~/.npmrc
         npm run publish-release
     - name: Deploy to Github Pages
       if: steps.vars.outputs.branch == 'main' || steps.vars.outputs.branch == 'develop'
