@@ -1,0 +1,35 @@
+{
+    "author": "dyearwood@envisionedprototype.com",
+    "dependencies": {
+        "lodash.debounce": "4.0.8"
+    },
+    "devDependencies": {
+        "@driponfleek/bankai-lib-react-unit-test-utils": "^0.1.0"
+    },
+    "description": "Bankai React hooks",
+    "exports": {
+        ".": {
+            "storybook-dev":"./index.js",
+            "default": "./dist/bankai-lib-react-hooks.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "license": "MIT",
+    "name": "@driponfleek/bankai-lib-react-hooks",
+    "peerDependencies": {
+        "react": "18"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com/driponfleek"
+    },
+    "repository": {
+        "directory": "packages/lib/react-hooks",
+        "type": "git",
+        "url": "ssh://git@github.com:driponfleek/bankai-ui.git"
+    },
+    "scripts": {
+        "pre:build": "rimraf dist/",
+        "build": "npm run pre:build && node ../../../scripts/build/build-packages.js"
+    },
+    "version": "0.1.0"
+}
