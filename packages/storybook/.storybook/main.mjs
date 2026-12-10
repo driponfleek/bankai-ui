@@ -57,6 +57,20 @@ const config = {
     typescript: {
         reactDocgen: 'react-docgen-typescript',
     },
+    storySorts: [
+        {
+            method: 'alphabetical',
+            order: [
+                'Foundation',
+                ['Guiding Principles', 'Accessibility'],
+                'Components',
+                'Developers',
+                'Designers',
+                'Everyone',
+                '*',
+            ],
+        },
+    ],
 };
 
 export default config;

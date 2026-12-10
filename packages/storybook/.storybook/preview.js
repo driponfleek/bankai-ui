@@ -23,18 +23,6 @@ const preview = {
         },
         options: {
             showPanel: true,
-            storySort: {
-                method: 'alphabetical',
-                order: [
-                    'Foundation',
-                    ['Guiding Principles', 'Accessibility'],
-                    'Components',
-                    'Developers',
-                    'Designers',
-                    'Everyone',
-                    '*',
-                ],
-            },
         },
         darkMode: {
             classTarget: 'html',
