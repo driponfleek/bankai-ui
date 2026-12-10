@@ -1,0 +1,2 @@
+import{j as e}from"./jsx-runtime-ByIDvjii.js";import{c as a}from"./localeUtils-DtsU2eKj.js";import{g as n}from"./iframe-SMsGAHaF.js";import{a as m}from"./BannerInfo-C6AHZ5Y-.js";import{B as p}from"./BankaiCircleInfo-n-fEGu_c.js";const i=o=>{const{contextCls:r,...s}=o,t=`${n("banner")} ${n("banner-info")}`;return e.jsx(m,{...s,contextCls:a(t,r),renderIcon:p})};i.__docgenInfo={description:`@param {Object} props
+@param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element`,methods:[],displayName:"BannerInfo"};export{i as B};
