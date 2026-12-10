@@ -1,1 +1,0 @@
-import{j as r}from"./jsx-runtime-FfjNYAq_.js";import{H as n,c}from"./localeUtils-jyrfXGlK.js";import{S as i}from"./iframe-DAeFqsRO.js";const S=t=>{const{contextCls:s,...o}=t,e=`${i}section-title`;return r.jsx(n,{contextCls:c(e,s),...o})};export{S};
