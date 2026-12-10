@@ -1,0 +1,66 @@
+{
+  "components": {
+    "components-buttons-menu-button": {
+      "id": "components-buttons-menu-button",
+      "name": "BankaiMenuButtonSecondary",
+      "path": "./stories/components/buttons/MenuButtonSecondary.stories.js",
+      "stories": {
+        "components-buttons-menu-button--menu-button": {
+          "id": "components-buttons-menu-button--menu-button",
+          "name": "Default",
+          "snippet": "import { MenuButton as BankaiMenuButton } from '@driponfleek/bankai-ui-buttons';\n\nconst MenuButton = () => <BankaiMenuButton />;",
+          "template": [
+            "import { MenuButton as BankaiMenuButton } from '@driponfleek/bankai-ui-buttons';\n\nconst MenuButton = () => <BankaiMenuButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-buttons-menu-button--menu-button-primary": {
+          "id": "components-buttons-menu-button--menu-button-primary",
+          "name": "Primary",
+          "snippet": "import { MenuButtonPrimary as BankaiMenuButtonPrimary } from '@driponfleek/bankai-ui-buttons';\n\nconst MenuButtonPrimary = () => <BankaiMenuButtonPrimary />;",
+          "template": [
+            "import { MenuButtonPrimary as BankaiMenuButtonPrimary } from '@driponfleek/bankai-ui-buttons';\n\nconst MenuButtonPrimary = () => <BankaiMenuButtonPrimary",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-buttons-menu-button--menu-button-secondary": {
+          "id": "components-buttons-menu-button--menu-button-secondary",
+          "name": "Secondary",
+          "snippet": "import { MenuButtonSecondary as BankaiMenuButtonSecondary } from '@driponfleek/bankai-ui-buttons';\n\nconst MenuButtonSecondary = () => <BankaiMenuButtonSecondary />;",
+          "template": [
+            "import { MenuButtonSecondary as BankaiMenuButtonSecondary } from '@driponfleek/bankai-ui-buttons';\n\nconst MenuButtonSecondary = () => <BankaiMenuButtonSecondary",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

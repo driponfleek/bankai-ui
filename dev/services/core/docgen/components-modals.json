@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-modals": {
+      "id": "components-modals",
+      "path": "./stories/components/modals/StatusModal.stories.js",
+      "name": "BankaiStatusModal",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiStatusModal\" component.\nstories/components/modals/StatusModal.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/modals/StatusModal.stories.js:\nimport { StatusModal as BankaiStatusModal } from '@driponfleek/bankai-ui-modals';\nimport StoryStatusModal from './StoryStatusModal';\nimport { argTypes, args } from './args/statusModalArgs';\n\nexport default {\n    title: 'Components/Modals',\n    component: BankaiStatusModal,\n    argTypes,\n    args,\n};\n\nexport const StatusModals = {\n    name: 'Status Modal',\n    render: StoryStatusModal,\n    component: BankaiStatusModal,\n};\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "components": {
+    "components-accordions": {
+      "id": "components-accordions",
+      "name": "BankaiAccordion",
+      "path": "./stories/components/accordions/Accordion.stories.js",
+      "import": "import { Accordion as BankaiAccordion } from '@driponfleek/bankai-ui-accordions';",
+      "stories": {
+        "components-accordions--accordion": {
+          "id": "components-accordions--accordion",
+          "name": "Accordion",
+          "snippet": "const Accordion = () => (\n  <BankaiAccordion\n    contextCls=\"\"\n    headingLvl={2}\n    shouldAllowMultipleExpanded={false}\n    shouldAllowZeroExpanded\n  />\n);",
+          "template": [
+            "const Accordion = () => (\n  <BankaiAccordion",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldAllowMultipleExpanded",
+              "text": "\n    shouldAllowMultipleExpanded={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldAllowZeroExpanded",
+              "text": "\n    shouldAllowZeroExpanded",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "headingLvl",
+                "shouldAllowMultipleExpanded",
+                "shouldAllowZeroExpanded"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

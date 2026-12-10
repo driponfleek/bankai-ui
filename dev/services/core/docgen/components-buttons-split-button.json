@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-buttons-split-button": {
+      "id": "components-buttons-split-button",
+      "path": "./stories/components/buttons/SplitButtonSecondary.stories.js",
+      "name": "BankaiSplitButtonSecondary",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiSplitButtonSecondary\" component.\nstories/components/buttons/SplitButtonSecondary.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/buttons/SplitButtonSecondary.stories.js:\nimport { SplitButtonSecondary as BankaiSplitButtonSecondary } from '@driponfleek/bankai-ui-buttons';\nimport StorySplitButtonSecondary from './StorySplitButtonSecondary';\nimport { args, argTypes } from './args/splitButtonArgs';\n\nexport default {\n    title: 'Components/Buttons/Split Button',\n    component: BankaiSplitButtonSecondary,\n    args,\n    argTypes,\n};\n\nexport const SplitButtonSecondary = {\n    name: 'Secondary',\n    render: StorySplitButtonSecondary,\n};\n"
+      }
+    }
+  }
+}

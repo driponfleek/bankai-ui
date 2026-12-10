@@ -1,0 +1,44 @@
+{
+  "components": {
+    "developers-best-practices": {
+      "id": "developers-best-practices",
+      "name": "BestPractices",
+      "path": "./stories/developers/best-practice/BestPractices.stories.js",
+      "stories": {
+        "developers-best-practices--css-best-practices": {
+          "id": "developers-best-practices--css-best-practices",
+          "name": "CSS Best Practices",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "developers-best-practices--folder-and-file-best-practices": {
+          "id": "developers-best-practices--folder-and-file-best-practices",
+          "name": "Folder & File Best Practices",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "developers-best-practices--js-best-practices": {
+          "id": "developers-best-practices--js-best-practices",
+          "name": "JavaScript Best Practices",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "developers-best-practices--react-best-practices": {
+          "id": "developers-best-practices--react-best-practices",
+          "name": "React Best Practices",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

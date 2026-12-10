@@ -1,0 +1,66 @@
+{
+  "components": {
+    "components-buttons-split-button": {
+      "id": "components-buttons-split-button",
+      "name": "BankaiSplitButtonSecondary",
+      "path": "./stories/components/buttons/SplitButtonSecondary.stories.js",
+      "stories": {
+        "components-buttons-split-button--split-button": {
+          "id": "components-buttons-split-button--split-button",
+          "name": "Default",
+          "snippet": "import { SplitButton as BankaiSplitButton } from '@driponfleek/bankai-ui-buttons';\n\nconst SplitButton = () => <BankaiSplitButton />;",
+          "template": [
+            "import { SplitButton as BankaiSplitButton } from '@driponfleek/bankai-ui-buttons';\n\nconst SplitButton = () => <BankaiSplitButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-buttons-split-button--split-button-primary": {
+          "id": "components-buttons-split-button--split-button-primary",
+          "name": "Primary",
+          "snippet": "import { SplitButtonPrimary as BankaiSplitButtonPrimary } from '@driponfleek/bankai-ui-buttons';\n\nconst SplitButtonPrimary = () => <BankaiSplitButtonPrimary />;",
+          "template": [
+            "import { SplitButtonPrimary as BankaiSplitButtonPrimary } from '@driponfleek/bankai-ui-buttons';\n\nconst SplitButtonPrimary = () => <BankaiSplitButtonPrimary",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-buttons-split-button--split-button-secondary": {
+          "id": "components-buttons-split-button--split-button-secondary",
+          "name": "Secondary",
+          "snippet": "import { SplitButtonSecondary as BankaiSplitButtonSecondary } from '@driponfleek/bankai-ui-buttons';\n\nconst SplitButtonSecondary = () => <BankaiSplitButtonSecondary />;",
+          "template": [
+            "import { SplitButtonSecondary as BankaiSplitButtonSecondary } from '@driponfleek/bankai-ui-buttons';\n\nconst SplitButtonSecondary = () => <BankaiSplitButtonSecondary",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,38 @@
+{
+  "components": {
+    "components-buttons": {
+      "id": "components-buttons",
+      "name": "BankaiLinkButton",
+      "path": "./stories/components/buttons/LinkButton.stories.js",
+      "import": "import { LinkButton as BankaiLinkButton } from '@driponfleek/bankai-ui-buttons';",
+      "stories": {
+        "components-buttons--link-button": {
+          "id": "components-buttons--link-button",
+          "name": "Link Button",
+          "snippet": "const LinkButton = () => <BankaiLinkButton text=\"Link Text\" />;",
+          "template": [
+            "const LinkButton = () => <BankaiLinkButton",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": " text=\"Link Text\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-avatars": {
+      "id": "components-avatars",
+      "path": "./stories/components/avatars/AvatarGroup.stories.js",
+      "name": "BankaiAvatarGroup",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiAvatarGroup\" component.\nstories/components/avatars/AvatarGroup.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/avatars/AvatarGroup.stories.js:\nimport { AvatarGroup as BankaiAvatarGroup } from '@driponfleek/bankai-ui-avatars';\nimport StoryAvatarGroup from './StoryAvatarGroup';\nimport { argTypes, args } from './args/avatarGroupArgs';\n\nexport default {\n    title: 'Components/Avatars',\n    component: BankaiAvatarGroup,\n    argTypes,\n    args,\n};\n\nexport const AvatarGroup = {\n    name: 'Avatar Group',\n    render: StoryAvatarGroup,\n    component: BankaiAvatarGroup,\n};\n"
+      }
+    }
+  }
+}

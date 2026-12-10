@@ -1,0 +1,14 @@
+{
+  "components": {
+    "developers-best-practices": {
+      "id": "developers-best-practices",
+      "path": "./stories/developers/best-practice/BestPractices.stories.js",
+      "name": "BestPractices",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/developers/best-practice/BestPractices.stories.js: (18:0)\n> 18 | export default {\n     | ^\n\n./stories/developers/best-practice/BestPractices.stories.js:\nimport StoryCSSBestPractices from './StoryCSSBestPractices';\nimport StoryFolderAndFileBestPractices from './StoryFolderAndFileBestPractices';\nimport StoryJSBestPractices from './StoryJSBestPractices';\nimport StoryReactBestPractices from './StoryReactBestPractices';\n\nconst parameters = {\n    a11y: {\n        disable: true,\n    },\n    actions: {\n        disable: true,\n    },\n    options: {\n        showPanel: false,\n    },\n};\n\nexport default {\n    title: 'Developers/Best Practices',\n};\n\nexport const CSSBestPractices = {\n    name: 'CSS Best Practices',\n    render: StoryCSSBestPractices,\n    parameters,\n};\n\nexport const FolderAndFileBestPractices = {\n    name: 'Folder & File Best Practices',\n    render: StoryFolderAndFileBestPractices,\n    parameters,\n};\n\nexport const JSBestPractices = {\n    name: 'JavaScript Best Practices',\n    render: StoryJSBestPractices,\n    parameters,\n};\n\nexport const ReactBestPractices = {\n    name: 'React Best Practices',\n    render: StoryReactBestPractices,\n    parameters,\n};\n"
+      }
+    }
+  }
+}

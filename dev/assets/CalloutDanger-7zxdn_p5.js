@@ -1,0 +1,1 @@
+import{j as a}from"./jsx-runtime-FfjNYAq_.js";import{c as r}from"./localeUtils-jyrfXGlK.js";import{C as e}from"./Callout-wd-6z6fC.js";const m=t=>{const{contextCls:s,...o}=t;return a.jsx(e,{...o,contextCls:r("bankai-callout--danger",s)})};export{m as C};

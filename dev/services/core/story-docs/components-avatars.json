@@ -1,0 +1,48 @@
+{
+  "components": {
+    "components-avatars": {
+      "id": "components-avatars",
+      "name": "BankaiAvatarGroup",
+      "path": "./stories/components/avatars/AvatarGroup.stories.js",
+      "stories": {
+        "components-avatars--avatar": {
+          "id": "components-avatars--avatar",
+          "name": "Avatar",
+          "snippet": "import { Avatar as BankaiAvatar } from '@driponfleek/bankai-ui-avatars';\n\nconst Avatar = () => <BankaiAvatar />;",
+          "template": [
+            "import { Avatar as BankaiAvatar } from '@driponfleek/bankai-ui-avatars';\n\nconst Avatar = () => <BankaiAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-avatars--avatar-group": {
+          "id": "components-avatars--avatar-group",
+          "name": "Avatar Group",
+          "snippet": "import { AvatarGroup as BankaiAvatarGroup } from '@driponfleek/bankai-ui-avatars';\n\nconst AvatarGroup = () => <BankaiAvatarGroup />;",
+          "template": [
+            "import { AvatarGroup as BankaiAvatarGroup } from '@driponfleek/bankai-ui-avatars';\n\nconst AvatarGroup = () => <BankaiAvatarGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

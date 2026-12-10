@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-buttons-menu-button": {
+      "id": "components-buttons-menu-button",
+      "path": "./stories/components/buttons/MenuButtonSecondary.stories.js",
+      "name": "BankaiMenuButtonSecondary",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiMenuButtonSecondary\" component.\nstories/components/buttons/MenuButtonSecondary.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/buttons/MenuButtonSecondary.stories.js:\nimport { MenuButtonSecondary as BankaiMenuButtonSecondary } from '@driponfleek/bankai-ui-buttons';\nimport StoryMenuButtonSecondary from './StoryMenuButtonSecondary';\nimport { args, argTypes } from './args/menuButtonArgs';\n\nexport default {\n    title: 'Components/Buttons/Menu Button',\n    component: BankaiMenuButtonSecondary,\n    args,\n    argTypes,\n};\n\nexport const MenuButtonSecondary = {\n    name: 'Secondary',\n    render: StoryMenuButtonSecondary,\n};\n"
+      }
+    }
+  }
+}

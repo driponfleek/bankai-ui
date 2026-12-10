@@ -1,0 +1,289 @@
+{
+  "v": 1,
+  "components": {
+    "foundation": {
+      "id": "foundation",
+      "name": "Foundation",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation.json#/components/foundation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation.json#/components/foundation"
+      }
+    },
+    "foundation-accessibility": {
+      "id": "foundation-accessibility",
+      "name": "Accessibility",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-accessibility.json#/components/foundation-accessibility"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-accessibility.json#/components/foundation-accessibility"
+      }
+    },
+    "foundation-color": {
+      "id": "foundation-color",
+      "name": "Color",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-color.json#/components/foundation-color"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-color.json#/components/foundation-color"
+      }
+    },
+    "foundation-iconography": {
+      "id": "foundation-iconography",
+      "name": "Iconography",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-iconography.json#/components/foundation-iconography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-iconography.json#/components/foundation-iconography"
+      }
+    },
+    "foundation-structure": {
+      "id": "foundation-structure",
+      "name": "Structure",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-structure.json#/components/foundation-structure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-structure.json#/components/foundation-structure"
+      }
+    },
+    "components-accordions": {
+      "id": "components-accordions",
+      "name": "BankaiAccordion",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-accordions.json#/components/components-accordions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-accordions.json#/components/components-accordions"
+      }
+    },
+    "components-avatars": {
+      "id": "components-avatars",
+      "name": "BankaiAvatarGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatars.json#/components/components-avatars"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatars.json#/components/components-avatars"
+      }
+    },
+    "components-badges": {
+      "id": "components-badges",
+      "name": "BankaiBadge",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-badges.json#/components/components-badges"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-badges.json#/components/components-badges"
+      }
+    },
+    "components-buttons": {
+      "id": "components-buttons",
+      "name": "BankaiLinkButton",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-buttons.json#/components/components-buttons"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-buttons.json#/components/components-buttons"
+      }
+    },
+    "components-buttons-button": {
+      "id": "components-buttons-button",
+      "name": "BankaiButtonSecondary",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-buttons-button.json#/components/components-buttons-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-buttons-button.json#/components/components-buttons-button"
+      }
+    },
+    "components-buttons-menu-button": {
+      "id": "components-buttons-menu-button",
+      "name": "BankaiMenuButtonSecondary",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-buttons-menu-button.json#/components/components-buttons-menu-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-buttons-menu-button.json#/components/components-buttons-menu-button"
+      }
+    },
+    "components-buttons-split-button": {
+      "id": "components-buttons-split-button",
+      "name": "BankaiSplitButtonSecondary",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-buttons-split-button.json#/components/components-buttons-split-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-buttons-split-button.json#/components/components-buttons-split-button"
+      }
+    },
+    "components-callouts-banners": {
+      "id": "components-callouts-banners",
+      "name": "BankaiBanner",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-callouts-banners.json#/components/components-callouts-banners"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-callouts-banners.json#/components/components-callouts-banners"
+      }
+    },
+    "components-callouts-callout": {
+      "id": "components-callouts-callout",
+      "name": "BankaiCallout",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-callouts-callout.json#/components/components-callouts-callout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-callouts-callout.json#/components/components-callouts-callout"
+      }
+    },
+    "components-form-elements": {
+      "id": "components-form-elements",
+      "name": "BankaiToggleSwitch",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-form-elements.json#/components/components-form-elements"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-form-elements.json#/components/components-form-elements"
+      }
+    },
+    "components-iconography": {
+      "id": "components-iconography",
+      "name": "Iconography",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-iconography.json#/components/components-iconography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-iconography.json#/components/components-iconography"
+      }
+    },
+    "components-layouts": {
+      "id": "components-layouts",
+      "name": "BankaiTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-layouts.json#/components/components-layouts"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-layouts.json#/components/components-layouts"
+      }
+    },
+    "components-lists": {
+      "id": "components-lists",
+      "name": "BankaiListItem",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lists.json#/components/components-lists"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lists.json#/components/components-lists"
+      }
+    },
+    "components-loading": {
+      "id": "components-loading",
+      "name": "BankaiLoadingState",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-loading.json#/components/components-loading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-loading.json#/components/components-loading"
+      }
+    },
+    "components-modals": {
+      "id": "components-modals",
+      "name": "BankaiStatusModal",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-modals.json#/components/components-modals"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-modals.json#/components/components-modals"
+      }
+    },
+    "components-navigation": {
+      "id": "components-navigation",
+      "name": "BankaiHyperlink",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-navigation.json#/components/components-navigation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-navigation.json#/components/components-navigation"
+      }
+    },
+    "components-notifications": {
+      "id": "components-notifications",
+      "name": "BankaiToaster",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-notifications.json#/components/components-notifications"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-notifications.json#/components/components-notifications"
+      }
+    },
+    "components-tab-views": {
+      "id": "components-tab-views",
+      "name": "BankaiTabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tab-views.json#/components/components-tab-views"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tab-views.json#/components/components-tab-views"
+      }
+    },
+    "components-tooltips": {
+      "id": "components-tooltips",
+      "name": "BankaiTooltip",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tooltips.json#/components/components-tooltips"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tooltips.json#/components/components-tooltips"
+      }
+    },
+    "components-typography": {
+      "id": "components-typography",
+      "name": "BankaiParagraph",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-typography.json#/components/components-typography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-typography.json#/components/components-typography"
+      }
+    },
+    "developers-best-practices": {
+      "id": "developers-best-practices",
+      "name": "BestPractices",
+      "docgen": {
+        "$ref": "../services/core/docgen/developers-best-practices.json#/components/developers-best-practices"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/developers-best-practices.json#/components/developers-best-practices"
+      }
+    },
+    "designers-working-with-color": {
+      "id": "designers-working-with-color",
+      "name": "WorkingWithColor",
+      "docgen": {
+        "$ref": "../services/core/docgen/designers-working-with-color.json#/components/designers-working-with-color"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/designers-working-with-color.json#/components/designers-working-with-color"
+      }
+    },
+    "everyone-design-tokens": {
+      "id": "everyone-design-tokens",
+      "name": "DesignTokens",
+      "docgen": {
+        "$ref": "../services/core/docgen/everyone-design-tokens.json#/components/everyone-design-tokens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/everyone-design-tokens.json#/components/everyone-design-tokens"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

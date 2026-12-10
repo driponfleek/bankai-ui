@@ -1,0 +1,14 @@
+{
+  "components": {
+    "foundation-structure": {
+      "id": "foundation-structure",
+      "path": "./stories/foundation/layout/Layout.stories.js",
+      "name": "Structure",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/foundation/layout/Layout.stories.js: (15:0)\n> 15 | export default {\n     | ^\n\n./stories/foundation/layout/Layout.stories.js:\nimport StoryUILayout from './StoryUILayout';\n\nconst parameters = {\n    a11y: {\n        disable: true,\n    },\n    actions: {\n        disable: true,\n    },\n    options: {\n        showPanel: false,\n    },\n};\n\nexport default {\n    title: 'Foundation/Structure',\n};\n\nexport const ColorPalette = {\n    name: 'Layout',\n    render: StoryUILayout,\n    parameters,\n};\n"
+      }
+    }
+  }
+}

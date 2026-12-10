@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-navigation": {
+      "id": "components-navigation",
+      "path": "./stories/components/nav/Nav.stories.js",
+      "name": "BankaiHyperlink",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiHyperlink\" component.\nstories/components/nav/Nav.stories.js: (4:0)\n> 4 | export default {\n    | ^\n\n./stories/components/nav/Nav.stories.js:\nimport { Hyperlink as BankaiHyperlink } from '@driponfleek/bankai-ui-navigation';\nimport StoryHyperlink from './StoryHyperlink';\n\nexport default {\n    title: 'Components/Navigation',\n    component: BankaiHyperlink,\n    args: {\n        href: 'javascript: void(0)',\n        shouldOpenInNewWindow: false,\n    },\n    argTypes: {\n        href: {\n            control: false,\n        },\n    },\n};\n\nexport const Hyperlink = {\n    name: 'Hyperlink',\n    render: StoryHyperlink,\n    component: BankaiHyperlink,\n};\n"
+      }
+    }
+  }
+}

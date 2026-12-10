@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-buttons": {
+      "id": "components-buttons",
+      "path": "./stories/components/buttons/LinkButton.stories.js",
+      "name": "BankaiLinkButton",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiLinkButton\" component.\nstories/components/buttons/LinkButton.stories.js: (4:0)\n> 4 | export default {\n    | ^\n\n./stories/components/buttons/LinkButton.stories.js:\nimport { LinkButton as BankaiLinkButton } from '@driponfleek/bankai-ui-buttons';\nimport StoryLinkButton from './StoryLinkButton';\n\nexport default {\n    title: 'Components/Buttons',\n    component: BankaiLinkButton,\n    args: {\n        text: 'Link Text',\n    },\n};\n\nexport const LinkButton = {\n    name: 'Link Button',\n    render: StoryLinkButton,\n};\n"
+      }
+    }
+  }
+}

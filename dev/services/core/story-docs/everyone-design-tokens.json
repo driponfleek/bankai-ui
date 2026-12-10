@@ -1,0 +1,36 @@
+{
+  "components": {
+    "everyone-design-tokens": {
+      "id": "everyone-design-tokens",
+      "name": "DesignTokens",
+      "path": "./stories/everyone/tokens/WhatAreDesignTokens.stories.js",
+      "stories": {
+        "everyone-design-tokens--design-token-generator": {
+          "id": "everyone-design-tokens--design-token-generator",
+          "name": "Design Token Generator",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "everyone-design-tokens--naming-convention-and-strategy": {
+          "id": "everyone-design-tokens--naming-convention-and-strategy",
+          "name": "Naming Convention and Strategy",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "everyone-design-tokens--what-are-design-tokens": {
+          "id": "everyone-design-tokens--what-are-design-tokens",
+          "name": "What Are Design Tokens",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

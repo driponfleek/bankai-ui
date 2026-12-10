@@ -1,0 +1,31 @@
+{
+  "components": {
+    "components-tooltips": {
+      "id": "components-tooltips",
+      "name": "BankaiTooltip",
+      "path": "./stories/components/tooltips/Tooltip.stories.js",
+      "import": "import { Tooltip as BankaiTooltip } from '@driponfleek/bankai-ui-tooltips';",
+      "stories": {
+        "components-tooltips--tooltip": {
+          "id": "components-tooltips--tooltip",
+          "name": "Tooltip",
+          "snippet": "const Tooltip = () => <BankaiTooltip />;",
+          "template": [
+            "const Tooltip = () => <BankaiTooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

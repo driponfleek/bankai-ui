@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-badges": {
+      "id": "components-badges",
+      "path": "./stories/components/badges/Badges.stories.js",
+      "name": "BankaiBadge",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiBadge\" component.\nstories/components/badges/Badges.stories.js: (9:0)\n> 9 | export default {\n    | ^\n\n./stories/components/badges/Badges.stories.js:\nimport { Badge as BankaiBadge } from '@driponfleek/bankai-ui-badges';\nimport StoryBadgeAffirmative from './StoryBadgeAffirmative';\nimport StoryBadgeCautionary from './StoryBadgeCautionary';\nimport StoryBadge from './StoryBadge';\nimport StoryBadgeDanger from './StoryBadgeDanger';\nimport StoryBadgeInfo from './StoryBadgeInfo';\nimport { args, argTypes } from './args/badgeArgs';\n\nexport default {\n    title: 'Components/Badges',\n    component: BankaiBadge,\n    args,\n    argTypes,\n};\n\nexport const Badge = {\n    name: 'Default',\n    render: StoryBadge,\n};\n\nexport const Affirmative = {\n    name: 'Affirmative',\n    render: StoryBadgeAffirmative,\n};\n\nexport const Cautionary = {\n    name: 'Cautionary',\n    render: StoryBadgeCautionary,\n};\n\nexport const Danger = {\n    name: 'Danger',\n    render: StoryBadgeDanger,\n};\n\nexport const Info = {\n    name: 'Info',\n    render: StoryBadgeInfo,\n};\n"
+      }
+    }
+  }
+}

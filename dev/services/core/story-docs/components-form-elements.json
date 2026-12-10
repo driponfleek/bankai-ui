@@ -1,0 +1,428 @@
+{
+  "components": {
+    "components-form-elements": {
+      "id": "components-form-elements",
+      "name": "BankaiToggleSwitch",
+      "path": "./stories/components/form-elements/ToggleSwitch.stories.js",
+      "stories": {
+        "components-form-elements--checkbox": {
+          "id": "components-form-elements--checkbox",
+          "name": "Checkbox",
+          "snippet": "import { Checkbox as BankaiCheckbox } from '@driponfleek/bankai-ui-form-elements';\n\nconst Checkbox = () => <BankaiCheckbox />;",
+          "template": [
+            "import { Checkbox as BankaiCheckbox } from '@driponfleek/bankai-ui-form-elements';\n\nconst Checkbox = () => <BankaiCheckbox",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-form-elements--combobox": {
+          "id": "components-form-elements--combobox",
+          "name": "Combobox",
+          "snippet": "import { Combobox as BankaiCombobox } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst Combobox = () => <BankaiCombobox />;",
+          "template": [
+            "import { Combobox as BankaiCombobox } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst Combobox = () => <BankaiCombobox",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-form-elements--date-picker": {
+          "id": "components-form-elements--date-picker",
+          "name": "Date Picker",
+          "snippet": "import { DatePicker as BankaiDatePicker } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst DatePicker = () => <BankaiDatePicker />;",
+          "template": [
+            "import { DatePicker as BankaiDatePicker } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst DatePicker = () => <BankaiDatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-form-elements--dropdown": {
+          "id": "components-form-elements--dropdown",
+          "name": "Dropdown",
+          "snippet": "import { Dropdown as BankaiDropdown } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst Dropdown = () => <BankaiDropdown />;",
+          "template": [
+            "import { Dropdown as BankaiDropdown } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst Dropdown = () => <BankaiDropdown",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-form-elements--fieldset": {
+          "id": "components-form-elements--fieldset",
+          "name": "Fieldset",
+          "snippet": "import { Fieldset as BankaiFieldset } from '@driponfleek/bankai-ui-form-elements';\n\nconst Fieldset = () => (\n  <BankaiFieldset\n    isDisabled={false}\n    shouldIndentContent={false}\n    legend=\"User Information\"\n  />\n);",
+          "template": [
+            "import { Fieldset as BankaiFieldset } from '@driponfleek/bankai-ui-form-elements';\n\nconst Fieldset = () => (\n  <BankaiFieldset",
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldIndentContent",
+              "text": "\n    shouldIndentContent={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "legend",
+              "text": "\n    legend=\"User Information\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isDisabled",
+                "shouldIndentContent",
+                "legend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-form-elements--floating-label-form-field-composer": {
+          "id": "components-form-elements--floating-label-form-field-composer",
+          "name": "Floating Label Form Field Composer",
+          "snippet": "import { FLFormFieldComposer as BankaiFLFormFieldComposer } from '@driponfleek/bankai-ui-form-elements';\n\nconst FloatingLabelFormFieldComposer = () => (\n  <BankaiFLFormFieldComposer\n    contextCls=\"\"\n    rwSuffix=\"_input\"\n    hintProps={{\n        children: 'Here is a hint',\n    }}\n    labelProps={{\n        content: 'Label Text',\n    }}\n    hasError={false}\n    isDisabled={false}\n    isReadOnly={false}\n    shouldIncludeError\n    shouldIncludeHint\n  />\n);",
+          "template": [
+            "import { FLFormFieldComposer as BankaiFLFormFieldComposer } from '@driponfleek/bankai-ui-form-elements';\n\nconst FloatingLabelFormFieldComposer = () => (\n  <BankaiFLFormFieldComposer",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rwSuffix",
+              "text": "\n    rwSuffix=\"_input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hintProps",
+              "text": "\n    hintProps={{\n        children: 'Here is a hint',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "labelProps",
+              "text": "\n    labelProps={{\n        content: 'Label Text',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasError",
+              "text": "\n    hasError={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isReadOnly",
+              "text": "\n    isReadOnly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldIncludeError",
+              "text": "\n    shouldIncludeError",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldIncludeHint",
+              "text": "\n    shouldIncludeHint",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "rwSuffix",
+                "hintProps",
+                "labelProps",
+                "hasError",
+                "isDisabled",
+                "isReadOnly",
+                "shouldIncludeError",
+                "shouldIncludeHint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-form-elements--form-field-composer": {
+          "id": "components-form-elements--form-field-composer",
+          "name": "Form Field Composer",
+          "snippet": "import { FormFieldComposer as BankaiFormFieldComposer } from '@driponfleek/bankai-ui-form-elements';\n\nconst FormFieldComposer = () => <BankaiFormFieldComposer />;",
+          "template": [
+            "import { FormFieldComposer as BankaiFormFieldComposer } from '@driponfleek/bankai-ui-form-elements';\n\nconst FormFieldComposer = () => <BankaiFormFieldComposer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-form-elements--ifl-form-field-composer": {
+          "id": "components-form-elements--ifl-form-field-composer",
+          "name": "Infield Label Form Field Composer",
+          "snippet": "import { IFLFormFieldComposer as BankaiIFLFormFieldComposer } from '@driponfleek/bankai-ui-form-elements';\n\nconst IFLFormFieldComposer = () => (\n  <BankaiIFLFormFieldComposer\n    contextCls=\"\"\n    rwSuffix=\"_input\"\n    hintProps={{\n        children: 'Here is a hint',\n    }}\n    labelProps={{\n        content: 'Label Text',\n    }}\n    hasError={false}\n    isDisabled={false}\n    isReadOnly={false}\n    shouldIncludeError\n    shouldIncludeHint\n    isLeftAlignedLabel={false}\n  />\n);",
+          "template": [
+            "import { IFLFormFieldComposer as BankaiIFLFormFieldComposer } from '@driponfleek/bankai-ui-form-elements';\n\nconst IFLFormFieldComposer = () => (\n  <BankaiIFLFormFieldComposer",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rwSuffix",
+              "text": "\n    rwSuffix=\"_input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hintProps",
+              "text": "\n    hintProps={{\n        children: 'Here is a hint',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "labelProps",
+              "text": "\n    labelProps={{\n        content: 'Label Text',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasError",
+              "text": "\n    hasError={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isReadOnly",
+              "text": "\n    isReadOnly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldIncludeError",
+              "text": "\n    shouldIncludeError",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldIncludeHint",
+              "text": "\n    shouldIncludeHint",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLeftAlignedLabel",
+              "text": "\n    isLeftAlignedLabel={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "rwSuffix",
+                "hintProps",
+                "labelProps",
+                "hasError",
+                "isDisabled",
+                "isReadOnly",
+                "shouldIncludeError",
+                "shouldIncludeHint",
+                "isLeftAlignedLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-form-elements--multiselect": {
+          "id": "components-form-elements--multiselect",
+          "name": "Multiselect",
+          "snippet": "import { Multiselect as BankaiMultiselect } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst Multiselect = () => <BankaiMultiselect />;",
+          "template": [
+            "import { Multiselect as BankaiMultiselect } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst Multiselect = () => <BankaiMultiselect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-form-elements--number-picker": {
+          "id": "components-form-elements--number-picker",
+          "name": "Number Picker",
+          "snippet": "import { NumberPicker as BankaiNumberPicker } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst NumberPicker = () => <BankaiNumberPicker />;",
+          "template": [
+            "import { NumberPicker as BankaiNumberPicker } from '@driponfleek/bankai-ui-form-elements-rw';\n\nconst NumberPicker = () => <BankaiNumberPicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-form-elements--protected-input": {
+          "id": "components-form-elements--protected-input",
+          "name": "Protected Input",
+          "snippet": "import { ProtectedInput as BankaiProtectedInput } from '@driponfleek/bankai-ui-form-elements';\n\nconst ProtectedInput = () => <BankaiProtectedInput />;",
+          "template": [
+            "import { ProtectedInput as BankaiProtectedInput } from '@driponfleek/bankai-ui-form-elements';\n\nconst ProtectedInput = () => <BankaiProtectedInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-form-elements--radio": {
+          "id": "components-form-elements--radio",
+          "name": "Radio",
+          "snippet": "import { Checkbox as BankaiRadio } from '@driponfleek/bankai-ui-form-elements';\n\nconst Radio = () => <BankaiRadio />;",
+          "template": [
+            "import { Checkbox as BankaiRadio } from '@driponfleek/bankai-ui-form-elements';\n\nconst Radio = () => <BankaiRadio",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-form-elements--text-input": {
+          "id": "components-form-elements--text-input",
+          "name": "Text Input",
+          "snippet": "import { TextInput as BankaiTextInput } from '@driponfleek/bankai-ui-form-elements';\n\nconst TextInput = () => <BankaiTextInput />;",
+          "template": [
+            "import { TextInput as BankaiTextInput } from '@driponfleek/bankai-ui-form-elements';\n\nconst TextInput = () => <BankaiTextInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-form-elements--textarea": {
+          "id": "components-form-elements--textarea",
+          "name": "Textarea",
+          "snippet": "import { Textarea as BankaiTextarea } from '@driponfleek/bankai-ui-form-elements';\n\nconst Textarea = () => <BankaiTextarea />;",
+          "template": [
+            "import { Textarea as BankaiTextarea } from '@driponfleek/bankai-ui-form-elements';\n\nconst Textarea = () => <BankaiTextarea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-form-elements--toggle-switch": {
+          "id": "components-form-elements--toggle-switch",
+          "name": "Toggle Switch",
+          "snippet": "import { ToggleSwitch as BankaiToggleSwitch } from '@driponfleek/bankai-ui-form-elements';\n\nconst ToggleSwitch = () => <BankaiToggleSwitch />;",
+          "template": [
+            "import { ToggleSwitch as BankaiToggleSwitch } from '@driponfleek/bankai-ui-form-elements';\n\nconst ToggleSwitch = () => <BankaiToggleSwitch",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

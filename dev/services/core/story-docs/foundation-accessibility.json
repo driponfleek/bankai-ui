@@ -1,0 +1,20 @@
+{
+  "components": {
+    "foundation-accessibility": {
+      "id": "foundation-accessibility",
+      "name": "Accessibility",
+      "path": "./stories/foundation/accessibility/Accessibility.stories.js",
+      "stories": {
+        "foundation-accessibility--accessible-color-palettes": {
+          "id": "foundation-accessibility--accessible-color-palettes",
+          "name": "Accessible Color Palettes",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

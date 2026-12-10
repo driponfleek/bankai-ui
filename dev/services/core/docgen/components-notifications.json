@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-notifications": {
+      "id": "components-notifications",
+      "path": "./stories/components/notifications/Toaster.stories.js",
+      "name": "BankaiToaster",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiToaster\" component.\nstories/components/notifications/Toaster.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/notifications/Toaster.stories.js:\nimport { Toaster as BankaiToaster } from '@driponfleek/bankai-ui-notifications';\nimport StoryToaster from './StoryToaster';\nimport { argTypes, args } from './args/toasterArgs';\n\nexport default {\n    title: 'Components/Notifications',\n    component: BankaiToaster,\n    argTypes,\n    args,\n};\n\nexport const Toasters = {\n    name: 'Toaster',\n    render: StoryToaster,\n    component: BankaiToaster,\n};\n"
+      }
+    }
+  }
+}

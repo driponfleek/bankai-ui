@@ -1,0 +1,14 @@
+{
+  "components": {
+    "foundation": {
+      "id": "foundation",
+      "path": "./stories/foundation/principles/GuidingPrinciples.stories.js",
+      "name": "Foundation",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/foundation/principles/GuidingPrinciples.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/foundation/principles/GuidingPrinciples.stories.js:\nimport StoryGuidingPrinciples from './StoryGuidingPrinciples';\n\nexport default {\n    title: 'Foundation',\n};\n\nexport const GuidingPrinciples = {\n    name: 'Guiding Principles',\n    render: StoryGuidingPrinciples,\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n        options: {\n            showPanel: false,\n        },\n    },\n};\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-typography": {
+      "id": "components-typography",
+      "path": "./stories/components/typography/Paragraph.stories.js",
+      "name": "BankaiParagraph",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiParagraph\" component.\nstories/components/typography/Paragraph.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/typography/Paragraph.stories.js:\nimport { Paragraph as BankaiParagraph } from '@driponfleek/bankai-ui-typography';\nimport StoryParagraph from './StoryParagraph';\nimport { argTypes, args } from './args/sharedArgs';\n\nexport default {\n    title: 'Components/Typography',\n    component: BankaiParagraph,\n    argTypes,\n    args,\n};\n\nexport const Paragraph = {\n    name: 'Paragraph',\n    render: StoryParagraph,\n    component: BankaiParagraph,\n};\n"
+      }
+    }
+  }
+}

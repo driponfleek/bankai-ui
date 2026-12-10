@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-iconography": {
+      "id": "components-iconography",
+      "path": "./stories/components/icons/Icons.stories.js",
+      "name": "Iconography",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/components/icons/Icons.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/components/icons/Icons.stories.js:\nimport StoryIcons from './StoryIcons';\n\nexport default {\n    title: 'Components/Iconography',\n};\n\nexport const Icons = {\n    name: 'Icons',\n    render: StoryIcons,\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n        options: {\n            showPanel: false,\n        },\n    },\n};\n"
+      }
+    }
+  }
+}

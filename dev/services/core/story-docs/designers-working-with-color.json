@@ -1,0 +1,36 @@
+{
+  "components": {
+    "designers-working-with-color": {
+      "id": "designers-working-with-color",
+      "name": "WorkingWithColor",
+      "path": "./stories/designers/working-with-color/CreatingColorVariants.stories.js",
+      "stories": {
+        "designers-working-with-color--color-palette-generator": {
+          "id": "designers-working-with-color--color-palette-generator",
+          "name": "Color Palette Generator",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "designers-working-with-color--color-variants-generator": {
+          "id": "designers-working-with-color--color-variants-generator",
+          "name": "Color Variants Generator",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "designers-working-with-color--creating-color-variants": {
+          "id": "designers-working-with-color--creating-color-variants",
+          "name": "Creating Color Variants: Why LCH Makes It Better",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

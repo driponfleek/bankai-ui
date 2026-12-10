@@ -1,0 +1,14 @@
+{
+  "components": {
+    "foundation-accessibility": {
+      "id": "foundation-accessibility",
+      "path": "./stories/foundation/accessibility/Accessibility.stories.js",
+      "name": "Accessibility",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/foundation/accessibility/Accessibility.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/foundation/accessibility/Accessibility.stories.js:\nimport StoryAccessibleColorPalettes from './StoryAccessibleColorPalettes';\n\nexport default {\n    title: 'Foundation/Accessibility',\n};\n\nexport const AccessibleColorPalettes = {\n    name: 'Accessible Color Palettes',\n    render: StoryAccessibleColorPalettes,\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n        options: {\n            showPanel: false,\n        },\n    },\n};\n"
+      }
+    }
+  }
+}
