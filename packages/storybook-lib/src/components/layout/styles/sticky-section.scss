@@ -7,7 +7,7 @@
 .bankai-sb-sticky-section {
     $this: &;
 
-    &--slim &__inner {
+    &--stuck &__inner {
         @include effects.bankai-shadow-elevation-medium;
         width: 100%;
         background-color: var(--bankai-semantic-color-canvas, theme-utils.bankai-get-light-theme-map-value('semantic-color-canvas'));

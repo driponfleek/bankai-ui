@@ -2,6 +2,7 @@
     "author": "dyearwood@envisionedprototype.com",
     "dependencies": {
         "@driponfleek/bankai-lib-color-utils": "^0.1.0",
+        "@driponfleek/bankai-lib-react-hooks": "^0.1.0",
         "@driponfleek/bankai-lib-style-utils": "^0.1.0",
         "@driponfleek/bankai-lib-theme-utils": "^0.1.0",
         "@driponfleek/bankai-ui-callouts": "^0.1.0",
