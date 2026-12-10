@@ -4,6 +4,7 @@
         "@driponfleek/bankai-lib-color-utils": "^0.1.0",
         "@driponfleek/bankai-lib-date-time-utils": "^0.1.0",
         "@driponfleek/bankai-lib-helper-utils": "^0.1.0",
+        "@driponfleek/bankai-lib-react-hooks": "^0.1.0",
         "@driponfleek/bankai-lib-style-utils": "^0.1.0",
         "@driponfleek/bankai-lib-theme-utils": "^0.1.0",
         "@driponfleek/bankai-ui-aria": "^0.1.0",

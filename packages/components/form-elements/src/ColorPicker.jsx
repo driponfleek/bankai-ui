@@ -1,5 +1,5 @@
 import cx from 'classnames';
-import { debounce } from '@driponfleek/bankai-lib-helper-utils';
+import { useDebouncedCallback } from '@driponfleek/bankai-lib-react-hooks';
 import {
     convertColorToHex,
     convertColorToRGB,
@@ -34,10 +34,10 @@ const ColorPicker = (props) => {
     const Picker = hasAlpha ? RgbaColorPicker : RgbColorPicker;
     const sanatizedColor = getColorPickerSanatizedColor(color);
     // Handle Change Complete
-    const handleChangeComplete = (newColor) =>
-        debounce(() => {
-            onChangeComplete(newColor);
-        }, changeCompleteThreshold);
+    const handleChangeComplete = useDebouncedCallback(
+        onChangeComplete,
+        changeCompleteThreshold,
+    );
     // Handle Change
     const handleChange = (returnedColor) => {
         const newColor = hasAlpha
