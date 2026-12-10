@@ -1,8 +1,9 @@
 {
     "author": "dyearwood@envisionedprototype.com",
     "dependencies": {
-        "@eslint/js": "^9.0.0",
-        "eslint": "^9.0.0",
+        "@eslint/compat": "2.1.1",
+        "@eslint/js": "10.0.1",
+        "eslint": "^10.16.0",
         "eslint-config-prettier": "10.1.8",
         "eslint-plugin-filename-export": "2.0.0",
         "eslint-plugin-import-x": "4.16.2",

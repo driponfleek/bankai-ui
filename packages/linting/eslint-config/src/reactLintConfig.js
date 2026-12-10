@@ -1,3 +1,4 @@
+import { fixupPluginRules } from '@eslint/compat';
 import prettierConfig from 'eslint-config-prettier';
 import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
 import prettierPlugin from 'eslint-plugin-prettier';
@@ -10,7 +11,7 @@ const reactLintConfig = [
     ...jsLintConfig,
     {
         plugins: {
-            react: reactPlugin,
+            react: fixupPluginRules(reactPlugin),
             'react-hooks': reactHooksPlugin,
             'jsx-a11y': jsxA11yPlugin,
             prettier: prettierPlugin,
