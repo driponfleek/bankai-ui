@@ -38,6 +38,24 @@ useIntersectionObserver(ref, (entry) => setIsVisible(entry.isIntersecting), {
 });
 ```
 
+### useMutationObserver
+
+Observes an element and calls the latest callback with each batch of
+`MutationRecord`s. The observer disconnects on unmount. Define the options
+outside the component (or memoize them) so the observer isn't recreated on
+every render.
+
+```
+import { useRef } from 'react';
+import { useMutationObserver } from '@driponfleek/bankai-lib-react-hooks';
+
+const observerOptions = { attributes: true, attributeFilter: ['class'] };
+
+const htmlRef = useRef(document.documentElement);
+
+useMutationObserver(htmlRef, () => setTheme(getTheme()), observerOptions);
+```
+
 ## Built With
 * [lodash.debounce](https://www.npmjs.com/package/lodash.debounce)
 

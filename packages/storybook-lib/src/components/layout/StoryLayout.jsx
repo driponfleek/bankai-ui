@@ -1,18 +1,16 @@
-import { PureComponent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import cx from 'classnames';
 import {
     genCSSVars,
     genDesignTokens,
 } from '@driponfleek/bankai-lib-theme-utils';
+import { useMutationObserver } from '@driponfleek/bankai-lib-react-hooks';
 import { Heading } from '@driponfleek/bankai-ui-typography';
 import { Helmet } from 'react-helmet';
 import PackageBadges from '../badges/PackageBadges';
 
 // Const
 import { SB_BASE_CLS_PREFIX } from '../../const/baseClsConst';
-
-// Utils
-import { genSBBaseCls } from '../../utils/storiesConfigUtils';
 
 // Themes
 import darkTheme from '../../themes/dark-theme.json';
@@ -25,6 +23,12 @@ const themeData = {
     // 'core.color.neutral.seed': '#424b5a',
     // 'semantic.color.affirmative': '#3c7b3f',
 };
+const baseCls = `${SB_BASE_CLS_PREFIX}layout`;
+const darkModeCls = `${SB_BASE_CLS_PREFIX}-dark`;
+const htmlObserverOptions = { attributes: true, attributeFilter: ['class'] };
+
+const getIsDarkMode = () =>
+    document.documentElement.classList.contains(darkModeCls);
 
 // ==================================================================
 // This component represents a page in storybook. You should always
@@ -46,129 +50,69 @@ const themeData = {
  * @param {string|Function|React.ReactElement} [props.subTitle] - Subtitle displayed beneath the page title
  * @param {Function} [props.onColorSchemeChange] - Callback invoked with the isDarkMode boolean when the color scheme changes
  */
-// TODO: Write this as functional component
-class StoryLayout extends PureComponent {
-    static defaultProps = {
-        onColorSchemeChange: () => Promise.resolve(),
-    };
+const StoryLayout = (props) => {
+    const {
+        title,
+        subTitle,
+        children,
+        pkgVer,
+        pkgVerAltText,
+        contextCls,
+        onColorSchemeChange = () => Promise.resolve(),
+    } = props;
+    const htmlRef = useRef(document.documentElement);
+    const [isDarkMode, setIsDarkMode] = useState(getIsDarkMode);
+    const theme = useMemo(
+        () => genCSSVars(isDarkMode ? darkTheme : lightTheme),
+        [isDarkMode],
+    );
 
-    constructor(...args) {
-        super(...args);
+    useMutationObserver(
+        htmlRef,
+        () => {
+            const nextIsDarkMode = getIsDarkMode();
+            onColorSchemeChange(nextIsDarkMode);
+            setIsDarkMode(nextIsDarkMode);
+        },
+        htmlObserverOptions,
+    );
 
-        this.state = {
-            isDarkMode: this.getIsDarkMode(),
-        };
-    }
+    useEffect(() => {
+        genDesignTokens(themeData, { isDarkMode, variantsStep: 1 });
+    }, [isDarkMode]);
 
-    render() {
-        const { title, subTitle, children, pkgVer, pkgVerAltText, contextCls } =
-            this.props;
-        const { isDarkMode } = this.state;
-        const theme = this.getTheme();
-        const modCls = {
-            [`${genSBBaseCls()}-dark`]: isDarkMode,
-        };
-
-        return (
-            <div className={cx(this.baseCls, modCls, contextCls)}>
-                <div className={`${this.baseCls}__inner`}>
-                    <Helmet>
-                        <style>{theme}</style>
-                    </Helmet>
-                    <div className={`${this.baseCls}__header`}>
-                        <Heading
-                            contextCls={`${this.baseCls}__header-title`}
-                            headingLvl={1}
-                        >
-                            {title}
-                        </Heading>
-                        {subTitle && (
-                            <span
-                                className={`${this.baseCls}__header-sub-title`}
-                            >
-                                {subTitle}
-                            </span>
-                        )}
-                        {pkgVer && (
-                            <PackageBadges
-                                contextCls={`${this.baseCls}__package-badges`}
-                                altText={pkgVerAltText}
-                                version={pkgVer}
-                            />
-                        )}
-                    </div>
-                    {children && (
-                        <div className={`${this.baseCls}__content`}>
-                            {children}
-                        </div>
+    return (
+        <div className={cx(baseCls, { [darkModeCls]: isDarkMode }, contextCls)}>
+            <div className={`${baseCls}__inner`}>
+                <Helmet>
+                    <style>{theme}</style>
+                </Helmet>
+                <div className={`${baseCls}__header`}>
+                    <Heading
+                        contextCls={`${baseCls}__header-title`}
+                        headingLvl={1}
+                    >
+                        {title}
+                    </Heading>
+                    {subTitle && (
+                        <span className={`${baseCls}__header-sub-title`}>
+                            {subTitle}
+                        </span>
+                    )}
+                    {pkgVer && (
+                        <PackageBadges
+                            contextCls={`${baseCls}__package-badges`}
+                            altText={pkgVerAltText}
+                            version={pkgVer}
+                        />
                     )}
                 </div>
+                {children && (
+                    <div className={`${baseCls}__content`}>{children}</div>
+                )}
             </div>
-        );
-    }
-
-    componentDidUpdate(prevProps, prevState) {
-        const { isDarkMode } = this.state;
-
-        if (isDarkMode !== prevState.isDarkMode) {
-            genDesignTokens(themeData, { isDarkMode, variantsStep: 1 });
-        }
-    }
-
-    componentDidMount() {
-        const { isDarkMode } = this.state;
-        this.classChangeObserver = new MutationObserver(
-            this.handleMutationChange,
-        );
-        this.classChangeObserver.observe(this.getHMTLDOMEl(), {
-            attributes: true,
-        });
-        genDesignTokens(themeData, { isDarkMode, variantsStep: 1 });
-    }
-
-    componentWillUnmount() {
-        this.classChangeObserver.disconnect();
-
-        if (this.cssMatchMedia) {
-            this.cssMatchMedia.removeEventListener(
-                'change',
-                this.handleColorSchemeChange,
-            );
-        }
-    }
-
-    handleMutationChange = (mutationList = []) => {
-        const { onColorSchemeChange } = this.props;
-        const hasClassChange =
-            mutationList.findIndex(
-                (mutation) => mutation.attributeName === 'class',
-            ) > -1;
-
-        if (hasClassChange) {
-            const isDarkMode = this.getIsDarkMode();
-            onColorSchemeChange(isDarkMode);
-
-            this.setState({ isDarkMode });
-        }
-    };
-
-    getHMTLDOMEl = () => document.getElementsByTagName('html')[0];
-
-    getIsDarkMode = () => {
-        const htmlDOM = this.getHMTLDOMEl();
-
-        return htmlDOM.classList.contains(`${SB_BASE_CLS_PREFIX}-dark`);
-    };
-
-    getTheme = () => {
-        const { isDarkMode } = this.state;
-        const darkThemeCSS = genCSSVars(darkTheme);
-        const lightThemeCSS = genCSSVars(lightTheme);
-
-        return isDarkMode ? darkThemeCSS : lightThemeCSS;
-    };
-
-    baseCls = `${SB_BASE_CLS_PREFIX}layout`;
-}
+        </div>
+    );
+};
 
 export default StoryLayout;
