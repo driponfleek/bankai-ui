@@ -1,0 +1,3 @@
+import{j as e}from"./jsx-runtime-DC4N2JdO.js";import{c as s}from"./localeUtils-Bgw-03Du.js";import{a as o}from"./BannerInfo-Dx88iSif.js";const p=t=>{const{contextCls:n,...a}=t;return e.jsx(o,{...a,contextCls:s("bankai-banner--affirmative",n)})};p.__docgenInfo={description:`@param {Object} props
+@param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element`,methods:[],displayName:"BannerAffirmative"};const i=t=>{const{contextCls:n,...a}=t;return e.jsx(o,{...a,contextCls:s("bankai-banner--danger",n)})};i.__docgenInfo={description:`@param {Object} props
+@param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element`,methods:[],displayName:"BannerDanger"};export{i as B,p as a};
