@@ -1,0 +1,1 @@
+import{g as o}from"./localeUtils-Bgw-03Du.js";import{b as t}from"./storiesConfigUtils-BgKO0g97.js";const s="0.1.0",e={version:s},a=t(o("stories.components.layouts.categoryTitle")),c=e;export{c as P,a as S};

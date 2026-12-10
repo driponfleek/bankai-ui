@@ -1,2 +1,0 @@
-import{j as n}from"./jsx-runtime-DqLzWE3d.js";import{H as r,c as a}from"./localeUtils-DWAFYLJ2.js";import{S as i}from"./iframe-YZHgPysV.js";const c=t=>{const{contextCls:o,...s}=t,e=`${i}section-title`;return n.jsx(r,{contextCls:a(e,o),...s})};c.__docgenInfo={description:`@param {Object} props
-@param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element`,methods:[],displayName:"SectionTitle"};export{c as S};
