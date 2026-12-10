@@ -49,6 +49,14 @@ export const argTypes = {
         ),
         propName: 'variant',
     }),
+    ...selectArg({
+        defaultValue: BOTTOM_RIGHT,
+        description: 'Where on the screen the toaster appears',
+        options: Object.keys(TOASTER_POSITIONS).map(
+            (POSITION) => TOASTER_POSITIONS[POSITION],
+        ),
+        propName: 'position',
+    }),
     ...funcArg({
         action: 'clicked',
         defaultValue: '() => Promise.resolve()',

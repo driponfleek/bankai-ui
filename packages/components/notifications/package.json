@@ -6,7 +6,7 @@
         "@driponfleek/bankai-ui-buttons": "^0.1.0",
         "@driponfleek/bankai-ui-icons": "^0.1.0",
         "@driponfleek/bankai-ui-typography": "^0.1.0",
-        "react-toastify": "9.1.3"
+        "react-toastify": "11.2.0"
     },
     "description": "Bankai notifications",
     "devDependencies": {
@@ -14,7 +14,7 @@
     },
     "exports": {
         ".": {
-            "storybook-dev":"./index.js",
+            "storybook-dev": "./index.js",
             "default": "./dist/bankai-ui-notifications.js"
         },
         "./package.json": "./package.json"

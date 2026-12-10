@@ -13,15 +13,15 @@
     color: var(--bankai-toaster-text-color, theme-utils.bankai-get-light-theme-map-value('toaster-text-color'));
     background-color: var(--bankai-toaster-bg-color, theme-utils.bankai-get-light-theme-map-value('toaster-bg-color'));
     border-radius: var(--bankai-toaster-border-radius, theme-utils.bankai-get-light-theme-map-value('toaster-border-radius'));
+    width: auto;
     padding: 0;
 
-    // stylelint-disable-next-line
-    .Toastify__toast-body {
-        padding: 0;
+    [class~='Toastify__progress-bar'] {
+        background: var(--bankai-toaster-progress-bar-color, theme-utils.bankai-get-light-theme-map-value('toaster-progress-bar-color'));
     }
 
-    [class*='progress-bar'] {
-        background: var(--bankai-toaster-progress-bar-color, theme-utils.bankai-get-light-theme-map-value('toaster-progress-bar-color'));
+    [class~='Toastify__progress-bar--bg'] {
+        display: none;
     }
 
     &__close-btn {
@@ -41,6 +41,7 @@
 
     &__content-container {
         @include layout.bankai-flex-row;
+        flex: 1 1 auto;
     }
 
     &__icon-container {
@@ -88,7 +89,7 @@
         color: var(--bankai-toaster-error-text-color, theme-utils.bankai-get-light-theme-map-value('toaster-error-text-color'));
         background-color: var(--bankai-toaster-error-bg-color, theme-utils.bankai-get-light-theme-map-value('toaster-error-bg-color'));
 
-        [class*='progress-bar'] {
+        [class~='Toastify__progress-bar'] {
             background: var(--bankai-toaster-error-progress-bar-color, theme-utils.bankai-get-light-theme-map-value('toaster-error-progress-bar-color'));
         }
     }
@@ -97,7 +98,7 @@
         color: var(--bankai-toaster-info-text-color, theme-utils.bankai-get-light-theme-map-value('toaster-info-text-color'));
         background-color: var(--bankai-toaster-info-bg-color, theme-utils.bankai-get-light-theme-map-value('toaster-info-bg-color'));
 
-        [class*='progress-bar'] {
+        [class~='Toastify__progress-bar'] {
             background: var(--bankai-toaster-info-progress-bar-color, theme-utils.bankai-get-light-theme-map-value('toaster-info-progress-bar-color'));
         }
     }
@@ -106,7 +107,7 @@
         color: var(--bankai-toaster-affirmative-text-color, theme-utils.bankai-get-light-theme-map-value('toaster-affirmative-text-color'));
         background-color: var(--bankai-toaster-affirmative-bg-color, theme-utils.bankai-get-light-theme-map-value('toaster-affirmative-bg-color'));
 
-        [class*='progress-bar'] {
+        [class~='Toastify__progress-bar'] {
             background: var(--bankai-toaster-affirmative-progress-bar-color, theme-utils.bankai-get-light-theme-map-value('toaster-affirmative-progress-bar-color'));
         }
     }
@@ -115,7 +116,7 @@
         color: var(--bankai-toaster-cautionary-text-color, theme-utils.bankai-get-light-theme-map-value('toaster-cautionary-text-color'));
         background-color: var(--bankai-toaster-cautionary-bg-color, theme-utils.bankai-get-light-theme-map-value('toaster-cautionary-bg-color'));
 
-        [class*='progress-bar'] {
+        [class~='Toastify__progress-bar'] {
             background: var(--bankai-toaster-cautionary-progress-bar-color, theme-utils.bankai-get-light-theme-map-value('toaster-cautionary-progress-bar-color'));
         }
     }

@@ -10,7 +10,7 @@ import { getLocale } from '../../../utils/localeUtils';
 
 /**
  * @param {Object} props
- * @param {Function} [props.onClose] - Called with toaster props when the toaster is closed
+ * @param {Function} [props.onClose] - Called when the toaster is closed
  */
 const StoryToaster = (props) => {
     const { onClose } = props;
@@ -19,8 +19,8 @@ const StoryToaster = (props) => {
     const handleCloseToaster = () => {
         toastId.current = undefined;
     };
-    const handleCloseDemoPlaygroundToaster = ({ data: toasterProps }) => {
-        onClose(toasterProps);
+    const handleCloseDemoPlaygroundToaster = (reason) => {
+        onClose(reason);
         handleCloseToaster();
     };
     const handleShowToaster = ({ data: toasterProps }) => {
