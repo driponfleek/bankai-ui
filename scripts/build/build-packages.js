@@ -15,12 +15,19 @@ const FORMAT_EXTENSION = {
     const packageJson = JSON.parse(
         readFileSync(resolve(cwd, 'package.json'), 'utf8'),
     );
-    const { peerDependencies = [] } = packageJson;
+    const { dependencies = {}, peerDependencies = {} } = packageJson;
+    const externalPkgs = [
+        ...Object.keys(dependencies),
+        ...Object.keys(peerDependencies),
+    ];
     await build({
         plugins: [react(), libInjectCss()],
         build: {
             rollupOptions: {
-                external: Object.keys(peerDependencies ?? {}),
+                external: (id) =>
+                    externalPkgs.some(
+                        (pkg) => id === pkg || id.startsWith(`${pkg}/`),
+                    ),
             },
             lib: {
                 entry: resolve(cwd, 'index.js'),
