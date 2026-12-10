@@ -4,7 +4,7 @@ import {
     BankaiCircleInfo,
     BankaiTriangleAlert,
 } from '@driponfleek/bankai-ui-icons';
-import { toast } from 'react-toastify';
+import { toast } from 'react-toastify/unstyled';
 
 // Constants
 import VARIANTS from '../const/variantsConst';

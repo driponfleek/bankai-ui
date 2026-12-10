@@ -1,4 +1,4 @@
-import { toast } from 'react-toastify';
+import { toast } from 'react-toastify/unstyled';
 import ToastContainer from './ToastContainer';
 import Message from './components/ToasterMessage';
 import CloseButton from './components/ToasterCloseButton';
@@ -12,7 +12,7 @@ import {
 } from './utils/toasterUtils';
 
 // Styles
-import 'react-toastify/dist/ReactToastify.css';
+import 'react-toastify/ReactToastify.css';
 import './styles/toaster.scss';
 
 // Reference:
@@ -51,6 +51,8 @@ const Toaster = (props) => {
 
     if (toastId) {
         return toast.update(toastId, {
+            containerId: toastProps.containerId,
+            position: toastProps.position,
             type: variant,
             render: renderMessage,
             className: toastProps.className,

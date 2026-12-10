@@ -1,3 +1,7 @@
-import { toast } from 'react-toastify';
-
-export default toast.TYPE;
+export default {
+    DEFAULT: 'default',
+    ERROR: 'error',
+    INFO: 'info',
+    SUCCESS: 'success',
+    WARNING: 'warning',
+};
