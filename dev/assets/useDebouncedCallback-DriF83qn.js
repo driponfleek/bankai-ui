@@ -1,0 +1,1 @@
+import{r as e}from"./iframe-DTo7BBpA.js";import{d as c}from"./index-D6J41cZ7.js";const a=(r,s=300)=>{const t=e.useRef(r);e.useEffect(()=>{t.current=r},[r]);const o=e.useMemo(()=>c((...u)=>t.current(...u),s),[s]);return e.useEffect(()=>()=>o.flush(),[o]),o};export{a as u};

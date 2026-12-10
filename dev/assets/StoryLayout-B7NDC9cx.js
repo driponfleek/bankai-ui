@@ -1,0 +1,1 @@
+import{j as e}from"./iframe-DTo7BBpA.js";import{g as s,a}from"./localeUtils-CjnUs-JK.js";const g=t=>{const{pkgVer:o}=t,r=o!==void 0?`${s("shared.version")} ${o}`:void 0;return e.jsx(a,{...t,pkgVerAltText:r})};export{g as S};
