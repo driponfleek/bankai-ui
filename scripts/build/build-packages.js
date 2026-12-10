@@ -24,19 +24,22 @@ const FORMAT_EXTENSION = {
         plugins: [react(), libInjectCss()],
         build: {
             rollupOptions: {
+                output: {
+                    preserveModules: true,
+                    preserveModulesRoot: cwd,
+                },
                 external: (id) =>
                     externalPkgs.some(
                         (pkg) => id === pkg || id.startsWith(`${pkg}/`),
                     ),
             },
             lib: {
-                entry: resolve(cwd, 'index.js'),
-                formats: ['es', 'cjs'],
-                fileName(format) {
-                    return `${packageJson.name.split('/')[1]}${
-                        FORMAT_EXTENSION[format]
-                    }`;
+                entry: {
+                    [packageJson.name.split('/')[1]]: resolve(cwd, 'index.js'),
                 },
+                formats: ['es', 'cjs'],
+                fileName: (format, entryName) =>
+                    `${entryName}${FORMAT_EXTENSION[format]}`,
             },
         },
     });
