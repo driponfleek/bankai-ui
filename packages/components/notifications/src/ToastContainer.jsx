@@ -1,4 +1,4 @@
-import { ToastContainer as ToasterListener } from 'react-toastify';
+import { ToastContainer as ToasterListener } from 'react-toastify/unstyled';
 import ReactDOM from 'react-dom/client';
 
 /**
