@@ -1,1 +1,0 @@
-import{j as r}from"./jsx-runtime-FfjNYAq_.js";import{m as t,c as m,b as n}from"./shared-1FazZD-1.js";const l=s=>{const{contextCls:a,className:e,...o}=s;return r.jsx(t,{...o,className:m(`${n}-chevron-up`,e,a)})};export{l as B};

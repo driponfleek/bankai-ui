@@ -1,1 +1,0 @@
-import{j as t}from"./jsx-runtime-FfjNYAq_.js";import{L as e}from"./List-ClodS9dg.js";import{a as r}from"./iframe-DAeFqsRO.js";const n=o=>{const s=r("color-token-palette-list");return t.jsx(e,{...o,contextCls:s})};export{n as C};

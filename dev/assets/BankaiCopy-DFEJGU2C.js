@@ -1,0 +1,1 @@
+import{j as e}from"./iframe-Clv5vldm.js";import{e as r,c,b as m}from"./shared-BhvdukuU.js";const n=s=>{const{contextCls:a,className:o,...t}=s;return e.jsx(r,{...t,className:c(`${m}-copy`,o,a)})};export{n as B};

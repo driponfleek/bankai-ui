@@ -1,1 +1,0 @@
-import{j as t}from"./jsx-runtime-FfjNYAq_.js";import{r as o,c as m,b as c}from"./shared-1FazZD-1.js";const i=s=>{const{contextCls:a,className:r,...e}=s;return t.jsx(o,{...e,className:m(`${c}-user`,r,a)})};export{i as B};

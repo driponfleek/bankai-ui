@@ -1,0 +1,1 @@
+import{j as l}from"./iframe-Clv5vldm.js";import{c as i}from"./localeUtils-BVINyXjs.js";const m=r=>{const{href:e,shouldOpenInNewWindow:n=!1,contextCls:o,children:s,...t}=r,a={...t,href:e,...n&&{target:"_blank",rel:"noopener noreferrer"}};return l.jsx("a",{...a,className:i("bankai-hyperlink",o),children:s})};export{m as H};

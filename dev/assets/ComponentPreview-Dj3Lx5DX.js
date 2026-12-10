@@ -1,1 +1,0 @@
-import{j as m}from"./jsx-runtime-FfjNYAq_.js";import{c as i}from"./localeUtils-jyrfXGlK.js";import{a as l}from"./iframe-DAeFqsRO.js";const x=e=>{const{contextCls:o,children:t,shouldCheckA11Y:r=!1,hasLightBg:a=!1,...c}=e,s=l("component-preview"),n={[`${s}--check-a11y`]:r,[`${s}--light-bg`]:a};return m.jsx("div",{...c,className:i(s,n,o),children:t})};export{x as C};

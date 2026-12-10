@@ -1,0 +1,1 @@
+import{j as l}from"./iframe-Clv5vldm.js";import{d as o,c as r,b as i}from"./shared-BhvdukuU.js";const x=s=>{const{contextCls:t,className:a,...e}=s;return l.jsx(o,{...e,className:r(`${i}-text-bullet-list`,a,t)})};export{x as B};
