@@ -21,6 +21,23 @@ import { useDebouncedCallback } from '@driponfleek/bankai-lib-react-hooks';
 const handleChangeComplete = useDebouncedCallback(onChangeComplete, 200);
 ```
 
+### useIntersectionObserver
+
+Observes an element and calls the latest callback with each
+`IntersectionObserverEntry`. The observer disconnects on unmount. Memoize an
+array `threshold` so the observer isn't recreated on every render.
+
+```
+import { useRef } from 'react';
+import { useIntersectionObserver } from '@driponfleek/bankai-lib-react-hooks';
+
+const ref = useRef();
+
+useIntersectionObserver(ref, (entry) => setIsVisible(entry.isIntersecting), {
+    rootMargin: '0px 0px -50% 0px',
+});
+```
+
 ## Built With
 * [lodash.debounce](https://www.npmjs.com/package/lodash.debounce)
 
