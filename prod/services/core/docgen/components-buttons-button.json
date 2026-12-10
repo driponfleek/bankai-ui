@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-buttons-button": {
+      "id": "components-buttons-button",
+      "path": "./stories/components/buttons/ButtonSecondary.stories.js",
+      "name": "BankaiButtonSecondary",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiButtonSecondary\" component.\nstories/components/buttons/ButtonSecondary.stories.js: (8:0)\n> 8 | export default {\n    | ^\n\n./stories/components/buttons/ButtonSecondary.stories.js:\nimport { ButtonSecondary as BankaiButtonSecondary } from '@driponfleek/bankai-ui-buttons';\nimport StoryButtonSecondary from './StoryButtonSecondary';\nimport {\n    destructiveArgs as args,\n    destructiveArgTypes as argTypes,\n} from './args/buttonArgs';\n\nexport default {\n    title: 'Components/Buttons/Button',\n    component: BankaiButtonSecondary,\n    args,\n    argTypes,\n};\n\nexport const ButtonSecondary = {\n    name: 'Secondary',\n    render: StoryButtonSecondary,\n};\n"
+      }
+    }
+  }
+}

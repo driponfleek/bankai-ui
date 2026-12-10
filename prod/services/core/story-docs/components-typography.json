@@ -1,0 +1,101 @@
+{
+  "components": {
+    "components-typography": {
+      "id": "components-typography",
+      "name": "BankaiParagraph",
+      "path": "./stories/components/typography/Paragraph.stories.js",
+      "stories": {
+        "components-typography--heading": {
+          "id": "components-typography--heading",
+          "name": "Heading",
+          "snippet": "import { Heading as BankaiHeading } from '@driponfleek/bankai-ui-typography';\n\nconst Heading = () => <BankaiHeading contextCls=\"\" headingLvl={2} />;",
+          "template": [
+            "import { Heading as BankaiHeading } from '@driponfleek/bankai-ui-typography';\n\nconst Heading = () => <BankaiHeading",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": " headingLvl={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "headingLvl"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-typography--omni-list": {
+          "id": "components-typography--omni-list",
+          "name": "Omni-List",
+          "snippet": "import { OmniList as BankaiOmniList } from '@driponfleek/bankai-ui-typography';\n\nconst OmniList = () => <BankaiOmniList contextCls=\"\" isOrderedList={false} />;",
+          "template": [
+            "import { OmniList as BankaiOmniList } from '@driponfleek/bankai-ui-typography';\n\nconst OmniList = () => <BankaiOmniList",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOrderedList",
+              "text": " isOrderedList={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "isOrderedList"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-typography--paragraph": {
+          "id": "components-typography--paragraph",
+          "name": "Paragraph",
+          "snippet": "import { Paragraph as BankaiParagraph } from '@driponfleek/bankai-ui-typography';\n\nconst Paragraph = () => <BankaiParagraph contextCls=\"\" />;",
+          "template": [
+            "import { Paragraph as BankaiParagraph } from '@driponfleek/bankai-ui-typography';\n\nconst Paragraph = () => <BankaiParagraph",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

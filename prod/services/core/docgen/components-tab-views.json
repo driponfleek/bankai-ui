@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-tab-views": {
+      "id": "components-tab-views",
+      "path": "./stories/components/tabs/Tabs.stories.js",
+      "name": "BankaiTabs",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiTabs\" component.\nstories/components/tabs/Tabs.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/tabs/Tabs.stories.js:\nimport { Tabs as BankaiTabs } from '@driponfleek/bankai-ui-tabs';\nimport StoryTabs from './StoryTabs';\nimport { argTypes, args } from './args/tabsArgs';\n\nexport default {\n    title: 'Components/Tab Views',\n    component: BankaiTabs,\n    argTypes,\n    args,\n};\n\nexport const Tabs = {\n    name: 'Tabs',\n    render: StoryTabs,\n    component: BankaiTabs,\n};\n"
+      }
+    }
+  }
+}

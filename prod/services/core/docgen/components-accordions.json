@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-accordions": {
+      "id": "components-accordions",
+      "path": "./stories/components/accordions/Accordion.stories.js",
+      "name": "BankaiAccordion",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiAccordion\" component.\nstories/components/accordions/Accordion.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/accordions/Accordion.stories.js:\nimport { Accordion as BankaiAccordion } from '@driponfleek/bankai-ui-accordions';\nimport StoryAccordion from './StoryAccordion';\nimport { argTypes, args } from './args/accordionArgs';\n\nexport default {\n    title: 'Components/Accordions',\n    component: BankaiAccordion,\n    argTypes,\n    args,\n};\n\nexport const Accordion = {\n    name: 'Accordion',\n    render: StoryAccordion,\n};\n"
+      }
+    }
+  }
+}

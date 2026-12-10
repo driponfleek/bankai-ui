@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-loading": {
+      "id": "components-loading",
+      "path": "./stories/components/loading/LoadingState.stories.js",
+      "name": "BankaiLoadingState",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiLoadingState\" component.\nstories/components/loading/LoadingState.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/loading/LoadingState.stories.js:\nimport { LoadingState as BankaiLoadingState } from '@driponfleek/bankai-ui-loading';\nimport StoryLoadingState from './StoryLoadingState';\nimport { argTypes, args } from './args/loadingStateArgs';\n\nexport default {\n    title: 'Components/Loading',\n    component: BankaiLoadingState,\n    argTypes,\n    args,\n};\n\nexport const LoadingState = {\n    name: 'Loading State',\n    render: StoryLoadingState,\n    component: BankaiLoadingState,\n};\n"
+      }
+    }
+  }
+}

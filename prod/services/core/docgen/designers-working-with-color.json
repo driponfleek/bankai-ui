@@ -1,0 +1,14 @@
+{
+  "components": {
+    "designers-working-with-color": {
+      "id": "designers-working-with-color",
+      "path": "./stories/designers/working-with-color/CreatingColorVariants.stories.js",
+      "name": "WorkingWithColor",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/designers/working-with-color/CreatingColorVariants.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/designers/working-with-color/CreatingColorVariants.stories.js:\nimport StoryCreatingVariants from './StoryCreatingColorVariants';\n\nexport default {\n    title: 'Designers/Working With Color',\n};\n\nexport const CreatingColorVariants = {\n    name: 'Creating Color Variants: Why LCH Makes It Better',\n    render: StoryCreatingVariants,\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n        options: {\n            showPanel: false,\n        },\n    },\n};\n"
+      }
+    }
+  }
+}

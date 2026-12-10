@@ -1,0 +1,104 @@
+{
+  "components": {
+    "components-lists": {
+      "id": "components-lists",
+      "name": "BankaiListItem",
+      "path": "./stories/components/lists/ListItem.stories.js",
+      "stories": {
+        "components-lists--list": {
+          "id": "components-lists--list",
+          "name": "List",
+          "snippet": "import { List as BankaiList } from '@driponfleek/bankai-ui-lists';\n\nconst List = () => (\n  <BankaiList\n    contextCls=\"\"\n    emptyStateProps={{\n        msg: 'I have nothing to show for myself.',\n        title: 'I Feel Empty Inside',\n    }}\n    shouldAlternateColors={false}\n    data={[...Array.from(Array(4).keys())].map((key) => ({\n        id: `li-${key}`,\n        text: 'Lorem ipsum dolor sit amet',\n        meta: 'Cras vitae tortor quis lorem hendrerit lobortis ut vel massa',\n    }))}\n  />\n);",
+          "template": [
+            "import { List as BankaiList } from '@driponfleek/bankai-ui-lists';\n\nconst List = () => (\n  <BankaiList",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyStateProps",
+              "text": "\n    emptyStateProps={{\n        msg: 'I have nothing to show for myself.',\n        title: 'I Feel Empty Inside',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldAlternateColors",
+              "text": "\n    shouldAlternateColors={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[...Array.from(Array(4).keys())].map((key) => ({\n        id: `li-${key}`,\n        text: 'Lorem ipsum dolor sit amet',\n        meta: 'Cras vitae tortor quis lorem hendrerit lobortis ut vel massa',\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "emptyStateProps",
+                "shouldAlternateColors",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-lists--list-item": {
+          "id": "components-lists--list-item",
+          "name": "List Item",
+          "snippet": "import { ListItem as BankaiListItem } from '@driponfleek/bankai-ui-lists';\n\nconst ListItem = () => (\n  <BankaiListItem\n    contextCls=\"\"\n    text=\"Lorem ipsum dolor sit amet\"\n    meta=\"Cras vitae tortor quis\"\n    shouldSwapTextAndMeta={false}\n  />\n);",
+          "template": [
+            "import { ListItem as BankaiListItem } from '@driponfleek/bankai-ui-lists';\n\nconst ListItem = () => (\n  <BankaiListItem",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Lorem ipsum dolor sit amet\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n    meta=\"Cras vitae tortor quis\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldSwapTextAndMeta",
+              "text": "\n    shouldSwapTextAndMeta={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "text",
+                "meta",
+                "shouldSwapTextAndMeta"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

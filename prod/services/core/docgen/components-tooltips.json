@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-tooltips": {
+      "id": "components-tooltips",
+      "path": "./stories/components/tooltips/Tooltip.stories.js",
+      "name": "BankaiTooltip",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiTooltip\" component.\nstories/components/tooltips/Tooltip.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/tooltips/Tooltip.stories.js:\nimport { Tooltip as BankaiTooltip } from '@driponfleek/bankai-ui-tooltips';\nimport StoryTooltip from './StoryTooltip';\nimport { argTypes, args } from './args/tooltipArgs';\n\nexport default {\n    title: 'Components/Tooltips',\n    component: BankaiTooltip,\n    argTypes,\n    args,\n};\n\nexport const Tooltip = {\n    name: 'Tooltip',\n    render: StoryTooltip,\n    component: BankaiTooltip,\n};\n"
+      }
+    }
+  }
+}

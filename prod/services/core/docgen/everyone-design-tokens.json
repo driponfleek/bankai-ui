@@ -1,0 +1,14 @@
+{
+  "components": {
+    "everyone-design-tokens": {
+      "id": "everyone-design-tokens",
+      "path": "./stories/everyone/tokens/WhatAreDesignTokens.stories.js",
+      "name": "DesignTokens",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/everyone/tokens/WhatAreDesignTokens.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/everyone/tokens/WhatAreDesignTokens.stories.js:\nimport StoryWhatAreDesignTokens from './StoryWhatAreDesignTokens';\n\nexport default {\n    title: 'Everyone/Design Tokens',\n};\n\nexport const WhatAreDesignTokens = {\n    name: 'What Are Design Tokens',\n    render: StoryWhatAreDesignTokens,\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n        options: {\n            showPanel: false,\n        },\n    },\n};\n"
+      }
+    }
+  }
+}

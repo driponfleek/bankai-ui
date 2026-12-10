@@ -1,0 +1,266 @@
+{
+  "components": {
+    "components-buttons-button": {
+      "id": "components-buttons-button",
+      "name": "BankaiButtonSecondary",
+      "path": "./stories/components/buttons/ButtonSecondary.stories.js",
+      "stories": {
+        "components-buttons-button--button-guidelines": {
+          "id": "components-buttons-button--button-guidelines",
+          "name": "Guidelines",
+          "snippet": "import { Button as BankaiButton } from '@driponfleek/bankai-ui-buttons';\n\nconst ButtonGuidelines = () => (\n  <BankaiButton\n    contextCls=\"\"\n    text=\"Button Text\"\n    type=\"button\"\n    isBusy={false}\n    isDisabled={false}\n    isDynamicText={false}\n  />\n);",
+          "template": [
+            "import { Button as BankaiButton } from '@driponfleek/bankai-ui-buttons';\n\nconst ButtonGuidelines = () => (\n  <BankaiButton",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Button Text\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"button\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isBusy",
+              "text": "\n    isBusy={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDynamicText",
+              "text": "\n    isDynamicText={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "text",
+                "type",
+                "isBusy",
+                "isDisabled",
+                "isDynamicText"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-buttons-button--button": {
+          "id": "components-buttons-button--button",
+          "name": "Default",
+          "snippet": "import { Button as BankaiButton } from '@driponfleek/bankai-ui-buttons';\n\nconst Button = () => (\n  <BankaiButton\n    contextCls=\"\"\n    text=\"Button Text\"\n    type=\"button\"\n    isBusy={false}\n    isDisabled={false}\n    isDynamicText={false}\n  />\n);",
+          "template": [
+            "import { Button as BankaiButton } from '@driponfleek/bankai-ui-buttons';\n\nconst Button = () => (\n  <BankaiButton",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Button Text\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"button\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isBusy",
+              "text": "\n    isBusy={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDynamicText",
+              "text": "\n    isDynamicText={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "text",
+                "type",
+                "isBusy",
+                "isDisabled",
+                "isDynamicText"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-buttons-button--button-primary": {
+          "id": "components-buttons-button--button-primary",
+          "name": "Primary",
+          "snippet": "import { ButtonPrimary as BankaiButtonPrimary } from '@driponfleek/bankai-ui-buttons';\n\nconst ButtonPrimary = () => (\n  <BankaiButtonPrimary\n    contextCls=\"\"\n    text=\"Button Text\"\n    type=\"button\"\n    isBusy={false}\n    isDisabled={false}\n    isDynamicText={false}\n    isDestructive={false}\n  />\n);",
+          "template": [
+            "import { ButtonPrimary as BankaiButtonPrimary } from '@driponfleek/bankai-ui-buttons';\n\nconst ButtonPrimary = () => (\n  <BankaiButtonPrimary",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Button Text\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"button\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isBusy",
+              "text": "\n    isBusy={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDynamicText",
+              "text": "\n    isDynamicText={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDestructive",
+              "text": "\n    isDestructive={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "text",
+                "type",
+                "isBusy",
+                "isDisabled",
+                "isDynamicText",
+                "isDestructive"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-buttons-button--button-secondary": {
+          "id": "components-buttons-button--button-secondary",
+          "name": "Secondary",
+          "snippet": "import { ButtonSecondary as BankaiButtonSecondary } from '@driponfleek/bankai-ui-buttons';\n\nconst ButtonSecondary = () => (\n  <BankaiButtonSecondary\n    contextCls=\"\"\n    text=\"Button Text\"\n    type=\"button\"\n    isBusy={false}\n    isDisabled={false}\n    isDynamicText={false}\n    isDestructive={false}\n  />\n);",
+          "template": [
+            "import { ButtonSecondary as BankaiButtonSecondary } from '@driponfleek/bankai-ui-buttons';\n\nconst ButtonSecondary = () => (\n  <BankaiButtonSecondary",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Button Text\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"button\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isBusy",
+              "text": "\n    isBusy={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDynamicText",
+              "text": "\n    isDynamicText={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDestructive",
+              "text": "\n    isDestructive={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "text",
+                "type",
+                "isBusy",
+                "isDisabled",
+                "isDynamicText",
+                "isDestructive"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

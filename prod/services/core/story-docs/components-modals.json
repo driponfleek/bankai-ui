@@ -1,0 +1,69 @@
+{
+  "components": {
+    "components-modals": {
+      "id": "components-modals",
+      "name": "BankaiStatusModal",
+      "path": "./stories/components/modals/StatusModal.stories.js",
+      "stories": {
+        "components-modals--modals": {
+          "id": "components-modals--modals",
+          "name": "Modal",
+          "snippet": "import { Modal as BankaiModal } from '@driponfleek/bankai-ui-modals';\n\nconst Modals = () => <BankaiModal />;",
+          "template": [
+            "import { Modal as BankaiModal } from '@driponfleek/bankai-ui-modals';\n\nconst Modals = () => <BankaiModal",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-modals--status-modals": {
+          "id": "components-modals--status-modals",
+          "name": "Status Modal",
+          "snippet": "import { StatusModal as BankaiStatusModal } from '@driponfleek/bankai-ui-modals';\n\nconst StatusModals = () => (\n  <BankaiStatusModal\n    statusText=\"Saving...\"\n    closeTimeoutMS={200}\n    isOpen={false}\n  />\n);",
+          "template": [
+            "import { StatusModal as BankaiStatusModal } from '@driponfleek/bankai-ui-modals';\n\nconst StatusModals = () => (\n  <BankaiStatusModal",
+            {
+              "kind": "attr",
+              "arg": "statusText",
+              "text": "\n    statusText=\"Saving...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeTimeoutMS",
+              "text": "\n    closeTimeoutMS={200}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "statusText",
+                "closeTimeoutMS",
+                "isOpen"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

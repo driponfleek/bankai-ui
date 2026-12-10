@@ -1,0 +1,1 @@
+import{j as e}from"./jsx-runtime-FfjNYAq_.js";import{a as l,c as r,b as c}from"./shared-1FazZD-1.js";const i=s=>{const{contextCls:a,className:o,...t}=s;return e.jsx(l,{...t,className:r(`${c}-cloud`,o,a)})};export{i as B};

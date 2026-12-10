@@ -1,0 +1,28 @@
+{
+  "components": {
+    "foundation-iconography": {
+      "id": "foundation-iconography",
+      "name": "Iconography",
+      "path": "./stories/foundation/iconography/Iconography.stories.js",
+      "stories": {
+        "foundation-iconography--icon-guidelines": {
+          "id": "foundation-iconography--icon-guidelines",
+          "name": "Icon Guidelines",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "foundation-iconography--icons": {
+          "id": "foundation-iconography--icons",
+          "name": "Icons",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

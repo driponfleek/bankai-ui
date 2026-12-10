@@ -1,0 +1,45 @@
+{
+  "components": {
+    "components-navigation": {
+      "id": "components-navigation",
+      "name": "BankaiHyperlink",
+      "path": "./stories/components/nav/Nav.stories.js",
+      "import": "import { Hyperlink as BankaiHyperlink } from '@driponfleek/bankai-ui-navigation';",
+      "stories": {
+        "components-navigation--hyperlink": {
+          "id": "components-navigation--hyperlink",
+          "name": "Hyperlink",
+          "snippet": "const Hyperlink = () => (\n  <BankaiHyperlink href=\"javascript: void(0)\" shouldOpenInNewWindow={false} />\n);",
+          "template": [
+            "const Hyperlink = () => (\n  <BankaiHyperlink",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"javascript: void(0)\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldOpenInNewWindow",
+              "text": " shouldOpenInNewWindow={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "shouldOpenInNewWindow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

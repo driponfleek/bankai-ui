@@ -1,0 +1,1 @@
+import{j as a}from"./jsx-runtime-FfjNYAq_.js";import{c as e}from"./localeUtils-jyrfXGlK.js";import{a as r}from"./BannerInfo-CUmDY8ck.js";const m=s=>{const{contextCls:n,...t}=s;return a.jsx(r,{...t,contextCls:e("bankai-banner--affirmative",n)})},b=s=>{const{contextCls:n,...t}=s;return a.jsx(r,{...t,contextCls:e("bankai-banner--danger",n)})};export{b as B,m as a};

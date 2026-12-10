@@ -1,0 +1,1 @@
+import{j as t}from"./jsx-runtime-FfjNYAq_.js";import{k as l,c as n,b as o}from"./shared-1FazZD-1.js";const i=a=>{const{contextCls:s,className:e,...r}=a;return t.jsx(l,{...r,className:n(`${o}-calendar`,e,s)})};export{i as B};

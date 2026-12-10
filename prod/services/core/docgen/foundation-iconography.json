@@ -1,0 +1,14 @@
+{
+  "components": {
+    "foundation-iconography": {
+      "id": "foundation-iconography",
+      "path": "./stories/foundation/iconography/Iconography.stories.js",
+      "name": "Iconography",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/foundation/iconography/Iconography.stories.js: (4:0)\n> 4 | export default {\n    | ^\n\n./stories/foundation/iconography/Iconography.stories.js:\nimport StoryIconGuidelines from './StoryIconGuidelines';\nimport StoryIcons from './StoryIcons';\n\nexport default {\n    title: 'Foundation/Iconography',\n};\n\nconst parameters = {\n    a11y: {\n        disable: true,\n    },\n    actions: {\n        disable: true,\n    },\n    options: {\n        showPanel: false,\n    },\n};\n\nexport const IconGuidelines = {\n    name: 'Icon Guidelines',\n    render: StoryIconGuidelines,\n    parameters,\n};\n\nexport const Icons = {\n    name: 'Icons',\n    render: StoryIcons,\n    parameters,\n};\n"
+      }
+    }
+  }
+}

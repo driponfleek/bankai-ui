@@ -1,0 +1,31 @@
+{
+  "components": {
+    "components-notifications": {
+      "id": "components-notifications",
+      "name": "BankaiToaster",
+      "path": "./stories/components/notifications/Toaster.stories.js",
+      "import": "import { Toaster as BankaiToaster } from '@driponfleek/bankai-ui-notifications';",
+      "stories": {
+        "components-notifications--toasters": {
+          "id": "components-notifications--toasters",
+          "name": "Toaster",
+          "snippet": "const Toasters = () => <BankaiToaster />;",
+          "template": [
+            "const Toasters = () => <BankaiToaster",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

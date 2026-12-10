@@ -1,0 +1,31 @@
+{
+  "components": {
+    "components-tab-views": {
+      "id": "components-tab-views",
+      "name": "BankaiTabs",
+      "path": "./stories/components/tabs/Tabs.stories.js",
+      "import": "import { Tabs as BankaiTabs } from '@driponfleek/bankai-ui-tabs';",
+      "stories": {
+        "components-tab-views--tabs": {
+          "id": "components-tab-views--tabs",
+          "name": "Tabs",
+          "snippet": "const Tabs = () => <BankaiTabs />;",
+          "template": [
+            "const Tabs = () => <BankaiTabs",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-callouts-banners": {
+      "id": "components-callouts-banners",
+      "path": "./stories/components/callouts/Banners.stories.js",
+      "name": "BankaiBanner",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiBanner\" component.\nstories/components/callouts/Banners.stories.js: (9:0)\n> 9 | export default {\n    | ^\n\n./stories/components/callouts/Banners.stories.js:\nimport { Banner as BankaiBanner } from '@driponfleek/bankai-ui-callouts';\nimport StoryBanner from './StoryBanner';\nimport StoryBannerAffirmative from './StoryBannerAffirmative';\nimport StoryBannerCautionary from './StoryBannerCautionary';\nimport StoryBannerDanger from './StoryBannerDanger';\nimport StoryBannerInfo from './StoryBannerInfo';\nimport { args, argTypes } from './args/bannerArgs';\n\nexport default {\n    title: 'Components/Callouts/Banners',\n    component: BankaiBanner,\n    args,\n    argTypes,\n};\n\nexport const Banner = {\n    name: 'Default',\n    render: StoryBanner,\n};\n\nexport const BannerAffirmative = {\n    name: 'Affirmative',\n    render: StoryBannerAffirmative,\n};\n\nexport const BannerCautionary = {\n    name: 'Cautionary',\n    render: StoryBannerCautionary,\n};\n\nexport const BannerDanger = {\n    name: 'Danger',\n    render: StoryBannerDanger,\n};\n\nexport const BannerInfo = {\n    name: 'Info',\n    render: StoryBannerInfo,\n};\n"
+      }
+    }
+  }
+}

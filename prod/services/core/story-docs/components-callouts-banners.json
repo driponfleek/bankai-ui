@@ -1,0 +1,243 @@
+{
+  "components": {
+    "components-callouts-banners": {
+      "id": "components-callouts-banners",
+      "name": "BankaiBanner",
+      "path": "./stories/components/callouts/Banners.stories.js",
+      "import": "import { Banner as BankaiBanner } from '@driponfleek/bankai-ui-callouts';",
+      "stories": {
+        "components-callouts-banners--banner": {
+          "id": "components-callouts-banners--banner",
+          "name": "Default",
+          "snippet": "const Banner = () => (\n  <BankaiBanner\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Banner\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const Banner = () => (\n  <BankaiBanner",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Banner\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-banners--banner-affirmative": {
+          "id": "components-callouts-banners--banner-affirmative",
+          "name": "Affirmative",
+          "snippet": "const BannerAffirmative = () => (\n  <BankaiBanner\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Banner\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const BannerAffirmative = () => (\n  <BankaiBanner",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Banner\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-banners--banner-cautionary": {
+          "id": "components-callouts-banners--banner-cautionary",
+          "name": "Cautionary",
+          "snippet": "const BannerCautionary = () => (\n  <BankaiBanner\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Banner\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const BannerCautionary = () => (\n  <BankaiBanner",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Banner\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-banners--banner-danger": {
+          "id": "components-callouts-banners--banner-danger",
+          "name": "Danger",
+          "snippet": "const BannerDanger = () => (\n  <BankaiBanner\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Banner\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const BannerDanger = () => (\n  <BankaiBanner",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Banner\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-banners--banner-info": {
+          "id": "components-callouts-banners--banner-info",
+          "name": "Info",
+          "snippet": "const BannerInfo = () => (\n  <BankaiBanner\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Banner\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const BannerInfo = () => (\n  <BankaiBanner",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Banner\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

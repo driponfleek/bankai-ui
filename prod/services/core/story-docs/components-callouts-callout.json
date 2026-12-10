@@ -1,0 +1,243 @@
+{
+  "components": {
+    "components-callouts-callout": {
+      "id": "components-callouts-callout",
+      "name": "BankaiCallout",
+      "path": "./stories/components/callouts/Callouts.stories.js",
+      "import": "import { Callout as BankaiCallout } from '@driponfleek/bankai-ui-callouts';",
+      "stories": {
+        "components-callouts-callout--callout": {
+          "id": "components-callouts-callout--callout",
+          "name": "Default",
+          "snippet": "const Callout = () => (\n  <BankaiCallout\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Callout\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const Callout = () => (\n  <BankaiCallout",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Callout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-callout--callout-affirmative": {
+          "id": "components-callouts-callout--callout-affirmative",
+          "name": "Affirmative",
+          "snippet": "const CalloutAffirmative = () => (\n  <BankaiCallout\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Callout\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const CalloutAffirmative = () => (\n  <BankaiCallout",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Callout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-callout--callout-cautionary": {
+          "id": "components-callouts-callout--callout-cautionary",
+          "name": "Cautionary",
+          "snippet": "const CalloutCautionary = () => (\n  <BankaiCallout\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Callout\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const CalloutCautionary = () => (\n  <BankaiCallout",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Callout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-callout--callout-danger": {
+          "id": "components-callouts-callout--callout-danger",
+          "name": "Danger",
+          "snippet": "const CalloutDanger = () => (\n  <BankaiCallout\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Callout\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const CalloutDanger = () => (\n  <BankaiCallout",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Callout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-callouts-callout--callout-info": {
+          "id": "components-callouts-callout--callout-info",
+          "name": "Info",
+          "snippet": "const CalloutInfo = () => (\n  <BankaiCallout\n    contextCls=\"\"\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"\n    title=\"Callout\"\n    headingLvl={2}\n  />\n);",
+          "template": [
+            "const CalloutInfo = () => (\n  <BankaiCallout",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": "\n    msg=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Callout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "msg",
+                "title",
+                "headingLvl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

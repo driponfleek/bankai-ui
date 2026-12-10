@@ -1,0 +1,211 @@
+{
+  "components": {
+    "components-loading": {
+      "id": "components-loading",
+      "name": "BankaiLoadingState",
+      "path": "./stories/components/loading/LoadingState.stories.js",
+      "stories": {
+        "components-loading--loading-bars": {
+          "id": "components-loading--loading-bars",
+          "name": "Loading Bars",
+          "snippet": "import { LoadingBars as BankaiLoadingBars } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingBars = () => <BankaiLoadingBars />;",
+          "template": [
+            "import { LoadingBars as BankaiLoadingBars } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingBars = () => <BankaiLoadingBars",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-loading--loading-dots": {
+          "id": "components-loading--loading-dots",
+          "name": "Loading Dots",
+          "snippet": "import { LoadingDots as BankaiLoadingDots } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingDots = () => <BankaiLoadingDots />;",
+          "template": [
+            "import { LoadingDots as BankaiLoadingDots } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingDots = () => <BankaiLoadingDots",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-loading--loading-flow": {
+          "id": "components-loading--loading-flow",
+          "name": "Loading Flow",
+          "snippet": "import { LoadingFlow as BankaiLoadingFlow } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingFlow = () => (\n  <BankaiLoadingFlow\n    contextCls=\"\"\n    isLoading\n    hasError={false}\n    errorStateProps={{\n        msg: 'Please try again.',\n        title: 'Something Went Wrong',\n    }}\n    loadingStateProps={{\n        msg: 'Please wait...',\n        title: 'Loading',\n    }}\n  />\n);",
+          "template": [
+            "import { LoadingFlow as BankaiLoadingFlow } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingFlow = () => (\n  <BankaiLoadingFlow",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasError",
+              "text": "\n    hasError={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "errorStateProps",
+              "text": "\n    errorStateProps={{\n        msg: 'Please try again.',\n        title: 'Something Went Wrong',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingStateProps",
+              "text": "\n    loadingStateProps={{\n        msg: 'Please wait...',\n        title: 'Loading',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "isLoading",
+                "hasError",
+                "errorStateProps",
+                "loadingStateProps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-loading--loading-skeleton": {
+          "id": "components-loading--loading-skeleton",
+          "name": "Loading Skeleton",
+          "snippet": "import { LoadingSkeleton as BankaiLoadingSkeleton } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSkeleton = () => <BankaiLoadingSkeleton />;",
+          "template": [
+            "import { LoadingSkeleton as BankaiLoadingSkeleton } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSkeleton = () => <BankaiLoadingSkeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-loading--loading-spheres": {
+          "id": "components-loading--loading-spheres",
+          "name": "Loading Spheres",
+          "snippet": "import { LoadingSpheres as BankaiLoadingSpheres } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSpheres = () => <BankaiLoadingSpheres />;",
+          "template": [
+            "import { LoadingSpheres as BankaiLoadingSpheres } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSpheres = () => <BankaiLoadingSpheres",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-loading--loading-spinners": {
+          "id": "components-loading--loading-spinners",
+          "name": "Loading Spinners",
+          "snippet": "import { LoadingSpinners as BankaiLoadingSpinners } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSpinners = () => <BankaiLoadingSpinners />;",
+          "template": [
+            "import { LoadingSpinners as BankaiLoadingSpinners } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSpinners = () => <BankaiLoadingSpinners",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-loading--loading-squares": {
+          "id": "components-loading--loading-squares",
+          "name": "Loading Squares",
+          "snippet": "import { LoadingSquares as BankaiLoadingSquares } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSquares = () => <BankaiLoadingSquares />;",
+          "template": [
+            "import { LoadingSquares as BankaiLoadingSquares } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingSquares = () => <BankaiLoadingSquares",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: args` could not be resolved statically."
+        },
+        "components-loading--loading-state": {
+          "id": "components-loading--loading-state",
+          "name": "Loading State",
+          "snippet": "import { LoadingState as BankaiLoadingState } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingState = () => (\n  <BankaiLoadingState contextCls=\"\" title=\"Loading\" msg=\"Please wait...\" />\n);",
+          "template": [
+            "import { LoadingState as BankaiLoadingState } from '@driponfleek/bankai-ui-loading';\n\nconst LoadingState = () => (\n  <BankaiLoadingState",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "msg",
+              "text": " msg=\"Please wait...\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "title",
+                "msg"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

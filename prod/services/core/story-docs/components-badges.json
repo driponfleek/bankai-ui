@@ -1,0 +1,173 @@
+{
+  "components": {
+    "components-badges": {
+      "id": "components-badges",
+      "name": "BankaiBadge",
+      "path": "./stories/components/badges/Badges.stories.js",
+      "import": "import { Badge as BankaiBadge } from '@driponfleek/bankai-ui-badges';",
+      "stories": {
+        "components-badges--badge": {
+          "id": "components-badges--badge",
+          "name": "Default",
+          "snippet": "const Badge = () => <BankaiBadge contextCls=\"\" isPill />;",
+          "template": [
+            "const Badge = () => <BankaiBadge",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isPill",
+              "text": " isPill",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "isPill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badges--affirmative": {
+          "id": "components-badges--affirmative",
+          "name": "Affirmative",
+          "snippet": "const Affirmative = () => <BankaiBadge contextCls=\"\" isPill />;",
+          "template": [
+            "const Affirmative = () => <BankaiBadge",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isPill",
+              "text": " isPill",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "isPill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badges--cautionary": {
+          "id": "components-badges--cautionary",
+          "name": "Cautionary",
+          "snippet": "const Cautionary = () => <BankaiBadge contextCls=\"\" isPill />;",
+          "template": [
+            "const Cautionary = () => <BankaiBadge",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isPill",
+              "text": " isPill",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "isPill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badges--danger": {
+          "id": "components-badges--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <BankaiBadge contextCls=\"\" isPill />;",
+          "template": [
+            "const Danger = () => <BankaiBadge",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isPill",
+              "text": " isPill",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "isPill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badges--info": {
+          "id": "components-badges--info",
+          "name": "Info",
+          "snippet": "const Info = () => <BankaiBadge contextCls=\"\" isPill />;",
+          "template": [
+            "const Info = () => <BankaiBadge",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": " contextCls=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isPill",
+              "text": " isPill",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "isPill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

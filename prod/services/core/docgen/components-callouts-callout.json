@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-callouts-callout": {
+      "id": "components-callouts-callout",
+      "path": "./stories/components/callouts/Callouts.stories.js",
+      "name": "BankaiCallout",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiCallout\" component.\nstories/components/callouts/Callouts.stories.js: (9:0)\n> 9 | export default {\n    | ^\n\n./stories/components/callouts/Callouts.stories.js:\nimport { Callout as BankaiCallout } from '@driponfleek/bankai-ui-callouts';\nimport StoryCallout from './StoryCallout';\nimport StoryCalloutAffirmative from './StoryCalloutAffirmative';\nimport StoryCalloutCautionary from './StoryCalloutCautionary';\nimport StoryCalloutDanger from './StoryCalloutDanger';\nimport StoryCalloutInfo from './StoryCalloutInfo';\nimport { args, argTypes } from './args/calloutArgs';\n\nexport default {\n    title: 'Components/Callouts/Callout',\n    component: BankaiCallout,\n    args,\n    argTypes,\n};\n\nexport const Callout = {\n    name: 'Default',\n    render: StoryCallout,\n};\n\nexport const CalloutAffirmative = {\n    name: 'Affirmative',\n    render: StoryCalloutAffirmative,\n};\n\nexport const CalloutCautionary = {\n    name: 'Cautionary',\n    render: StoryCalloutCautionary,\n};\n\nexport const CalloutDanger = {\n    name: 'Danger',\n    render: StoryCalloutDanger,\n};\n\nexport const CalloutInfo = {\n    name: 'Info',\n    render: StoryCalloutInfo,\n};\n"
+      }
+    }
+  }
+}

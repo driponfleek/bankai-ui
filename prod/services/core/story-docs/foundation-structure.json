@@ -1,0 +1,20 @@
+{
+  "components": {
+    "foundation-structure": {
+      "id": "foundation-structure",
+      "name": "Structure",
+      "path": "./stories/foundation/layout/Layout.stories.js",
+      "stories": {
+        "foundation-structure--color-palette": {
+          "id": "foundation-structure--color-palette",
+          "name": "Layout",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

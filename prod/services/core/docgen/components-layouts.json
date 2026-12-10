@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-layouts": {
+      "id": "components-layouts",
+      "path": "./stories/components/layouts/Tile.stories.js",
+      "name": "BankaiTile",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiTile\" component.\nstories/components/layouts/Tile.stories.js: (5:0)\n> 5 | export default {\n    | ^\n\n./stories/components/layouts/Tile.stories.js:\nimport { Tile as BankaiTile } from '@driponfleek/bankai-ui-layouts';\nimport StoryTile from './StoryTile';\nimport { argTypes, args } from './args/tileArgs';\n\nexport default {\n    title: 'Components/Layouts',\n    component: BankaiTile,\n    argTypes,\n    args,\n};\n\nexport const Tile = {\n    name: 'Tile',\n    render: StoryTile,\n    component: BankaiTile,\n};\n"
+      }
+    }
+  }
+}

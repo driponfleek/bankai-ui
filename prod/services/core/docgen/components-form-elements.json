@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-form-elements": {
+      "id": "components-form-elements",
+      "path": "./stories/components/form-elements/ToggleSwitch.stories.js",
+      "name": "BankaiToggleSwitch",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BankaiToggleSwitch\" component.\nstories/components/form-elements/ToggleSwitch.stories.js: (4:0)\n> 4 | export default {\n    | ^\n\n./stories/components/form-elements/ToggleSwitch.stories.js:\nimport { ToggleSwitch as BankaiToggleSwitch } from '@driponfleek/bankai-ui-form-elements';\nimport StoryToggleSwitch from './StoryToggleSwitch';\n\nexport default {\n    title: 'Components/Form Elements',\n    component: BankaiToggleSwitch,\n};\n\nexport const ToggleSwitch = {\n    name: 'Toggle Switch',\n    render: StoryToggleSwitch,\n};\n"
+      }
+    }
+  }
+}

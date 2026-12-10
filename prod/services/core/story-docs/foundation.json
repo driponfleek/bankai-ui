@@ -1,0 +1,20 @@
+{
+  "components": {
+    "foundation": {
+      "id": "foundation",
+      "name": "Foundation",
+      "path": "./stories/foundation/principles/GuidingPrinciples.stories.js",
+      "stories": {
+        "foundation--guiding-principles": {
+          "id": "foundation--guiding-principles",
+          "name": "Guiding Principles",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

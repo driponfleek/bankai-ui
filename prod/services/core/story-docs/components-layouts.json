@@ -1,0 +1,75 @@
+{
+  "components": {
+    "components-layouts": {
+      "id": "components-layouts",
+      "name": "BankaiTile",
+      "path": "./stories/components/layouts/Tile.stories.js",
+      "stories": {
+        "components-layouts--form-layout": {
+          "id": "components-layouts--form-layout",
+          "name": "Form Layout",
+          "snippet": "import { FormLayout as BankaiFormLayout } from '@driponfleek/bankai-ui-layouts';\n\nconst FormLayout = () => <BankaiFormLayout />;",
+          "template": [
+            "import { FormLayout as BankaiFormLayout } from '@driponfleek/bankai-ui-layouts';\n\nconst FormLayout = () => <BankaiFormLayout",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-layouts--tile": {
+          "id": "components-layouts--tile",
+          "name": "Tile",
+          "snippet": "import { Tile as BankaiTile } from '@driponfleek/bankai-ui-layouts';\n\nconst Tile = () => (\n  <BankaiTile\n    contextCls=\"\"\n    headingContent=\"Heading Text\"\n    headingLvl={2}\n    shouldPadContent\n  />\n);",
+          "template": [
+            "import { Tile as BankaiTile } from '@driponfleek/bankai-ui-layouts';\n\nconst Tile = () => (\n  <BankaiTile",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingContent",
+              "text": "\n    headingContent=\"Heading Text\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingLvl",
+              "text": "\n    headingLvl={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldPadContent",
+              "text": "\n    shouldPadContent",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "contextCls",
+                "headingContent",
+                "headingLvl",
+                "shouldPadContent"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
