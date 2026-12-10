@@ -54,10 +54,7 @@ const SectionForm = (props) => {
 
     return (
         <StorySection>
-            <StickySection
-                contextCls={`${baseCls}__form-container`}
-                scrollingContainerCSSClass={baseCls}
-            >
+            <StickySection contextCls={`${baseCls}__form-container`}>
                 <FormLayout>
                     <FormLayoutSection>
                         <DynamicFormRow
