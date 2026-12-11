@@ -1,1 +1,0 @@
-import{j as r}from"./iframe-CyX0dB-1.js";import{t as o,c,b as n,u as l}from"./shared-D7n34m-_.js";const x=s=>{const{contextCls:a,className:t,...e}=s;return r.jsx(o,{...e,className:c(`${n}-edit`,t,a)})},N=s=>{const{contextCls:a,className:t,...e}=s;return r.jsx(l,{...e,className:c(`${n}-trash`,t,a)})};export{x as B,N as a};
