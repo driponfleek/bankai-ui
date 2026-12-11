@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import cx from 'classnames';
 
 // Styles
@@ -6,6 +5,7 @@ import './styles/tab.scss';
 
 /**
  * @param {Object} props
+ * @param {Object} [props.ref] - Ref to the root element
  * @param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element
  * @param {boolean} [props.isActive] - Whether the tab is the active tab
  * @param {boolean} [props.isDisabled] - Whether the tab is disabled
@@ -14,7 +14,7 @@ import './styles/tab.scss';
  * @param {string} [props.tabId] - The consumer's ID for the tab
  * @param {string} [props.text] - Tab label text
  */
-const Tab = forwardRef((props, ref) => {
+const Tab = (props) => {
     const {
         contextCls,
         isActive = false,
@@ -24,6 +24,7 @@ const Tab = forwardRef((props, ref) => {
         // eslint-disable-next-line no-unused-vars
         tabId,
         children,
+        ref,
         renderIcon,
         text,
         ...rest
@@ -61,8 +62,6 @@ const Tab = forwardRef((props, ref) => {
             {children}
         </div>
     );
-});
-
-Tab.displayName = 'Tab';
+};
 
 export default Tab;
