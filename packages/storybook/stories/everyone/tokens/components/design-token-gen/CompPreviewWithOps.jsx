@@ -4,7 +4,7 @@ import {
     genSBBaseCls,
 } from '@driponfleek/bankai-lib-storybook';
 import { genCSSVars } from '@driponfleek/bankai-lib-theme-utils';
-import { Helmet } from 'react-helmet';
+import { createPortal } from 'react-dom';
 import { getCompTheme } from '../../utils/designTokenGenStoryUtils';
 
 // Styles
@@ -36,11 +36,7 @@ const CompPreviewWithOps = (props) => {
 
     return (
         <div className={cx(baseCls, contextCls)}>
-            {hasTokens && (
-                <Helmet>
-                    <style>{theme}</style>
-                </Helmet>
-            )}
+            {hasTokens && createPortal(<style>{theme}</style>, document.head)}
             {children && (
                 <ComponentPreview contextCls={`${baseCls}__preview-container`}>
                     {children}
