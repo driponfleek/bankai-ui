@@ -1,0 +1,1 @@
+import{j as n,S as c}from"./iframe-ByOxhQSD.js";import{H as r,c as i}from"./localeUtils-BPKh4eYi.js";const S=t=>{const{contextCls:s,...o}=t,e=`${c}section-title`;return n.jsx(r,{contextCls:i(e,s),...o})};export{S};

@@ -1,5 +1,0 @@
-import{j as e,a as t}from"./iframe-B5VZ4IOA.js";import{S as a,P as i,a as d,b as m}from"./sharedArgs-DqFGxUfj.js";import{S as c,H as s,g}from"./localeUtils-Ca1HTTHn.js";import{C as p}from"./ComponentPreview-BtkcK5CY.js";import{S as l}from"./StoryLayout-DiATLKZ2.js";import{h}from"./sharedArgs-D9HXLb-Q.js";import"./preload-helper-D9Z9MdNV.js";import"./storiesConfigUtils-D5_kLrSv.js";import"./argTypesUtils-4NuwDgZB.js";const S=o=>{const{headingLvl:n}=o;return e.jsx(c,{children:e.jsx(p,{shouldCheckA11Y:!0,children:e.jsxs(s,{...o,children:["Heading Text (Level ",n,")"]})})})},y=o=>{const n=t("heading");return e.jsx(l,{contextCls:n,pkgVer:i.version,title:g("stories.components.typography.heading.title"),subTitle:a,children:e.jsx(S,{...o})})},u={...d,headingLvl:2},x={...m,...h},P={title:"Components/Typography",component:s,argTypes:x,args:u},r={name:"Heading",render:y,component:s},b=["Heading"];r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
-    name: 'Heading',
-    render: StoryHeading,
-    component: BankaiHeading,
-}`,...r.parameters?.docs?.source}}};export{r as Heading,b as __namedExportsOrder,P as default};
