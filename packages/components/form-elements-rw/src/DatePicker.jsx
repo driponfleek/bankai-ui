@@ -48,7 +48,7 @@ const DatePicker = (props) => {
         hasError = false,
         shouldHideDropdownBtn = false,
         onBlur = DatePicker.onBlur,
-        onChange = DatePicker.on,
+        onChange = DatePicker.onChange,
         onCurrentDateChange = DatePicker.onCurrentDateChange,
         onFocus = DatePicker.onFocus,
         onKeyDown = DatePicker.onKeyDown,
