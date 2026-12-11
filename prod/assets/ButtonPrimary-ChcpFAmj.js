@@ -1,0 +1,1 @@
+import{j as i}from"./iframe-B5VZ4IOA.js";import{c as m}from"./localeUtils-Ca1HTTHn.js";import{b as a,c as r}from"./Button-Bj5XPGQp.js";const u=s=>{const{contextCls:o,isDestructive:t,...e}=s,c={[`${r}--primary`]:!t,[`${r}--primary-destructive`]:t};return i.jsx(a,{...e,contextCls:m(c,o)})};export{u as B};
