@@ -81,9 +81,6 @@ const Tabs = (props) => {
             ListComponent: TabsList,
         });
     const tabs = getTabs(items);
-    const tabsKey = tabs
-        .map((tab) => `${tab.id}:${!!tab.isDisabled}`)
-        .join('|');
     const isControlled = controlledActiveTabId !== undefined;
     const [uncontrolledActiveTabId, setUncontrolledActiveTabId] =
         useState(defaultActiveTabId);
@@ -105,6 +102,14 @@ const Tabs = (props) => {
     const listRef = useRef();
     const callbacksRef = useRef({});
     const prevActiveTabIdRef = useRef();
+    // Joined so the warning effect only re-runs when the warnings change
+    const warningsKey = getTabsWarnings(tabs, requestedTabId, {
+        missingIdCount,
+        unknownCount,
+    }).join('\n');
+    const isPendingRemovalDone =
+        !!pendingRemoval &&
+        !tabs.some((tab) => tab.id === pendingRemoval.removedTabId);
     const modCls = getModCls(
         { hasMicrointeractions, isListAtEnd, isVerticalTabs, variant },
         baseCls,
@@ -115,12 +120,10 @@ const Tabs = (props) => {
     });
 
     useEffect(() => {
-        getTabsWarnings(tabs, requestedTabId, {
-            missingIdCount,
-            unknownCount,
-        }).forEach(warn);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [tabsKey, requestedTabId, missingIdCount, unknownCount]);
+        if (warningsKey) {
+            warningsKey.split('\n').forEach(warn);
+        }
+    }, [warningsKey]);
 
     useEffect(() => {
         if (activeTabId === undefined || activeTabId === requestedTabId) {
@@ -153,20 +156,13 @@ const Tabs = (props) => {
     }, [activeTabId]);
 
     useEffect(() => {
-        if (!pendingRemoval) {
+        if (!pendingRemoval || !isPendingRemovalDone) {
             return;
         }
 
-        const isRemoved = !tabs.some(
-            (tab) => tab.id === pendingRemoval.removedTabId,
-        );
-
-        if (isRemoved) {
-            tabRefs.current.get(pendingRemoval.focusTabId)?.focus();
-            setPendingRemoval();
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [tabsKey, pendingRemoval]);
+        tabRefs.current.get(pendingRemoval.focusTabId)?.focus();
+        setPendingRemoval();
+    }, [pendingRemoval, isPendingRemovalDone]);
 
     const focusTab = (tabId) => {
         tabRefs.current.get(tabId)?.focus();
