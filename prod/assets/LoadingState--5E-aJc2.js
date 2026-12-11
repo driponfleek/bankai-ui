@@ -1,0 +1,1 @@
+import{j as a}from"./iframe-CyX0dB-1.js";import{c as n}from"./localeUtils-CndXBJ0Y.js";import{L as e}from"./LoadingSpinners-9svmXiWr.js";import{C as i}from"./Callout-4gRzdMCX.js";const C=t=>{const{contextCls:o,renderIcon:s=e,...r}=t;return a.jsx(i,{...r,renderIcon:s,contextCls:n("bankai-loading-state",o)})};export{C as L};
