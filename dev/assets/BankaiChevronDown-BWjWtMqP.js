@@ -1,1 +1,0 @@
-import{j as n}from"./iframe-f95Ooau3.js";import{l as r,c as t,b as c}from"./shared-BlVLQDec.js";const i=s=>{const{contextCls:o,className:a,...e}=s;return n.jsx(r,{...e,className:t(`${c}-chevron-down`,a,o)})};export{i as B};
