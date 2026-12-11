@@ -1,5 +1,0 @@
-import{j as t,a as n}from"./iframe-CyX0dB-1.js";import{S as i,g as r}from"./localeUtils-CndXBJ0Y.js";import{P as s}from"./Paragraph-BELjcEwM.js";import{O as c,a as o}from"./OmniListItem-Db_0xavC.js";import{S as l}from"./StoryLayout-C9ff9-A_.js";import"./preload-helper-D9Z9MdNV.js";const u=()=>t.jsxs(i,{children:[t.jsx(s,{children:"Specifications for:"}),t.jsxs(c,{children:[t.jsx(o,{children:"Spacing"}),t.jsx(o,{children:"Layout"}),t.jsx(o,{children:"Grid System"}),t.jsx(o,{children:"Elevation"})]}),t.jsx(s,{children:"Coming soon."})]}),m=()=>{const a=n("foundation-layout");return t.jsx(l,{contextCls:a,title:r("stories.foundation.structure.layout.title"),subTitle:r("titles.foundation"),children:t.jsx(u,{})})},d={a11y:{disable:!0},actions:{disable:!0},options:{showPanel:!1}},h={title:"Foundation/Structure"},e={name:"Layout",render:m,parameters:d},L=["ColorPalette"];e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
-    name: 'Layout',
-    render: StoryUILayout,
-    parameters,
-}`,...e.parameters?.docs?.source}}};export{e as ColorPalette,L as __namedExportsOrder,h as default};

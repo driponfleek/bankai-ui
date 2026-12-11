@@ -1,1 +1,0 @@
-import{j as l}from"./iframe-CyX0dB-1.js";import{d as o,c as r,b as i}from"./shared-D7n34m-_.js";const x=s=>{const{contextCls:t,className:a,...e}=s;return l.jsx(o,{...e,className:r(`${i}-text-bullet-list`,a,t)})};export{x as B};
