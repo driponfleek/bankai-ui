@@ -59,17 +59,22 @@ For the full list of component props, examples, guidance on usage and more pleas
 import { TabPanel } from '@driponfleek/bankai-ui-tabs';
 ```
 
-### TabPanelContentComposer
-For the full list of component props, examples, guidance on usage and more please reference the the [Bankai UI documentation](https://bankai-ui.com/).
+### TabItem
+Declares one tab and its panel inside `Tabs`. Place `TabsList` before or after the items to choose where the tab list renders.
 
 ```
-import { TabPanelContentComposer } from '@driponfleek/bankai-ui-tabs';
+import { Tabs, TabsList, TabItem } from '@driponfleek/bankai-ui-tabs';
+
+<Tabs>
+    <TabsList aria-label="Sections" />
+    <TabItem id="info" text="Info">…</TabItem>
+    <TabItem id="cart" text="Cart" isDisabled>…</TabItem>
+</Tabs>
 ```
 
 ## Built With
 * [React](https://github.com/facebook/react)
 * [SASS](https://github.com/sass/sass)
-* [react-aria-tabpanel](https://github.com/davidtheclark/react-aria-tabpanel)
 
 ## License
 [MIT](../../../LICENSE)

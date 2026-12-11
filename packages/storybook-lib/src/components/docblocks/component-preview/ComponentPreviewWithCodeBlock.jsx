@@ -12,6 +12,7 @@ import './styles/component-preview-with-code-block.scss';
 
 /**
  * @param {Object} props
+ * @param {string} [props.codeString] - Code to display as is; skips generating it from children
  * @param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element
  * @param {string} [props.copiedText] - Button label shown after code has been copied
  * @param {string} [props.copyText] - Button label for the copy action
@@ -26,6 +27,7 @@ import './styles/component-preview-with-code-block.scss';
  */
 const ComponentPreviewWithCodeBlock = (props) => {
     const {
+        codeString,
         contextCls,
         copyText,
         copiedText,
@@ -39,9 +41,19 @@ const ComponentPreviewWithCodeBlock = (props) => {
         children,
     } = props;
     // TODO: Need to memoize this properly
-    const codeStr = getCodeStrFromReactComponents(Children.toArray(children));
+    const getCodeString = () => {
+        if (codeString !== undefined) {
+            return codeString;
+        }
+
+        const codeStr = getCodeStrFromReactComponents(
+            Children.toArray(children),
+        );
+
+        return codeStrModifier ? codeStrModifier(codeStr) : codeStr;
+    };
     const codeBlockProps = {
-        codeString: codeStrModifier ? codeStrModifier(codeStr) : codeStr,
+        codeString: getCodeString(),
         copyText,
         copiedText,
         language,

@@ -1,5 +1,5 @@
+import { forwardRef } from 'react';
 import cx from 'classnames';
-import { Tab as ARIATab } from 'react-aria-tabpanel';
 
 // Styles
 import './styles/tab.scss';
@@ -7,20 +7,22 @@ import './styles/tab.scss';
 /**
  * @param {Object} props
  * @param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element
- * @param {string} props.id - Unique identifier for the tab, used to associate it with its panel
- * @param {string} [props.letterNavigationText] - Text used for keyboard letter navigation
- * @param {string} [props.text] - Display text for the tab
- * @param {boolean} [props.isActive] - Whether this tab is currently active
- * @param {boolean} [props.isVertical] - Whether the tab is rendered in a vertical tabs layout
- * @param {Function} [props.renderIcon] - Custom render function for the tab icon
+ * @param {boolean} [props.isActive] - Whether the tab is the active tab
+ * @param {boolean} [props.isDisabled] - Whether the tab is disabled
+ * @param {boolean} [props.isFocused] - Whether the tab has keyboard focus
+ * @param {Function} [props.renderIcon] - Render function for the tab icon
+ * @param {string} [props.tabId] - The consumer's ID for the tab
+ * @param {string} [props.text] - Tab label text
  */
-const Tab = (props) => {
+const Tab = forwardRef((props, ref) => {
     const {
         contextCls,
-        id,
-        letterNavigationText,
         isActive = false,
-        isVertical = false,
+        isDisabled = false,
+        // eslint-disable-next-line no-unused-vars
+        isFocused,
+        // eslint-disable-next-line no-unused-vars
+        tabId,
         children,
         renderIcon,
         text,
@@ -29,17 +31,11 @@ const Tab = (props) => {
     const baseCls = 'bankai-tab';
     const modCls = {
         [`${baseCls}--is-active`]: isActive,
-        [`${baseCls}--is-vertical`]: isVertical,
+        [`${baseCls}--is-disabled`]: isDisabled,
     };
 
     return (
-        <ARIATab
-            {...rest}
-            className={cx(baseCls, modCls, contextCls)}
-            id={id}
-            letterNavigationText={letterNavigationText}
-            active={isActive}
-        >
+        <div {...rest} ref={ref} className={cx(baseCls, modCls, contextCls)}>
             {!children && (
                 <div className={`${baseCls}__content`}>
                     <div className={`${baseCls}__content-inner`}>
@@ -63,8 +59,10 @@ const Tab = (props) => {
                 </div>
             )}
             {children}
-        </ARIATab>
+        </div>
     );
-};
+});
+
+Tab.displayName = 'Tab';
 
 export default Tab;

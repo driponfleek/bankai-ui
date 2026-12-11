@@ -1,5 +1,4 @@
 import cx from 'classnames';
-import { TabPanel as ARIATabPanel } from 'react-aria-tabpanel';
 
 // Styles
 import './styles/tab-panel.scss';
@@ -7,22 +6,18 @@ import './styles/tab-panel.scss';
 /**
  * @param {Object} props
  * @param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element
- * @param {string} props.tabId - ID of the associated tab that controls this panel
- * @param {boolean} [props.isActive] - Whether this panel is currently visible
+ * @param {boolean} [props.isActive] - Whether the panel belongs to the active tab
+ * @param {string} [props.tabId] - The consumer's ID for the panel's tab
  */
 const TabPanel = (props) => {
-    const { contextCls, tabId, isActive = false, children, ...rest } = props;
+    // eslint-disable-next-line no-unused-vars
+    const { contextCls, isActive, tabId, children, ...rest } = props;
     const baseCls = 'bankai-tab-panel';
 
     return (
-        <ARIATabPanel
-            {...rest}
-            className={cx(baseCls, contextCls)}
-            tabId={tabId}
-            active={isActive}
-        >
+        <div {...rest} className={cx(baseCls, contextCls)}>
             {children}
-        </ARIATabPanel>
+        </div>
     );
 };
 

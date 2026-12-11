@@ -3,8 +3,7 @@
     "dependencies": {
         "@driponfleek/bankai-lib-style-utils": "^0.1.0",
         "@driponfleek/bankai-lib-theme-utils": "^0.1.0",
-        "@driponfleek/bankai-ui-typography": "^0.1.0",
-        "react-aria-tabpanel": "4.4.0"
+        "@driponfleek/bankai-ui-typography": "^0.1.0"
     },
     "description": "Bankai tabs",
     "devDependencies": {
@@ -12,7 +11,7 @@
     },
     "exports": {
         ".": {
-            "storybook-dev":"./index.js",
+            "storybook-dev": "./index.js",
             "default": "./dist/bankai-ui-tabs.js"
         },
         "./package.json": "./package.json"
