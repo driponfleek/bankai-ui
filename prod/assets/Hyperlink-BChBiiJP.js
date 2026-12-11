@@ -1,1 +1,0 @@
-import{j as l}from"./iframe-Ch0Z3_nb.js";import{c as i}from"./localeUtils-oakjESaL.js";const m=r=>{const{href:e,shouldOpenInNewWindow:n=!1,contextCls:o,children:s,...t}=r,a={...t,href:e,...n&&{target:"_blank",rel:"noopener noreferrer"}};return l.jsx("a",{...a,className:i("bankai-hyperlink",o),children:s})};export{m as H};

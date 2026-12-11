@@ -1,1 +1,0 @@
-import{j as e,a as c}from"./iframe-Ch0Z3_nb.js";import{c as n}from"./localeUtils-oakjESaL.js";const m=a=>{const{contextCls:o,children:t}=a,s=c("code-tag");return e.jsx("code",{className:n(s,o),children:e.jsx("span",{className:`${s}__content`,children:t})})};export{m as C};

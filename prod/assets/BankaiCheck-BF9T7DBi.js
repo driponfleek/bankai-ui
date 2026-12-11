@@ -1,1 +1,0 @@
-import{j as c}from"./iframe-Ch0Z3_nb.js";import{f as o,c as r,b as m}from"./shared-BIGkUj93.js";const i=s=>{const{contextCls:a,className:e,...t}=s;return c.jsx(o,{...t,className:r(`${m}-check`,e,a)})};export{i as B};
