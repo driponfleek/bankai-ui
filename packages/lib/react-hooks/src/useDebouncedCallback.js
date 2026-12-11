@@ -11,19 +11,32 @@ import debounce from 'lodash.debounce';
  */
 const useDebouncedCallback = (callback, delay = 300) => {
     const callbackRef = useRef(callback);
+    const debouncedRef = useRef();
 
     useEffect(() => {
         callbackRef.current = callback;
     }, [callback]);
 
-    const debouncedCallback = useMemo(
-        () => debounce((...args) => callbackRef.current(...args), delay),
-        [delay],
-    );
+    // Created in an effect so refs are only read outside render
+    useEffect(() => {
+        const debounced = debounce(
+            (...args) => callbackRef.current(...args),
+            delay,
+        );
 
-    useEffect(() => () => debouncedCallback.flush(), [debouncedCallback]);
+        debouncedRef.current = debounced;
 
-    return debouncedCallback;
+        return () => debounced.flush();
+    }, [delay]);
+
+    return useMemo(() => {
+        const debouncedCallback = (...args) => debouncedRef.current?.(...args);
+
+        debouncedCallback.cancel = () => debouncedRef.current?.cancel();
+        debouncedCallback.flush = () => debouncedRef.current?.flush();
+
+        return debouncedCallback;
+    }, []);
 };
 
 export default useDebouncedCallback;
