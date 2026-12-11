@@ -32,6 +32,7 @@ const reactLintConfig = [
         },
         rules: {
             ...reactPlugin.configs.flat.recommended.rules,
+            ...reactHooksPlugin.configs['recommended-latest'].rules,
             'react-hooks/rules-of-hooks': 2,
             'react-hooks/exhaustive-deps': 2,
             ...jsxA11yPlugin.flatConfigs.recommended.rules,

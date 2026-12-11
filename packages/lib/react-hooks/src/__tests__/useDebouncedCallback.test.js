@@ -78,4 +78,46 @@ describe('useDebouncedCallback', () => {
         expect(callback).toHaveBeenCalledTimes(1);
         expect(callback).toHaveBeenCalledWith('final');
     });
+
+    it('should drop a pending call when cancelled', () => {
+        const callback = jest.fn();
+        const { result } = renderHook(() =>
+            useDebouncedCallback(callback, 200),
+        );
+
+        act(() => {
+            result.current('a');
+            result.current.cancel();
+            jest.advanceTimersByTime(200);
+        });
+
+        expect(callback).not.toHaveBeenCalled();
+    });
+
+    it('should flush a pending call and use the new delay when the delay changes', () => {
+        const callback = jest.fn();
+        const { result, rerender } = renderHook(
+            ({ delay }) => useDebouncedCallback(callback, delay),
+            { initialProps: { delay: 200 } },
+        );
+        const first = result.current;
+
+        act(() => {
+            result.current('a');
+        });
+        rerender({ delay: 500 });
+        expect(callback).toHaveBeenCalledWith('a');
+
+        act(() => {
+            result.current('b');
+            jest.advanceTimersByTime(200);
+        });
+        expect(callback).toHaveBeenCalledTimes(1);
+
+        act(() => {
+            jest.advanceTimersByTime(300);
+        });
+        expect(callback).toHaveBeenLastCalledWith('b');
+        expect(result.current).toBe(first);
+    });
 });
