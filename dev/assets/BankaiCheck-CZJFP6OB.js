@@ -1,0 +1,1 @@
+import{j as c}from"./iframe-f95Ooau3.js";import{f as o,c as r,b as m}from"./shared-BlVLQDec.js";const i=s=>{const{contextCls:a,className:e,...t}=s;return c.jsx(o,{...t,className:r(`${m}-check`,e,a)})};export{i as B};

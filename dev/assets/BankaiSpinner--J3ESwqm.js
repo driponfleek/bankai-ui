@@ -1,1 +1,0 @@
-import{j as t}from"./iframe-DuwxVoCJ.js";import{g as n,c as o,b as m}from"./shared-D4xaAdLm.js";const l=s=>{const{contextCls:a,className:e,...r}=s;return t.jsx(n,{...r,className:o(`${m}-spinner`,e,a)})};export{l as B};
