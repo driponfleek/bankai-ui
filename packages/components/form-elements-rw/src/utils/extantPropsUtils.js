@@ -2,6 +2,15 @@ import { defaultFormats as dFormats } from '../nls/RWDateLocalizer';
 
 const getSanatizedId = (id) => id.replace(/_input/, '');
 
+// react-widgets sets these through defaultProps, which React 19 ignores on function components
+const DATE_PICKER_MIN = new Date(1900, 0, 1);
+const DATE_PICKER_MAX = new Date(2099, 11, 31);
+const TIME_INPUT_DEFAULTS = {
+    emptyCharacter: '-',
+    hoursAddon: ':',
+    padValues: true,
+};
+
 export const getComboboxExtantProps = (props) => {
     const {
         contextCls,
@@ -57,9 +66,13 @@ export const getDatePickerExtantProps = (props) => {
         shouldDropUp = false,
         shouldHideDropdownBtn,
         formats = dFormats,
+        max = DATE_PICKER_MAX,
+        min = DATE_PICKER_MIN,
+        timeInputProps,
+        timePrecision = 'minutes',
         valueDisplayFormat = dFormats.date,
         onBlur,
-        onchange,
+        onChange,
         onCurrentDateChange,
         onFocus,
         onKeyDown,
@@ -74,6 +87,10 @@ export const getDatePickerExtantProps = (props) => {
         ...rest,
         ...(id && { id: getSanatizedId(id) }),
         formats,
+        max,
+        min,
+        timeInputProps: { ...TIME_INPUT_DEFAULTS, ...timeInputProps },
+        timePrecision,
         valueDisplayFormat,
         autoFocus: shouldAutoFocus,
         defaultOpen: isDefaultOpen,
@@ -166,6 +183,10 @@ export const getNumberPickerExtantProps = (props) => {
         isDisabled,
         isReadOnly,
         shouldAutoFocus,
+        max = Infinity,
+        min = -Infinity,
+        precision = 'auto',
+        step = 1,
         onBlur,
         onChange,
         onChangeComplete,
@@ -180,6 +201,10 @@ export const getNumberPickerExtantProps = (props) => {
 
     return {
         ...rest,
+        max,
+        min,
+        precision,
+        step,
         autoFocus: shouldAutoFocus,
         disabled: isDisabled,
         ...((inputProps || id) && {
