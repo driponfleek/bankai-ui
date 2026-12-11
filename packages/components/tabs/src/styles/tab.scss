@@ -16,6 +16,12 @@
         outline: none;
     }
 
+    // Lift the focus halo above neighboring tabs, including active tabs some variants raise
+    &:focus-visible {
+        position: relative;
+        z-index: 3;
+    }
+
     @media (hover: hover) {
         &:hover {
             cursor: pointer;
@@ -24,6 +30,10 @@
         &--is-active:hover {
             cursor: default;
         }
+    }
+
+    &--is-disabled {
+        @include states.bankai-faux-disabled-state;
     }
 
     &__content {

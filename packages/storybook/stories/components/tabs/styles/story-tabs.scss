@@ -14,6 +14,48 @@
         max-height: 220px;
     }
 
+    &__tabs-list-row {
+        display: flex;
+        align-items: center;
+        gap: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-04x);
+
+        .bankai-tabs-list {
+            flex: 1 1 auto;
+        }
+    }
+
+    .bankai-tabs--is-vertical-tabs &__tabs-list-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    &__removable-tab {
+        display: flex;
+        flex: 1;
+        position: relative;
+
+        .bankai-tab {
+            flex: 1;
+        }
+    }
+
+    &__removable-tab-close {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-01x);
+        right: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-01x);
+        z-index: 4;
+        cursor: pointer;
+    }
+
     .bankai-tabs {
         &--fill-up,
         &--line-box,

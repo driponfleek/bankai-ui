@@ -1,0 +1,43 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/utils/theme-utils';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as spacing-vars;
+
+.bankai-sb-props-table {
+    overflow-x: auto;
+
+    &__table {
+        width: 100%;
+        color: var(--bankai-semantic-color-text, theme-utils.bankai-get-light-theme-map-value('semantic-color-text'));
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    &__caption {
+        text-align: left;
+        caption-side: top;
+        padding-bottom: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x);
+    }
+
+    th,
+    td {
+        border-bottom: 1px solid var(--bankai-semantic-color-decorative-border, theme-utils.bankai-get-light-theme-map-value('semantic-color-decorative-border'));
+        padding: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x);
+        vertical-align: top;
+    }
+
+    tbody th {
+        font-weight: normal;
+        white-space: nowrap;
+    }
+
+    code {
+        font-family: monospace;
+    }
+
+    &__required {
+        color: var(--bankai-semantic-color-text-alt, theme-utils.bankai-get-light-theme-map-value('semantic-color-text-alt'));
+    }
+}
