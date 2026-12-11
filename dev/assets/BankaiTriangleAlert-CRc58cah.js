@@ -1,0 +1,1 @@
+import{j as r}from"./iframe-B5VZ4IOA.js";import{h as l,c as n,b as o}from"./shared-BACSmfhG.js";const c=s=>{const{contextCls:a,className:t,...e}=s;return r.jsx(l,{...e,className:n(`${o}-triangle-alert`,t,a)})};export{c as B};
