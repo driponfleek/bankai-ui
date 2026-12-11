@@ -118,9 +118,12 @@ const ColorPickerInput = (props) => {
     const handleInputChange = (evt) => {
         handleChange(evt?.target?.value);
     };
+    // The picker reports every move through handlePickerChange, which calls
+    // onChange once and debounces onChangeComplete here
     const colorPickerProps = {
         ...getColorPickerExtantProps(props),
-        onChangeComplete: handlePickerChange,
+        onChange: handlePickerChange,
+        onChangeComplete: ColorPicker.onChangeComplete,
     };
     const handleTriggerClick = () => {
         setShouldShowPicker((prev) => !prev);
