@@ -9,8 +9,9 @@
         "@driponfleek/bankai-ui-icons": "^0.1.0",
         "@driponfleek/bankai-ui-typography": "^0.1.0",
         "classnames": "2.3.2",
-        "react-element-to-jsx-string": "^15.0.0",
+        "react-element-to-jsx-string": "18.0.0",
         "react-helmet": "6.1.0",
+        "react-is": "19.3.1",
         "react-syntax-highlighter": "15.5.0",
         "uuid": "9.0.0"
     },

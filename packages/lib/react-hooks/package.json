@@ -17,7 +17,7 @@
     "license": "MIT",
     "name": "@driponfleek/bankai-lib-react-hooks",
     "peerDependencies": {
-        "react": "18"
+        "react": "19"
     },
     "publishConfig": {
         "registry": "https://npm.pkg.github.com/driponfleek"
