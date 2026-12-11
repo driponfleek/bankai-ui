@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import cx from 'classnames';
 
 // Styles
@@ -6,11 +5,18 @@ import './styles/tabs-list.scss';
 
 /**
  * @param {Object} props
+ * @param {Object} [props.ref] - Ref to the root element
  * @param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element
  * @param {boolean} [props.isVerticalTabs] - Whether the tab list is vertical; sets aria-orientation
  */
-const TabsList = forwardRef((props, ref) => {
-    const { contextCls, isVerticalTabs = false, children, ...rest } = props;
+const TabsList = (props) => {
+    const {
+        contextCls,
+        isVerticalTabs = false,
+        ref,
+        children,
+        ...rest
+    } = props;
     const baseCls = 'bankai-tabs-list';
 
     return (
@@ -24,8 +30,6 @@ const TabsList = forwardRef((props, ref) => {
             {children}
         </div>
     );
-});
-
-TabsList.displayName = 'TabsList';
+};
 
 export default TabsList;
