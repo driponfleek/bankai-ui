@@ -9,8 +9,8 @@
     "main": "index.js",
     "name": "@driponfleek/bankai-lib-react-unit-test-utils",
     "peerDependencies": {
-        "react": "18",
-        "react-dom": "18"
+        "react": "19",
+        "react-dom": "19"
     },
     "publishConfig": {
         "registry": "https://npm.pkg.github.com/driponfleek"
