@@ -1,1 +1,0 @@
-import{g as o}from"./localeUtils-Ca1HTTHn.js";import{b as t}from"./storiesConfigUtils-D5_kLrSv.js";const s="0.1.0",e={version:s},a=t(o("stories.components.layouts.categoryTitle")),c=e;export{c as P,a as S};
