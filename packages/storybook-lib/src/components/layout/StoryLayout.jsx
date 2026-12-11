@@ -6,7 +6,7 @@ import {
 } from '@driponfleek/bankai-lib-theme-utils';
 import { useMutationObserver } from '@driponfleek/bankai-lib-react-hooks';
 import { Heading } from '@driponfleek/bankai-ui-typography';
-import { Helmet } from 'react-helmet';
+import { createPortal } from 'react-dom';
 import PackageBadges from '../badges/PackageBadges';
 
 // Const
@@ -84,9 +84,7 @@ const StoryLayout = (props) => {
     return (
         <div className={cx(baseCls, { [darkModeCls]: isDarkMode }, contextCls)}>
             <div className={`${baseCls}__inner`}>
-                <Helmet>
-                    <style>{theme}</style>
-                </Helmet>
+                {createPortal(<style>{theme}</style>, document.head)}
                 <div className={`${baseCls}__header`}>
                     <Heading
                         contextCls={`${baseCls}__header-title`}
