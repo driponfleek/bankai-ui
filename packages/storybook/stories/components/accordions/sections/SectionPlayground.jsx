@@ -1,49 +1,37 @@
-import { Accordion } from '@driponfleek/bankai-ui-accordions';
+import {
+    AccordionCard,
+    AccordionItem,
+    AccordionPanel,
+    AccordionTrigger,
+} from '@driponfleek/bankai-ui-accordions';
 import {
     StorySection,
     ComponentPreview,
 } from '@driponfleek/bankai-lib-storybook';
-import MockAccordionContent from '../components/MockAccordionContent';
+import { Paragraph } from '@driponfleek/bankai-ui-typography';
+
+// Constants
+import { DEMO_ITEMS } from '../const/demoAccordionConst';
+
+const DEFAULT_EXPANDED_IDS = [DEMO_ITEMS[0].id];
 
 const SectionPlayground = (props) => {
-    const text =
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla dictum turpis at metus tristique, sed euismod diam rhoncus. Phasellus rutrum diam ac nibh egestas dapibus. Maecenas velit neque, finibus quis mattis volutpat, ultrices eget tellus. Etiam tempor dui ut lacus cursus tincidunt. Cras erat mauris, suscipit et metus interdum, varius semper mauris. Quisque orci lectus, iaculis id tellus ac, viverra vestibulum lorem. Pellentesque placerat nisi in enim efficitur, nec tempor velit porta.';
-
     return (
         <StorySection>
             <ComponentPreview shouldCheckA11Y>
-                <Accordion {...props}>
-                    <MockAccordionContent
-                        accItemProps={{
-                            id: '001',
-                        }}
-                        accTriggerProps={{
-                            children: 'Accordion Item 1',
-                        }}
-                    >
-                        {text}
-                    </MockAccordionContent>
-                    <MockAccordionContent
-                        accItemProps={{
-                            id: '002',
-                        }}
-                        accTriggerProps={{
-                            children: 'Accordion Item 2',
-                        }}
-                    >
-                        {text}
-                    </MockAccordionContent>
-                    <MockAccordionContent
-                        accItemProps={{
-                            id: '003',
-                        }}
-                        accTriggerProps={{
-                            children: 'Accordion Item 3',
-                        }}
-                    >
-                        {text}
-                    </MockAccordionContent>
-                </Accordion>
+                <AccordionCard
+                    {...props}
+                    defaultExpandedIds={DEFAULT_EXPANDED_IDS}
+                >
+                    {DEMO_ITEMS.map(({ id, title, content }) => (
+                        <AccordionItem key={id} id={id}>
+                            <AccordionTrigger>{title}</AccordionTrigger>
+                            <AccordionPanel>
+                                <Paragraph>{content}</Paragraph>
+                            </AccordionPanel>
+                        </AccordionItem>
+                    ))}
+                </AccordionCard>
             </ComponentPreview>
         </StorySection>
     );

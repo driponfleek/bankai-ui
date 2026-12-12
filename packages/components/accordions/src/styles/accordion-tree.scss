@@ -1,0 +1,52 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as spacing-vars;
+@use './accordion-shared' as shared;
+
+.bankai-accordion-tree, %bankai-accordion-tree {
+    $pad: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-02-x);
+    $icon-size: 1.25em;
+
+    @include shared.header($pad);
+
+    .bankai-accordion-trigger {
+        @include shared.trigger-base;
+        width: 100%;
+        min-height: #{unit-conversion-utils.bankai-to-rem(24)};
+        gap: $pad;
+        padding: $pad;
+        border-radius: shared.token('accordion-border-radius');
+
+        .bankai-accordion-trigger__icon-container {
+            order: -1;
+            margin-inline-start: 0;
+        }
+
+    }
+
+    .bankai-accordion-trigger__icon,
+    .bankai-accordion-icon__icon {
+        &:dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+
+    .bankai-accordion-trigger--is-expanded .bankai-accordion-trigger__icon,
+    .bankai-accordion-icon--is-expanded .bankai-accordion-icon__icon {
+        transform: rotate(90deg);
+
+        &:dir(rtl) {
+            transform: scaleX(-1) rotate(90deg);
+        }
+    }
+
+    .bankai-accordion-panel__content-inner {
+        padding-block: $pad;
+        padding-inline: calc(#{$pad} * 2 + #{$icon-size}) $pad;
+    }
+
+    @include shared.bar-hover(shared.token('accordion-border-radius'));
+    @include shared.panel-motion;
+}

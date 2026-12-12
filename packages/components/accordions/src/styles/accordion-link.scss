@@ -1,0 +1,48 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/states';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as spacing-vars;
+@use './accordion-shared' as shared;
+
+.bankai-accordion-link, %bankai-accordion-link {
+    $gap: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-02-x);
+
+    @include shared.header($gap);
+
+    .bankai-accordion-trigger {
+        @include shared.trigger-base;
+        min-height: #{unit-conversion-utils.bankai-to-rem(24)};
+        gap: #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-01x)};
+        display: inline-flex;
+        color: shared.token('link-text-color');
+        border-radius: 2px;
+
+        &:focus-visible {
+            @include states.bankai-focus-state-inner-outer-box-shadow(shared.token('link-focus-halo-inner-color'), shared.token('link-focus-halo-outer-color'));
+        }
+
+        @media (hover: hover) {
+            &:not(.bankai-accordion-trigger--is-locked):hover .bankai-accordion-trigger__text {
+                text-decoration: underline;
+            }
+        }
+
+    }
+
+    .bankai-accordion-icon {
+        color: shared.token('link-text-color');
+    }
+
+    .bankai-accordion-trigger--is-expanded .bankai-accordion-trigger__icon,
+    .bankai-accordion-icon--is-expanded .bankai-accordion-icon__icon {
+        transform: scaleY(-1);
+    }
+
+    .bankai-accordion-panel__content-inner {
+        padding-block: $gap;
+    }
+
+    @include shared.panel-motion;
+}

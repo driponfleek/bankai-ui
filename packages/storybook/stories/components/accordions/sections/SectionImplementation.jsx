@@ -4,19 +4,18 @@ import CompImportAndUsage from '../../../../sb-components/docblocks/CompImportAn
 // Utils
 import { getLocale } from '../../../../utils/localeUtils';
 
-const importCodeStr = `import { Accordion } from '@driponfleek/bankai-ui-accordions';`;
-const usageCodeStr = `// MyAccordionItemContent is your custom component, not provided by Bankai
-
-<Accordion>
-    <MyAccordionItemContent
-        accItemProps={{
-            id: '001',
-        }}
-        accTriggerProps={{
-            children: 'Accordion Item Trigger Text',
-        }}
-    />
-</Accordion>`;
+const importCodeStr = `import {
+    AccordionCard,
+    AccordionItem,
+    AccordionPanel,
+    AccordionTrigger,
+} from '@driponfleek/bankai-ui-accordions';`;
+const usageCodeStr = `<AccordionCard>
+    <AccordionItem id="shipping">
+        <AccordionTrigger>Shipping</AccordionTrigger>
+        <AccordionPanel>…</AccordionPanel>
+    </AccordionItem>
+</AccordionCard>`;
 
 const SectionImplementation = () => {
     return (
