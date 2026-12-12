@@ -1,9 +1,9 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import SectionIntro from './sections/data/SectionIntro';
 import SectionFoundationalColors from './sections/data/SectionFoundationalColors';
-import SectionDivergingColors from './sections/data/SectionDivergingColors';
-import SectionQualitativeColors from './sections/data/SectionQualitativeColors';
-import SectionSequentialColors from './sections/data/SectionSequentialColors';
+import SectionPaletteTypes from './sections/data/SectionPaletteTypes';
+import SectionCartoColors from './sections/data/SectionCartoColors';
+import SectionBrewerColors from './sections/data/SectionBrewerColors';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 import { getLocale } from '../../../utils/localeUtils';
@@ -22,9 +22,9 @@ const StoryColorDataVis = () => {
         >
             <SectionIntro />
             <SectionFoundationalColors />
-            <SectionDivergingColors />
-            <SectionQualitativeColors />
-            <SectionSequentialColors />
+            <SectionPaletteTypes />
+            <SectionCartoColors />
+            <SectionBrewerColors />
         </StoryLayout>
     );
 };
