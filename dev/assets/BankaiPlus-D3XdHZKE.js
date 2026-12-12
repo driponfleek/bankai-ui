@@ -1,0 +1,1 @@
+import{j as l}from"./iframe-0gQLWFQR.js";import{T as o,c as r,b as m}from"./shared-BIDMZryg.js";const i=s=>{const{contextCls:a,className:t,...e}=s;return l.jsx(o,{...e,className:r(`${m}-plus`,t,a)})};export{i as B};
