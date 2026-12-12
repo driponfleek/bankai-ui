@@ -50,30 +50,44 @@ export const genDataVisTokens = (semanticTokens) => {
     };
 };
 
-const genFormattedTokenAndVals = (baseTokenName, values = []) => {
-    const tokenNames = values.reduce((acc, val, index) => {
-        const accClone = { ...acc };
+const BREWER_QUALITATIVE_COLORBLIND_SAFE_STEPS = {
+    [BREWER_QUALITATIVE_PALETTE.DARK2]: ['01', '02', '03'],
+    [BREWER_QUALITATIVE_PALETTE.PAIRED]: ['01', '02', '03', '04'],
+    [BREWER_QUALITATIVE_PALETTE.SET2]: ['01', '02', '03'],
+};
+
+const genStepKeyedColors = (colors = []) =>
+    colors.reduce(
+        (acc, hex, index) => ({
+            ...acc,
+            [String(index + 1).padStart(2, '0')]: hex,
+        }),
+        {},
+    );
+
+const pickSteps = (stepColors = {}, steps = []) =>
+    steps.reduce((acc, step) => ({ ...acc, [step]: stepColors[step] }), {});
+
+const genFormattedTokenAndVals = (baseTokenName, stepColors = {}) => {
+    const steps = Object.keys(stepColors).sort();
+    const tokenNames = steps.reduce((acc, step) => {
         const tokenName =
             DATA_COLOR_TOKEN_NAMES[
-                `UTILITY_COLOR_DATA_${baseTokenName}_${index < 9 ? '0' : ''}${
-                    index + 1
-                }`
+                `UTILITY_COLOR_DATA_${baseTokenName}_${step}`
             ];
-        accClone[tokenName] = tokenName;
 
-        return accClone;
+        return { ...acc, [tokenName]: tokenName };
     }, {});
     const constToTokenMap = genConstToDotNotationMap(tokenNames);
 
-    return values.reduce((acc, val, index) => {
-        const accClone = { ...acc };
-        const tokenName = `UTILITY_COLOR_DATA_${baseTokenName}_${
-            index < 9 ? '0' : ''
-        }${index + 1}`;
-        accClone[constToTokenMap[tokenName]] = val;
-
-        return accClone;
-    }, {});
+    return steps.reduce(
+        (acc, step) => ({
+            ...acc,
+            [constToTokenMap[`UTILITY_COLOR_DATA_${baseTokenName}_${step}`]]:
+                stepColors[step],
+        }),
+        {},
+    );
 };
 
 export const genBrewerDivergingTokens = () => {
@@ -99,12 +113,18 @@ export const genBrewerDivergingTokens = () => {
 export const genBrewerQualitativeTokens = () => {
     const { QUALITATIVE } = DATA_VIS_CATEGORY;
     const { DARK2, PAIRED, SET2 } = BREWER_QUALITATIVE_PALETTE;
-    const dark2Colors = genBrewerColors(QUALITATIVE, DARK2);
-    dark2Colors.splice(3, dark2Colors.length - 3);
-    const pairedColors = genBrewerColors(QUALITATIVE, PAIRED);
-    pairedColors.splice(4, pairedColors.length - 4);
-    const set2Colors = genBrewerColors(QUALITATIVE, SET2);
-    set2Colors.splice(3, set2Colors.length - 3);
+    const dark2Colors = pickSteps(
+        genBrewerColors(QUALITATIVE, DARK2),
+        BREWER_QUALITATIVE_COLORBLIND_SAFE_STEPS[DARK2],
+    );
+    const pairedColors = pickSteps(
+        genBrewerColors(QUALITATIVE, PAIRED),
+        BREWER_QUALITATIVE_COLORBLIND_SAFE_STEPS[PAIRED],
+    );
+    const set2Colors = pickSteps(
+        genBrewerColors(QUALITATIVE, SET2),
+        BREWER_QUALITATIVE_COLORBLIND_SAFE_STEPS[SET2],
+    );
 
     return {
         ...genFormattedTokenAndVals('BREWER_QUALITATIVE_DARK2', dark2Colors),
@@ -182,10 +202,16 @@ export const genCartoColorDivergingTokens = () => {
     return {
         ...genFormattedTokenAndVals(
             'CARTO_COLOR_DIVERGING_ARMYROSE',
-            ArmyRose[7],
+            genStepKeyedColors(ArmyRose[7]),
         ),
-        ...genFormattedTokenAndVals('CARTO_COLOR_DIVERGING_EARTH', Earth[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_DIVERGING_GEYSER', Geyser[7]),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_DIVERGING_EARTH',
+            genStepKeyedColors(Earth[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_DIVERGING_GEYSER',
+            genStepKeyedColors(Geyser[7]),
+        ),
     };
 };
 
@@ -193,7 +219,10 @@ export const genCartoColorQualitativeTokens = () => {
     const { Safe } = cartoColor;
 
     return {
-        ...genFormattedTokenAndVals('CARTO_COLOR_QUALITATIVE_SAFE', Safe[11]),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_QUALITATIVE_SAFE',
+            genStepKeyedColors(Safe[11]),
+        ),
     };
 };
 
@@ -221,36 +250,81 @@ export const genCartoColorSequentialTokens = () => {
     } = cartoColor;
 
     return {
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_BLUGRN', BluGrn[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_BLUYL', BluYl[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_BRWNYL', BrwnYl[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_BURG', Burg[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_BURGYL', BurgYl[7]),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_BLUGRN',
+            genStepKeyedColors(BluGrn[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_BLUYL',
+            genStepKeyedColors(BluYl[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_BRWNYL',
+            genStepKeyedColors(BrwnYl[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_BURG',
+            genStepKeyedColors(Burg[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_BURGYL',
+            genStepKeyedColors(BurgYl[7]),
+        ),
         ...genFormattedTokenAndVals(
             'CARTO_COLOR_SEQUENTIAL_DARKMINT',
-            DarkMint[7],
+            genStepKeyedColors(DarkMint[7]),
         ),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_EMRLD', Emrld[7]),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_EMRLD',
+            genStepKeyedColors(Emrld[7]),
+        ),
         ...genFormattedTokenAndVals(
             'CARTO_COLOR_SEQUENTIAL_MAGENTA',
-            Magenta[7],
+            genStepKeyedColors(Magenta[7]),
         ),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_MINT', Mint[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_ORYEL', OrYel[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_PEACH', Peach[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_PINKYL', PinkYl[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_PURP', Purp[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_PURPOR', PurpOr[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_REDOR', RedOr[7]),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_SUNSET', Sunset[7]),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_MINT',
+            genStepKeyedColors(Mint[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_ORYEL',
+            genStepKeyedColors(OrYel[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_PEACH',
+            genStepKeyedColors(Peach[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_PINKYL',
+            genStepKeyedColors(PinkYl[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_PURP',
+            genStepKeyedColors(Purp[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_PURPOR',
+            genStepKeyedColors(PurpOr[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_REDOR',
+            genStepKeyedColors(RedOr[7]),
+        ),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_SUNSET',
+            genStepKeyedColors(Sunset[7]),
+        ),
         ...genFormattedTokenAndVals(
             'CARTO_COLOR_SEQUENTIAL_SUNSETDARK',
-            SunsetDark[7],
+            genStepKeyedColors(SunsetDark[7]),
         ),
-        ...genFormattedTokenAndVals('CARTO_COLOR_SEQUENTIAL_TEAL', Teal[7]),
+        ...genFormattedTokenAndVals(
+            'CARTO_COLOR_SEQUENTIAL_TEAL',
+            genStepKeyedColors(Teal[7]),
+        ),
         ...genFormattedTokenAndVals(
             'CARTO_COLOR_SEQUENTIAL_TEALGRN',
-            TealGrn[7],
+            genStepKeyedColors(TealGrn[7]),
         ),
     };
 };
