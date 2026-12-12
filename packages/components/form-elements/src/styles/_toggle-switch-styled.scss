@@ -1,0 +1,211 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/animations';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/states';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/utils/theme-utils';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-state-vars.scss' as state-vars;
+
+// TODO: Swap for the motion tokens once they exist (Priority 9, Motion)
+$duration: 200ms;
+$duration-reduced: 100ms;
+$spin-duration: 1s;
+$spin-duration-reduced: 2s;
+
+@function token($name) {
+    @return var(--bankai-#{$name}, theme-utils.bankai-get-light-theme-map-value($name));
+}
+
+// Shared look for the styled ToggleSwitch variants. Sizes in px.
+@mixin toggle-switch-styled(
+    $width,
+    $height,
+    $radius,
+    $thumb,
+    $pad,
+    $thumb-on: $thumb,
+    $pad-on: $pad,
+    $thumb-radius: 50%,
+    $border-width: 0,
+    $has-shadow: true
+) {
+    $inner-height: $height - 2 * $border-width;
+    $inner-width: $width - 2 * $border-width;
+    width: #{$width}px;
+    height: #{$height}px;
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+
+    .bankai-toggle-switch__input {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+    }
+
+    .bankai-toggle-switch__track {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        border: #{$border-width}px solid transparent;
+        border-radius: #{$radius}px;
+        background-color: token('form-toggle-switch-track-color');
+        display: block;
+        position: relative;
+        transition: background-color $duration ease-in-out, border-color $duration ease-in-out;
+    }
+
+    .bankai-toggle-switch__thumb {
+        width: #{$thumb}px;
+        height: #{$thumb}px;
+        border-radius: $thumb-radius;
+        background-color: token('form-toggle-switch-knob-color');
+        position: absolute;
+        top: #{($inner-height - $thumb) * 0.5}px;
+        left: #{$pad}px;
+        transition: transform $duration ease-in-out, width $duration ease-in-out, height $duration ease-in-out, top $duration ease-in-out, background-color $duration ease-in-out;
+
+        @if $has-shadow {
+            box-shadow: 0 1px 2px rgb(0, 0, 0, 30%);
+        }
+    }
+
+    .bankai-toggle-switch__content {
+        width: #{$inner-width - $thumb - 2 * $pad}px;
+        height: 100%;
+        color: token('form-toggle-switch-busy-icon-color');
+        font-size: #{round($inner-height * 0.55)}px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        right: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .bankai-toggle-switch__icon {
+        display: block;
+    }
+
+    &.bankai-toggle-switch--is-busy {
+        .bankai-toggle-switch__input {
+            cursor: progress;
+        }
+
+        .bankai-toggle-switch__icon {
+            @include animations.bankai-rotate-infinite($spin-duration);
+        }
+    }
+
+    &.bankai-toggle-switch--is-checked {
+        .bankai-toggle-switch__track {
+            background-color: token('form-toggle-switch-on-track-color');
+        }
+
+        .bankai-toggle-switch__thumb {
+            width: #{$thumb-on}px;
+            height: #{$thumb-on}px;
+            top: #{($inner-height - $thumb-on) * 0.5}px;
+            background-color: token('form-toggle-switch-on-knob-color');
+            transform: translateX(#{$inner-width - $thumb-on - $pad-on - $pad}px);
+        }
+
+        .bankai-toggle-switch__content {
+            color: token('form-toggle-switch-on-busy-icon-color');
+            right: auto;
+            left: 0;
+        }
+    }
+
+    .bankai-toggle-switch__input:hover:not([aria-disabled]) + .bankai-toggle-switch__track {
+        background-color: token('form-toggle-switch-track-hover-color');
+    }
+
+    &.bankai-toggle-switch--is-checked .bankai-toggle-switch__input:hover:not([aria-disabled]) + .bankai-toggle-switch__track {
+        background-color: token('form-toggle-switch-on-track-hover-color');
+    }
+
+    .bankai-toggle-switch__input:focus-visible + .bankai-toggle-switch__track {
+        @include states.bankai-focus-state-inner-outer-box-shadow;
+    }
+
+    &.bankai-toggle-switch--is-checked .bankai-toggle-switch__input:focus-visible + .bankai-toggle-switch__track {
+        @include states.bankai-focus-state-inner-outer-box-shadow(token('form-toggle-switch-on-focus-halo-inner-color'), token('form-toggle-switch-on-focus-halo-outer-color'));
+    }
+
+    &.bankai-toggle-switch--is-disabled {
+        opacity: var(--bankai-state-disabled-opacity, state-vars.$bankai-core-state-disabled-opacity);
+
+        .bankai-toggle-switch__input {
+            cursor: not-allowed;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bankai-toggle-switch__track,
+        .bankai-toggle-switch__thumb {
+            transition-duration: $duration-reduced;
+            transition-timing-function: linear;
+        }
+
+        &.bankai-toggle-switch--is-checked .bankai-toggle-switch__thumb {
+            width: #{$thumb}px;
+            height: #{$thumb}px;
+            top: #{($inner-height - $thumb) * 0.5}px;
+            transform: translateX(#{$inner-width - $thumb - $pad-on - $pad}px);
+        }
+
+        &.bankai-toggle-switch--is-busy .bankai-toggle-switch__icon {
+            animation-duration: $spin-duration-reduced;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .bankai-toggle-switch__track {
+            border: 1px solid CanvasText;
+            background-color: Canvas;
+        }
+
+        .bankai-toggle-switch__thumb {
+            background-color: CanvasText;
+            box-shadow: none;
+        }
+
+        .bankai-toggle-switch__content {
+            color: CanvasText;
+        }
+
+        &.bankai-toggle-switch--is-checked {
+            .bankai-toggle-switch__track {
+                border-color: Highlight;
+                background-color: Highlight;
+            }
+
+            .bankai-toggle-switch__thumb {
+                background-color: HighlightText;
+            }
+
+            .bankai-toggle-switch__content {
+                color: HighlightText;
+            }
+        }
+
+        .bankai-toggle-switch__input:focus-visible + .bankai-toggle-switch__track {
+            outline: 2px solid Highlight;
+            outline-offset: 2px;
+        }
+
+        &.bankai-toggle-switch--is-disabled .bankai-toggle-switch__track {
+            border-color: GrayText;
+        }
+    }
+}

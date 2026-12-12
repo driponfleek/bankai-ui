@@ -1,0 +1,5 @@
+@use 'toggle-switch-styled' as styled;
+
+.bankai-toggle-switch-square {
+    @include styled.toggle-switch-styled($width: 48, $height: 24, $radius: 4, $thumb: 20, $pad: 2, $thumb-radius: 2px);
+}

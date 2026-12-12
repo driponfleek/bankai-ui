@@ -11,4 +11,8 @@ export { default as Textarea } from './src/Textarea';
 export { default as TextInput } from './src/TextInput';
 export { default as ProtectedInput } from './src/ProtectedInput';
 export { default as ToggleSwitch } from './src/ToggleSwitch';
+export { default as ToggleSwitchClassic } from './src/ToggleSwitchClassic';
+export { default as ToggleSwitchInset } from './src/ToggleSwitchInset';
+export { default as ToggleSwitchOutlined } from './src/ToggleSwitchOutlined';
+export { default as ToggleSwitchSquare } from './src/ToggleSwitchSquare';
 export { default as FORM_FIELD_COMP_VARIANTS } from './src/const/formFieldComposerVariantsConst';
