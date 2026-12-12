@@ -1,0 +1,1 @@
+import{j as s}from"./iframe-wYuzCF8f.js";import{g as o}from"./localeUtils-DRJ19CW8.js";import{C as p}from"./ComponentPreviewWithCodeBlock-0ZkTmZFi.js";const n=e=>{const t=o("shared.copy"),r=o("shared.copied");return s.jsx(p,{...e,copyText:t,copiedText:r})};export{n as C};

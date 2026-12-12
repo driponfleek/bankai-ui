@@ -1,0 +1,1 @@
+import{j as t}from"./iframe-wYuzCF8f.js";import{o as c,c as o,b as l}from"./shared-FgatvBG7.js";const n=s=>{const{contextCls:a,className:e,...r}=s;return t.jsx(c,{...r,className:o(`${l}-circle-x`,e,a)})};export{n as B};

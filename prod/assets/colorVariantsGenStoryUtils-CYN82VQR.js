@@ -1,1 +1,0 @@
-import{b as s,d as i}from"./localeUtils-BPKh4eYi.js";const c=a=>{const{hex:t,lch:e,isDark:n,tokenId:r}=a??{},{l:o}=e??{};return{color:t,id:`${Math.round(o)}`,isDark:n,lightness:o,mainContent:r?.replace("."," "),metaList:[t]}},l=(a,t=5)=>{const e=s(a);return i({hex:e,step:t,tokenId:"Variant"}).map(n=>c(n))};export{c as a,l as g};
