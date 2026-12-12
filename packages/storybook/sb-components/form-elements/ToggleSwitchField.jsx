@@ -1,11 +1,11 @@
 import {
     FormFieldComposer,
-    ToggleSwitch,
+    ToggleSwitchClassic,
     FORM_FIELD_COMP_VARIANTS,
 } from '@driponfleek/bankai-ui-form-elements';
 
 const { INLINE_RIGHT } = FORM_FIELD_COMP_VARIANTS;
-const ToggleField = FormFieldComposer(ToggleSwitch);
+const ToggleField = FormFieldComposer(ToggleSwitchClassic);
 
 /**
  * @param {Object} props
