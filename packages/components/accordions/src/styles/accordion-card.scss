@@ -1,0 +1,65 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/effects';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as spacing-vars;
+@use './accordion-shared' as shared;
+
+.bankai-accordion-card, %bankai-accordion-card {
+    $radius: shared.token('accordion-border-radius');
+    $inner-radius: calc(#{$radius} - 1px);
+
+    .bankai-accordion-item {
+        @include effects.bankai-shadow-elevation-low;
+        box-sizing: border-box;
+        background-color: shared.token('accordion-bg-color');
+        border-radius: $radius;
+    }
+
+    .bankai-accordion-item + .bankai-accordion-item {
+        margin-top: #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)};
+    }
+
+    @include shared.header(#{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)});
+
+    .bankai-accordion-header {
+        padding-inline-end: #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)};
+    }
+
+    .bankai-accordion-trigger {
+        @include shared.trigger-base;
+        width: 100%;
+        gap: #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)};
+        padding: #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)};
+        color: shared.token('accordion-trigger-text-color');
+        border-radius: $inner-radius;
+
+        .bankai-accordion-trigger__text {
+            @include typography.bankai-h6;
+        }
+
+        &--is-expanded {
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
+        }
+    }
+
+    .bankai-accordion-item--is-expanded > .bankai-accordion-header {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    .bankai-accordion-trigger--is-expanded .bankai-accordion-trigger__icon,
+    .bankai-accordion-icon--is-expanded .bankai-accordion-icon__icon {
+        transform: scaleY(-1);
+    }
+
+    .bankai-accordion-panel__content-inner {
+        padding: 0 #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)} #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-04x)};
+    }
+
+    @include shared.bar-hover($inner-radius);
+    @include shared.panel-motion;
+}
