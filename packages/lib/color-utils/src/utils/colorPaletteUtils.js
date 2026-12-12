@@ -12,6 +12,11 @@ import {
     BREWER_QUALITATIVE_PALETTE,
     BREWER_SEQUENTIAL_PALETTE,
 } from '../const/brewerConst';
+import {
+    BREWER_DIVERGING_COLORS,
+    BREWER_QUALITATIVE_COLORS,
+    BREWER_SEQUENTIAL_COLORS,
+} from '../const/brewerPaletteColorsConst';
 
 export const getShiftedHue = (baseHue, shiftAmount) => {
     let adjustedHue = (baseHue + shiftAmount) % 360;
@@ -262,124 +267,20 @@ export const genHarmonyColors = (harmony, ops) => {
     }
 };
 
-const genBrewerDivergingColors = (palette) => {
-    const { BRBG, PIYG, PRGN, PUOR, RDBU, RDYLBU } = BREWER_DIVERGING_PALETTE;
-    const { BrBG, PiYG, PRGn, PuOr, RdBu, RdYlBu } = chromajs.brewer;
+const genBrewerDivergingColors = (palette) => ({
+    ...(BREWER_DIVERGING_COLORS[palette] ??
+        BREWER_DIVERGING_COLORS[BREWER_DIVERGING_PALETTE.RDBU]),
+});
 
-    switch (palette) {
-        case BRBG:
-            return BrBG;
-        case PIYG:
-            return PiYG;
-        case PRGN:
-            return PRGn;
-        case PUOR:
-            return PuOr;
-        case RDYLBU:
-            return RdYlBu;
-        case RDBU:
-        default:
-            return RdBu;
-    }
-};
+const genBrewerQualitativeColors = (palette) => ({
+    ...(BREWER_QUALITATIVE_COLORS[palette] ??
+        BREWER_QUALITATIVE_COLORS[BREWER_QUALITATIVE_PALETTE.SET2]),
+});
 
-const genBrewerQualitativeColors = (palette) => {
-    const { DARK2, PAIRED, SET2 } = BREWER_QUALITATIVE_PALETTE;
-    const { Dark2, Paired, Set2 } = chromajs.brewer;
-
-    switch (palette) {
-        case DARK2:
-            return Dark2;
-        case PAIRED:
-            return Paired;
-        case SET2:
-        default:
-            return Set2;
-    }
-};
-
-const genBrewerSequentialColors = (palette) => {
-    const {
-        BLUES,
-        BUGN,
-        BUPU,
-        GNBU,
-        GREENS,
-        GREYS,
-        ORANGES,
-        ORRD,
-        PUBU,
-        PUBUGN,
-        PURD,
-        PURPLES,
-        RDPU,
-        REDS,
-        YLGN,
-        YLGNBU,
-        YLORBR,
-        YLORRD,
-    } = BREWER_SEQUENTIAL_PALETTE;
-    const {
-        Blues,
-        BuGn,
-        BuPu,
-        GnBu,
-        Greens,
-        Greys,
-        Oranges,
-        OrRd,
-        PuBu,
-        PuBuGn,
-        PuRd,
-        Purples,
-        RdPu,
-        Reds,
-        YlGn,
-        YlGnBu,
-        YlOrBr,
-        YlOrRd,
-    } = chromajs.brewer;
-
-    switch (palette) {
-        case BUGN:
-            return BuGn;
-        case BUPU:
-            return BuPu;
-        case GNBU:
-            return GnBu;
-        case GREENS:
-            return Greens;
-        case GREYS:
-            return Greys;
-        case ORANGES:
-            return Oranges;
-        case ORRD:
-            return OrRd;
-        case PUBU:
-            return PuBu;
-        case PUBUGN:
-            return PuBuGn;
-        case PURD:
-            return PuRd;
-        case PURPLES:
-            return Purples;
-        case RDPU:
-            return RdPu;
-        case REDS:
-            return Reds;
-        case YLGN:
-            return YlGn;
-        case YLGNBU:
-            return YlGnBu;
-        case YLORBR:
-            return YlOrBr;
-        case YLORRD:
-            return YlOrRd;
-        case BLUES:
-        default:
-            return Blues;
-    }
-};
+const genBrewerSequentialColors = (palette) => ({
+    ...(BREWER_SEQUENTIAL_COLORS[palette] ??
+        BREWER_SEQUENTIAL_COLORS[BREWER_SEQUENTIAL_PALETTE.BLUES]),
+});
 
 export const genBrewerColors = (category, palette) => {
     const { DIVERGING, QUALITATIVE, SEQUENTIAL } = DATA_VIS_CATEGORY;
