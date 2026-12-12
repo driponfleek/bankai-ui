@@ -1,0 +1,1 @@
+import{g as o}from"./localeUtils-DRJ19CW8.js";import{b as s}from"./storiesConfigUtils-DH2vh0Ms.js";import{c as t,a}from"./sharedArgs-sfjQyxhp.js";const e="0.1.0",r={version:e},g=s(o("stories.components.typography.categoryTitle")),m=r,i={...t},T={...a};export{m as P,g as S,i as a,T as b};

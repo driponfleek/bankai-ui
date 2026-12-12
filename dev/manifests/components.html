@@ -3161,17 +3161,20 @@ export const Toasters = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;BankaiToggleSwitch&quot; component.
-stories/components/form-elements/ToggleSwitch.stories.js: (4:0)
-&gt; 4 | export default {
+stories/components/form-elements/ToggleSwitch.stories.js: (5:0)
+&gt; 5 | export default {
     | ^
 
 ./stories/components/form-elements/ToggleSwitch.stories.js:
 import { ToggleSwitch as BankaiToggleSwitch } from &#39;@driponfleek/bankai-ui-form-elements&#39;;
 import StoryToggleSwitch from &#39;./StoryToggleSwitch&#39;;
+import { argTypes, args } from &#39;./args/toggleSwitchArgs&#39;;
 
 export default {
     title: &#39;Components/Form Elements&#39;,
     component: BankaiToggleSwitch,
+    argTypes,
+    args,
 };
 
 export const ToggleSwitch = {
@@ -3418,7 +3421,14 @@ const Textarea = () =&gt; &lt;BankaiTextarea /&gt;;</code></pre>
               
               <pre><code>import { ToggleSwitch as BankaiToggleSwitch } from &#39;@driponfleek/bankai-ui-form-elements&#39;;
 
-const ToggleSwitch = () =&gt; &lt;BankaiToggleSwitch /&gt;;</code></pre>
+const ToggleSwitch = () =&gt; (
+  &lt;BankaiToggleSwitch
+    contextCls=&quot;&quot;
+    isBusy={false}
+    isDefaultChecked={false}
+    isDisabled={false}
+  /&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -7010,17 +7020,20 @@ export const Toasters = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;BankaiToggleSwitch&quot; component.
-stories/components/form-elements/ToggleSwitch.stories.js: (4:0)
-&gt; 4 | export default {
+stories/components/form-elements/ToggleSwitch.stories.js: (5:0)
+&gt; 5 | export default {
     | ^
 
 ./stories/components/form-elements/ToggleSwitch.stories.js:
 import { ToggleSwitch as BankaiToggleSwitch } from &#39;@driponfleek/bankai-ui-form-elements&#39;;
 import StoryToggleSwitch from &#39;./StoryToggleSwitch&#39;;
+import { argTypes, args } from &#39;./args/toggleSwitchArgs&#39;;
 
 export default {
     title: &#39;Components/Form Elements&#39;,
     component: BankaiToggleSwitch,
+    argTypes,
+    args,
 };
 
 export const ToggleSwitch = {
@@ -7267,7 +7280,14 @@ const Textarea = () =&gt; &lt;BankaiTextarea /&gt;;</code></pre>
               
               <pre><code>import { ToggleSwitch as BankaiToggleSwitch } from &#39;@driponfleek/bankai-ui-form-elements&#39;;
 
-const ToggleSwitch = () =&gt; &lt;BankaiToggleSwitch /&gt;;</code></pre>
+const ToggleSwitch = () =&gt; (
+  &lt;BankaiToggleSwitch
+    contextCls=&quot;&quot;
+    isBusy={false}
+    isDefaultChecked={false}
+    isDisabled={false}
+  /&gt;
+);</code></pre>
               
             </div>
         </div>

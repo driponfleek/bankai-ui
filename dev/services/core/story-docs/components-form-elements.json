@@ -407,18 +407,47 @@
         "components-form-elements--toggle-switch": {
           "id": "components-form-elements--toggle-switch",
           "name": "Toggle Switch",
-          "snippet": "import { ToggleSwitch as BankaiToggleSwitch } from '@driponfleek/bankai-ui-form-elements';\n\nconst ToggleSwitch = () => <BankaiToggleSwitch />;",
+          "snippet": "import { ToggleSwitch as BankaiToggleSwitch } from '@driponfleek/bankai-ui-form-elements';\n\nconst ToggleSwitch = () => (\n  <BankaiToggleSwitch\n    contextCls=\"\"\n    isBusy={false}\n    isDefaultChecked={false}\n    isDisabled={false}\n  />\n);",
           "template": [
-            "import { ToggleSwitch as BankaiToggleSwitch } from '@driponfleek/bankai-ui-form-elements';\n\nconst ToggleSwitch = () => <BankaiToggleSwitch",
+            "import { ToggleSwitch as BankaiToggleSwitch } from '@driponfleek/bankai-ui-form-elements';\n\nconst ToggleSwitch = () => (\n  <BankaiToggleSwitch",
+            {
+              "kind": "attr",
+              "arg": "contextCls",
+              "text": "\n    contextCls=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isBusy",
+              "text": "\n    isBusy={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDefaultChecked",
+              "text": "\n    isDefaultChecked={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled={false}",
+              "space": "\n    "
+            },
             {
               "kind": "attrs",
               "spread": true,
-              "except": [],
-              "separator": " ",
+              "except": [
+                "contextCls",
+                "isBusy",
+                "isDefaultChecked",
+                "isDisabled"
+              ],
+              "separator": "\n    ",
               "text": "",
-              "space": " "
+              "space": "\n    "
             },
-            " />;"
+            "\n  />\n);"
           ]
         }
       }
