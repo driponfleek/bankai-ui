@@ -1,14 +1,19 @@
-import { ToggleSwitch } from '@driponfleek/bankai-ui-form-elements';
+import { ToggleSwitchClassic } from '@driponfleek/bankai-ui-form-elements';
 import {
     StorySection,
     ComponentPreview,
 } from '@driponfleek/bankai-lib-storybook';
+import LabeledSwitch from '../../components/toggle-switch/LabeledSwitch';
 
 const SectionPlayground = (props) => {
     return (
         <StorySection>
             <ComponentPreview shouldCheckA11Y>
-                <ToggleSwitch {...props} />
+                <LabeledSwitch
+                    {...props}
+                    Switch={ToggleSwitchClassic}
+                    label="Wi-Fi"
+                />
             </ComponentPreview>
         </StorySection>
     );

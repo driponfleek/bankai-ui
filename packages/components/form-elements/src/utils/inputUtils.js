@@ -57,21 +57,43 @@ export const getToggleInputExtantProps = (props) => {
 export const getToggleSwitchExtantProps = (props) => {
     const {
         contextCls,
-        isBusy = false,
+        id,
+        name,
+        value,
+        isBusy,
         isChecked,
         isDefaultChecked,
-        isDisabled = false,
-        icons = false,
+        isDisabled,
         onChange,
         renderBusyIcon,
+        renderOffIcon,
+        renderOnIcon,
         ...rest
-    } = props;
+    } = props ?? {};
 
-    return {
-        ...rest,
-        checked: isChecked,
-        defaultChecked: isDefaultChecked,
-        disabled: isBusy || isDisabled,
-        icons: isBusy && icons !== undefined ? false : icons,
-    };
+    return rest;
+};
+
+/**
+ * Picks which render function fills the toggle switch track.
+ * @param {Object} params
+ * @param {boolean} params.isBusy - Whether the switch is busy
+ * @param {boolean} params.isOn - Whether the switch is on
+ * @param {Function} params.renderBusyIcon - Renders the track content while busy
+ * @param {Function} [params.renderOffIcon] - Renders the track content while off
+ * @param {Function} [params.renderOnIcon] - Renders the track content while on
+ * @returns {Function|undefined} The render function to call, if any
+ */
+export const getToggleSwitchContentRenderer = ({
+    isBusy,
+    isOn,
+    renderBusyIcon,
+    renderOffIcon,
+    renderOnIcon,
+}) => {
+    if (isBusy) {
+        return renderBusyIcon;
+    }
+
+    return isOn ? renderOnIcon : renderOffIcon;
 };

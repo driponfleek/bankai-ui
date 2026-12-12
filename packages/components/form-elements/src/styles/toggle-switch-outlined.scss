@@ -1,0 +1,27 @@
+@use 'toggle-switch-styled' as styled;
+
+.bankai-toggle-switch-outlined {
+    @include styled.toggle-switch-styled($width: 50, $height: 26, $radius: 13, $thumb: 16, $pad: 3, $border-width: 2, $has-shadow: false);
+
+    .bankai-toggle-switch__track {
+        border-color: styled.token('form-toggle-switch-track-color');
+        background-color: transparent;
+    }
+
+    .bankai-toggle-switch__thumb {
+        background-color: styled.token('form-toggle-switch-track-color');
+    }
+
+    .bankai-toggle-switch__content {
+        color: styled.token('form-toggle-switch-track-color');
+    }
+
+    &.bankai-toggle-switch--is-checked .bankai-toggle-switch__track {
+        border-color: styled.token('form-toggle-switch-on-track-color');
+    }
+
+    .bankai-toggle-switch__input:hover:not([aria-disabled]) + .bankai-toggle-switch__track {
+        border-color: styled.token('form-toggle-switch-track-hover-color');
+        background-color: transparent;
+    }
+}

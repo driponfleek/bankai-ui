@@ -1,5 +1,7 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
+import SectionExamples from './sections/toggle-switch/SectionExamples';
+import SectionFurtherReading from './sections/toggle-switch/SectionFurtherReading';
 import SectionImplementation from './sections/toggle-switch/SectionImplementation';
 import SectionPlayground from './sections/toggle-switch/SectionPlayground';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
@@ -7,8 +9,11 @@ import StoryLayout from '../../../sb-components/layout/StoryLayout';
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
 
+// Styles
+import './styles/story-toggle-switch.scss';
+
 const StoryToggleSwitch = (props) => {
-    const baseCls = genSBBaseCls('text-input');
+    const baseCls = genSBBaseCls('toggle-switch');
 
     return (
         <StoryLayout
@@ -21,6 +26,8 @@ const StoryToggleSwitch = (props) => {
         >
             <SectionPlayground {...props} />
             <SectionImplementation />
+            <SectionExamples />
+            <SectionFurtherReading />
         </StoryLayout>
     );
 };
