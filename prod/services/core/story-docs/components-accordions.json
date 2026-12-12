@@ -9,7 +9,7 @@
         "components-accordions--accordion": {
           "id": "components-accordions--accordion",
           "name": "Accordion",
-          "snippet": "const Accordion = () => (\n  <BankaiAccordion\n    contextCls=\"\"\n    headingLvl={2}\n    shouldAllowMultipleExpanded={false}\n    shouldAllowZeroExpanded\n  />\n);",
+          "snippet": "const Accordion = () => (\n  <BankaiAccordion\n    contextCls=\"\"\n    hasHeadings\n    headingLvl={2}\n    isMultiExpand={false}\n    shouldKeepOneExpanded={false}\n  />\n);",
           "template": [
             "const Accordion = () => (\n  <BankaiAccordion",
             {
@@ -20,20 +20,26 @@
             },
             {
               "kind": "attr",
+              "arg": "hasHeadings",
+              "text": "\n    hasHeadings",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
               "arg": "headingLvl",
               "text": "\n    headingLvl={2}",
               "space": "\n    "
             },
             {
               "kind": "attr",
-              "arg": "shouldAllowMultipleExpanded",
-              "text": "\n    shouldAllowMultipleExpanded={false}",
+              "arg": "isMultiExpand",
+              "text": "\n    isMultiExpand={false}",
               "space": "\n    "
             },
             {
               "kind": "attr",
-              "arg": "shouldAllowZeroExpanded",
-              "text": "\n    shouldAllowZeroExpanded",
+              "arg": "shouldKeepOneExpanded",
+              "text": "\n    shouldKeepOneExpanded={false}",
               "space": "\n    "
             },
             {
@@ -41,9 +47,10 @@
               "spread": true,
               "except": [
                 "contextCls",
+                "hasHeadings",
                 "headingLvl",
-                "shouldAllowMultipleExpanded",
-                "shouldAllowZeroExpanded"
+                "isMultiExpand",
+                "shouldKeepOneExpanded"
               ],
               "separator": "\n    ",
               "text": "",
