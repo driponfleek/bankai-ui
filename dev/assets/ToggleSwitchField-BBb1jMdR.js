@@ -1,0 +1,1 @@
+import{j as i}from"./iframe-CV3eQsv2.js";import{F as m}from"./FFCHints-B-JdVPCl.js";import{F as g}from"./FormFieldComposer-DvjvfQhv.js";import{T as l}from"./ToggleSwitchClassic-CkVrqL0I.js";const{INLINE_RIGHT:c}=m,h=g(l),o=e=>{const{onChange:s=o.onChange,fieldId:n,...r}=e,t=a=>{s(a,n)};return i.jsx(h,{...r,onChange:t,variant:c})};o.onChange=()=>Promise.resolve();export{o as T};
