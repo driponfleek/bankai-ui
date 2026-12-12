@@ -1,0 +1,246 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/resets';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/states';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/utils/theme-utils';
+
+// TODO: Swap for the motion tokens once they exist (Priority 9, Motion)
+$duration: 200ms;
+$duration-reduced: 100ms;
+
+@function token($name) {
+    @return var(--bankai-#{$name}, theme-utils.bankai-get-light-theme-map-value($name));
+}
+
+@keyframes bankai-accordion-panel-open {
+    from {
+        grid-template-rows: 0fr;
+    }
+
+    to {
+        grid-template-rows: 1fr;
+    }
+}
+
+@keyframes bankai-accordion-panel-close {
+    from {
+        grid-template-rows: 1fr;
+    }
+
+    to {
+        grid-template-rows: 0fr;
+    }
+}
+
+@keyframes bankai-accordion-panel-clip-open {
+    from,
+    to {
+        overflow: hidden;
+    }
+}
+
+@keyframes bankai-accordion-panel-clip-close {
+    from,
+    to {
+        overflow: hidden;
+    }
+}
+
+@keyframes bankai-accordion-panel-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes bankai-accordion-panel-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@mixin trigger-base() {
+    @include resets.bankai-button-reset;
+    @include states.bankai-focus-state-halo;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    display: flex;
+    align-items: center;
+
+    @media (hover: hover) {
+        &:hover {
+            cursor: pointer;
+        }
+    }
+
+    &--is-locked {
+        @media (hover: hover) {
+            &:hover {
+                cursor: not-allowed;
+            }
+        }
+
+        .bankai-accordion-trigger__icon-container {
+            @include states.bankai-faux-disabled-state($has-hover: false);
+        }
+    }
+
+    @media (forced-colors: active) {
+        &:focus-visible {
+            outline: 2px solid CanvasText;
+            outline-offset: 2px;
+        }
+    }
+
+    .bankai-accordion-trigger__text {
+        min-width: 1px;
+        flex: 1 1 auto;
+    }
+
+    .bankai-accordion-trigger__icon-container {
+        display: flex;
+        flex: 0 0 auto;
+        margin-inline-start: auto;
+    }
+
+    .bankai-accordion-trigger__icon {
+        @include icon;
+    }
+}
+
+@mixin icon() {
+    font-size: 1.25em;
+    transition: transform $duration ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition-duration: $duration-reduced;
+        transition-timing-function: linear;
+    }
+}
+
+// Standalone AccordionIcon and the spacing for actions in an AccordionHeader
+@mixin header($pad) {
+    .bankai-accordion-header {
+        display: flex;
+        align-items: stretch;
+        gap: $pad;
+
+        > .bankai-accordion-trigger-heading {
+            min-width: 1px;
+            display: flex;
+            flex: 1 1 auto;
+        }
+
+        > :not(.bankai-accordion-trigger-heading, .bankai-accordion-icon) {
+            margin-block: $pad;
+            align-self: center;
+        }
+    }
+
+    .bankai-accordion-icon {
+        @include resets.bankai-button-reset;
+        color: inherit;
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+
+        @media (hover: hover) {
+            &:hover {
+                cursor: pointer;
+            }
+        }
+
+        &--is-locked {
+            @include states.bankai-faux-disabled-state;
+        }
+    }
+
+    .bankai-accordion-icon__icon {
+        @include icon;
+    }
+}
+
+@mixin panel-motion() {
+    .bankai-accordion-panel {
+        display: grid;
+        grid-template-rows: 1fr;
+
+        &[hidden] {
+            display: none;
+        }
+
+        > .bankai-accordion-panel__content {
+            min-height: 0;
+        }
+
+        .bankai-accordion-panel__content-inner {
+            box-sizing: border-box;
+
+            > :first-child {
+                margin-top: 0;
+            }
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        &--has-toggled {
+            animation: bankai-accordion-panel-open $duration ease-out;
+
+            > .bankai-accordion-panel__content {
+                animation: bankai-accordion-panel-clip-open $duration;
+            }
+        }
+
+        &--is-closing {
+            animation: bankai-accordion-panel-close $duration ease-in forwards;
+
+            > .bankai-accordion-panel__content {
+                animation: bankai-accordion-panel-clip-close $duration forwards;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &--has-toggled {
+                animation: bankai-accordion-panel-fade-in $duration-reduced linear;
+
+                > .bankai-accordion-panel__content {
+                    animation: none;
+                }
+            }
+
+            &--is-closing {
+                animation: bankai-accordion-panel-fade-out $duration-reduced linear forwards;
+
+                > .bankai-accordion-panel__content {
+                    animation: none;
+                }
+            }
+        }
+    }
+}
+
+// Hover fills the whole bar: the trigger alone, or the whole header when there is one
+@mixin bar-hover($radius) {
+    .bankai-accordion-header {
+        border-radius: $radius;
+    }
+
+    @media (hover: hover) {
+        .bankai-accordion-item > .bankai-accordion-trigger-heading > .bankai-accordion-trigger:not(.bankai-accordion-trigger--is-locked):hover,
+        .bankai-accordion-header:not(:has(.bankai-accordion-trigger--is-locked)):hover {
+            color: token('accordion-trigger-hover-text-color');
+            background-color: token('accordion-trigger-hover-bg-color');
+        }
+    }
+}

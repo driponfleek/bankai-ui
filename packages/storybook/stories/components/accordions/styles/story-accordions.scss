@@ -1,0 +1,20 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils';
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as spacing-vars;
+
+.bankai-sb-accordions {
+    &__stack {
+        display: flex;
+        flex-direction: column;
+        gap: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-08x);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x);
+        margin-bottom: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-04x);
+    }
+}

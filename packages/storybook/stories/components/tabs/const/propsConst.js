@@ -166,7 +166,7 @@ export const TAB_ITEM_PROPS = [
             'Custom render for this tab only. Overrides the Tabs renderTab.',
     },
     {
-        name: '…other props',
+        name: '...rest',
         type: 'any',
         description:
             'Passed to renderTab and renderPanel as item data and never rendered to the DOM.',
