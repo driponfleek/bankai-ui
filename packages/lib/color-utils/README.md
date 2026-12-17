@@ -40,7 +40,6 @@ import {
     getIsA11yReadable,
     getIsA11yForUI,
     getControlVsOptionsA11yEvals,
-    getDarkerColor,
 } from '@driponfleek/bankai-lib-color-utils';
 ```
 
@@ -49,15 +48,12 @@ import {
 import { getRecommendedColor } from '@driponfleek/bankai-lib-color-utils';
 ```
 
-### tinycolor2
-The `tinycolor2` library is also exported for your convenience if you should need something beyond what is provided here.
-
-```
-import { tinycolor2 } from '@driponfleek/bankai-lib-color-utils';
-```
-
 ## Built With
-* [tinycolor2](https://github.com/bgrins/TinyColor)
+* [culori](https://culorijs.org) 4.0.2 — color conversion, OKLCH, and WCAG contrast
+* [CARTOColors](https://carto.com/carto-colors/) via [cartocolor](https://github.com/CartoDB/cartocolor) 5.0.2 — data visualization palettes (CC BY 4.0)
+* [ColorBrewer](https://colorbrewer2.org) — data visualization palettes, included as constants (Apache 2.0)
+
+If you need something beyond what this package provides, install the same versions listed above so your results match.
 
 ## License
 [MIT](../../../LICENSE)

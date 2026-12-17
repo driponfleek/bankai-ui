@@ -5,8 +5,14 @@ import { massageConstToDotNotation } from '../dataMassageUtils';
 import { SEMANTIC_COLOR_TOKEN_NAMES } from '../../const/tokens/semantic/semanticColorsConst';
 import { CORE_NEUTRAL_COLOR_TOKEN_NAMES } from '../../const/tokens/core/coreColorsConst';
 
-const { CORE_COLOR_NEUTRAL_20, CORE_COLOR_NEUTRAL_80 } =
-    CORE_NEUTRAL_COLOR_TOKEN_NAMES;
+const {
+    CORE_COLOR_NEUTRAL_20,
+    CORE_COLOR_NEUTRAL_24,
+    CORE_COLOR_NEUTRAL_30,
+    CORE_COLOR_NEUTRAL_80,
+    CORE_COLOR_NEUTRAL_94,
+    CORE_COLOR_NEUTRAL_100,
+} = CORE_NEUTRAL_COLOR_TOKEN_NAMES;
 const {
     SEMANTIC_COLOR_CANVAS,
     SEMANTIC_COLOR_CANVAS_ALT,
@@ -75,13 +81,13 @@ export const genSemanticTextBorderHoverColorTokens = (params) => {
         [massageConstToDotNotation(SEMANTIC_COLOR_DECORATIVE_BORDER)]:
             isDarkMode
                 ? NEUTRAL_COLORS[
-                      massageConstToDotNotation(CORE_COLOR_NEUTRAL_20)
+                      massageConstToDotNotation(CORE_COLOR_NEUTRAL_30)
                   ]
                 : NEUTRAL_COLORS[
                       massageConstToDotNotation(CORE_COLOR_NEUTRAL_80)
                   ],
         [massageConstToDotNotation(SEMANTIC_COLOR_HOVER_BG)]: isDarkMode
-            ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_20)]
+            ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_30)]
             : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_80)],
     };
 
@@ -97,15 +103,11 @@ export const genSemanticCanvasColorsTokens = ({
 
     return {
         [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS)]: isDarkMode
-            ? NEUTRAL_COLORS['core.color.neutral.5']
-            : NEUTRAL_COLORS[
-                  massageConstToDotNotation(
-                      CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_100,
-                  )
-              ],
+            ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_20)]
+            : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_100)],
         [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_ALT)]: isDarkMode
-            ? NEUTRAL_COLORS['core.color.neutral.10']
-            : NEUTRAL_COLORS['core.color.neutral.95'],
+            ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_24)]
+            : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_94)],
     };
 };
 

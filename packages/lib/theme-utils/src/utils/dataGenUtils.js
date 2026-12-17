@@ -17,7 +17,7 @@ import { CORE_COLOR_NEUTRAL_SEED_DEFAULT } from '../const/tokens/core/coreColors
  */
 export const genCoreNeutralColors = (
     seedColor = CORE_COLOR_NEUTRAL_SEED_DEFAULT,
-    step = 10,
+    step = 2,
     isHexValsOnly = false,
 ) => {
     const hexVals = {};

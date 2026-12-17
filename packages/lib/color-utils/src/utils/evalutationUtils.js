@@ -1,4 +1,4 @@
-import chroma from 'chroma-js';
+import { wcagContrast, wcagLuminance } from 'culori';
 import { getRecommendedColor } from './recommendationUtils';
 import { isValidHexColor } from './validationUtils';
 
@@ -31,10 +31,10 @@ export const getColorContrast = (hex1, hex2, isSanatized = false) => {
     }
 
     if (isSanatized) {
-        return getContrastAsFloat(chroma.contrast(hex1, hex2));
+        return getContrastAsFloat(wcagContrast(hex1, hex2));
     }
 
-    return chroma.contrast(hex1, hex2);
+    return wcagContrast(hex1, hex2);
 };
 
 /**
@@ -263,18 +263,8 @@ export const genEvaluatedColorMetadata = (
     };
 };
 
-export const getDarkerColor = (val1, val2) => {
-    const color1 = chroma(val1);
-    const color2 = chroma(val2);
-    const color1Lum = color1.getLuminance();
-    const color2Lum = color2.getLuminance();
-    const isColor2Darker = color2Lum < color1Lum;
-
-    return isColor2Darker ? val2 : val1;
-};
-
 export const getIsDarkWCAG = (color) => {
-    const luminance = chroma(color).luminance();
+    const luminance = wcagLuminance(color);
 
     return luminance < 0.179;
 };
