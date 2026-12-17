@@ -1,4 +1,4 @@
-import chromajs from 'chroma-js';
+import { formatHex, interpolate } from 'culori';
 import {
     convertColorToHex,
     convertColorToLCH,
@@ -28,38 +28,31 @@ export const getShiftedHue = (baseHue, shiftAmount) => {
     return adjustedHue;
 };
 
+/**
+ * Creates a function that returns the color at a given OKLCH lightness (0–100),
+ * keeping the base color's chroma and hue, so each step's name is its real
+ * lightness. Very light or dark steps can't be as vivid as the base on a
+ * screen, so they're toned down instead of shifting hue (see
+ * reduceChromaToFitSRGB).
+ * @param {string} hex
+ * @returns {function(number): string} - lightness => hex
+ */
 export const genColorScale = (hex) => {
     const sanitizedHex = getSanitizedHex(hex);
-    const baseLCH = convertColorToLCH(sanitizedHex); // l = lightness, c = chroma, h = hue
-    const colorsForScale = [
-        chromajs({
-            ...baseLCH,
-            l: 1,
-        }).hex(),
-        chromajs({
-            ...baseLCH,
-            l: 25,
-        }).hex(),
-        chromajs({
-            ...baseLCH,
-            l: 50,
-        }).hex(),
-        chromajs({
-            ...baseLCH,
-            l: 75,
-        }).hex(),
-        chromajs({
-            ...baseLCH,
-            l: 99,
-        }).hex(),
-    ];
+    const { c, h } = convertColorToLCH(sanitizedHex);
 
-    return chromajs
-        .scale(colorsForScale)
-        .domain([0, 100])
-        .mode('lch')
-        .correctLightness();
+    return (lightness) => convertColorToHex({ l: lightness, c, h });
 };
+
+/**
+ * Mixes two colors in HSL.
+ * @param {string} hex1
+ * @param {string} hex2
+ * @param {number} ratio - 0 returns hex1, 1 returns hex2
+ * @returns {string} - hex
+ */
+const mixColors = (hex1, hex2, ratio) =>
+    formatHex(interpolate([hex1, hex2], 'hsl')(ratio));
 
 export const getHuesForExistingColors = (existingColors) => {
     if (!existingColors) {
@@ -93,15 +86,14 @@ const generateColorAdjustmentIncrements = (
 
 export const genAnalogousColors = (baseHex, offset = 30) => {
     const sanitizedHex = getSanitizedHex(baseHex);
-    const chromaColor = chromajs(sanitizedHex);
     const baseHSL = convertColorToHSL(sanitizedHex);
     const { h: baseHue } = baseHSL;
     const color1Hue = getShiftedHue(baseHue, offset * -1);
     const color2Hue = getShiftedHue(baseHue, offset);
 
     return [
-        chromaColor.set('hsl.h', color1Hue).hex(),
-        chromaColor.set('hsl.h', color2Hue).hex(),
+        convertColorToHex({ ...baseHSL, h: color1Hue }),
+        convertColorToHex({ ...baseHSL, h: color2Hue }),
     ];
 };
 
@@ -111,43 +103,33 @@ export const genMonochromaticColors = (baseHex, numberOfColors = 1) => {
     }
 
     const sanitizedHex = getSanitizedHex(baseHex);
-    const chromaColor = chromajs(sanitizedHex);
+
+    const baseHSL = convertColorToHSL(sanitizedHex);
 
     return generateColorAdjustmentIncrements(numberOfColors).map((lightness) =>
-        chromaColor.set('hsl.l', lightness / 100).hex(),
+        convertColorToHex({ ...baseHSL, l: lightness / 100 }),
     );
 };
 
 export const genTriadicColors = (baseHex) => {
     const sanitizedHex = getSanitizedHex(baseHex);
-    const chromaColor = chromajs(sanitizedHex);
     const baseHSL = convertColorToHSL(sanitizedHex);
     const { h: baseHue } = baseHSL;
     const color1Hue = getShiftedHue(baseHue, -120);
     const color2Hue = getShiftedHue(baseHue, 120);
 
     return [
-        chromaColor.set('hsl.h', color1Hue).hex(),
-        chromaColor.set('hsl.h', color2Hue).hex(),
+        convertColorToHex({ ...baseHSL, h: color1Hue }),
+        convertColorToHex({ ...baseHSL, h: color2Hue }),
     ];
 };
 
 export const genComplementaryColor = (baseHex) => {
     const sanitizedHex = getSanitizedHex(baseHex);
-    // TODO: Move this comment where LCH is being used. I'm switching
-    // to HSL to get more diverse color options for color palettes.
-    // Turns out that chroma is giving different lch values due to
-    // working with the D65 reference white point. This white point is
-    // more tailored for web and will be the standard in CSS 4 when it
-    // is finialized. Currently most generators and browser work in
-    // the legacy white point of D50, which is more tailored for print.
-    // https://gka.github.io/chroma.js/#chroma-setlabwhitepoint
-    // chromajs.setLabWhitePoint('D50');
-    const chromaColor = chromajs(sanitizedHex);
     const baseHSL = convertColorToHSL(sanitizedHex);
     const { h: baseHue } = baseHSL;
 
-    return chromaColor.set('hsl.h', getShiftedHue(baseHue, 180)).hex();
+    return convertColorToHex({ ...baseHSL, h: getShiftedHue(baseHue, 180) });
 };
 
 export const genSplitComplementaryColors = (baseHex, offset = 30) => {
@@ -159,7 +141,6 @@ export const genSplitComplementaryColors = (baseHex, offset = 30) => {
 
 export const genSquareColors = (baseHex) => {
     const sanitizedHex = getSanitizedHex(baseHex);
-    const chromaColor = chromajs(sanitizedHex);
     const baseHSL = convertColorToHSL(sanitizedHex);
     const { h: baseHue } = baseHSL;
     const color1Hue = getShiftedHue(baseHue, 90);
@@ -167,9 +148,9 @@ export const genSquareColors = (baseHex) => {
     const color3Hue = getShiftedHue(baseHue, 270);
 
     return [
-        chromaColor.set('hsl.h', color1Hue).hex(),
-        chromaColor.set('hsl.h', color2Hue).hex(),
-        chromaColor.set('hsl.h', color3Hue).hex(),
+        convertColorToHex({ ...baseHSL, h: color1Hue }),
+        convertColorToHex({ ...baseHSL, h: color2Hue }),
+        convertColorToHex({ ...baseHSL, h: color3Hue }),
     ];
 };
 
@@ -202,7 +183,6 @@ const genTintsShadesTones = (
     }
 
     const sanitizedHex = getSanitizedHex(baseHex);
-    const chromaColor = chromajs(sanitizedHex);
     const baseLCH = convertColorToLCH(sanitizedHex);
     const grayColor = convertColorToHex({ ...baseLCH, c: 0 });
     const adjustmentIncrements =
@@ -211,16 +191,16 @@ const genTintsShadesTones = (
     switch (mode) {
         case COLOR_HARMONIES.SHADES:
             return adjustmentIncrements.map((amount) =>
-                chromaColor.shade(amount / 100, 'hsl').hex(),
+                mixColors(sanitizedHex, '#000000', amount / 100),
             );
         case COLOR_HARMONIES.TONES:
             return adjustmentIncrements.map((amount) =>
-                chromaColor.mix(grayColor, amount / 100, 'hsl').hex(),
+                mixColors(sanitizedHex, grayColor, amount / 100),
             );
         case COLOR_HARMONIES.TINTS:
         default:
             return adjustmentIncrements.map((amount) =>
-                chromaColor.tint(amount / 100, 'hsl').hex(),
+                mixColors(sanitizedHex, '#ffffff', amount / 100),
             );
     }
 };
@@ -267,16 +247,34 @@ export const genHarmonyColors = (harmony, ops) => {
     }
 };
 
+/**
+ * Returns a copy of a ColorBrewer diverging palette, keyed by step.
+ * Unknown palettes fall back to RdBu.
+ * @param {string} palette - BREWER_DIVERGING_PALETTE value
+ * @returns {Object<string, string>} - step ('01'…) => hex
+ */
 const genBrewerDivergingColors = (palette) => ({
     ...(BREWER_DIVERGING_COLORS[palette] ??
         BREWER_DIVERGING_COLORS[BREWER_DIVERGING_PALETTE.RDBU]),
 });
 
+/**
+ * Returns a copy of a ColorBrewer qualitative palette, keyed by step.
+ * Unknown palettes fall back to Set2.
+ * @param {string} palette - BREWER_QUALITATIVE_PALETTE value
+ * @returns {Object<string, string>} - step ('01'…) => hex
+ */
 const genBrewerQualitativeColors = (palette) => ({
     ...(BREWER_QUALITATIVE_COLORS[palette] ??
         BREWER_QUALITATIVE_COLORS[BREWER_QUALITATIVE_PALETTE.SET2]),
 });
 
+/**
+ * Returns a copy of a ColorBrewer sequential palette, keyed by step.
+ * Unknown palettes fall back to Blues.
+ * @param {string} palette - BREWER_SEQUENTIAL_PALETTE value
+ * @returns {Object<string, string>} - step ('01'…) => hex
+ */
 const genBrewerSequentialColors = (palette) => ({
     ...(BREWER_SEQUENTIAL_COLORS[palette] ??
         BREWER_SEQUENTIAL_COLORS[BREWER_SEQUENTIAL_PALETTE.BLUES]),
