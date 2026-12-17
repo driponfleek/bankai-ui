@@ -1,1 +1,0 @@
-import{j as r}from"./iframe-0gQLWFQR.js";import{v as o,c,b as n,w as l}from"./shared-BIDMZryg.js";const x=s=>{const{contextCls:a,className:t,...e}=s;return r.jsx(o,{...e,className:c(`${n}-edit`,t,a)})},N=s=>{const{contextCls:a,className:t,...e}=s;return r.jsx(l,{...e,className:c(`${n}-trash`,t,a)})};export{x as B,N as a};
