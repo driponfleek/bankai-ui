@@ -101,7 +101,7 @@ export const genDefaultBadgeColorTokens = ({
         preferredTextColors ?? {};
     const canvasAlt = getNewColorByLightnessAdjustment(
         coreColorNeutralSeed,
-        isDarkMode ? 20 : 90,
+        isDarkMode ? 10 : 88,
     );
     const { variants = [] } = finalizeColorMetadata(
         genEvaluatedColorMetadata(

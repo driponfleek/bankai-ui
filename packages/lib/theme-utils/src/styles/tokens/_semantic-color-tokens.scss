@@ -10,31 +10,31 @@
 $bankai-semantic-color-tokens: (
     /* Main*/
     semantic-color-accent: semantic-colors-vars.$bankai-semantic-color-accent-primary,
-    semantic-color-brand: #0070a6,
-    semantic-color-primary: #0070a6,
-    semantic-color-secondary: #5d6b79,
+    semantic-color-brand: #006fa4,
+    semantic-color-primary: #006fa4,
+    semantic-color-secondary: #5c6a78,
     /* Effects*/
     semantic-color-box-shadow: core-colors-vars.$bankai-core-color-neutral-0,
     /* Universal*/
-    semantic-color-accessible-border: #81878d,
-    semantic-color-decorative-border: #b8bec5,
-    semantic-color-focus-halo-inner: #00314c,
-    semantic-color-focus-halo-outer: rgb(49, 168, 238, 80%),
-    semantic-color-hover-bg: #b8bec5,
+    semantic-color-accessible-border: #82878d,
+    semantic-color-decorative-border: #b6bcc3,
+    semantic-color-focus-halo-inner: #00324d,
+    semantic-color-focus-halo-outer: rgb(48, 168, 238, 80%),
+    semantic-color-hover-bg: #b6bcc3,
     /* Canvas*/
     semantic-color-canvas: semantic-colors-vars.$bankai-semantic-color-canvas,
-    semantic-color-canvas-alt: #e6ecf3,
+    semantic-color-canvas-alt: #e9eff6,
     semantic-color-canvas-brand: #00344d,
     /* Status*/
-    semantic-color-affirmative: #009676,
+    semantic-color-affirmative: #009877,
     semantic-color-cautionary: #a97f00,
     semantic-color-error: semantic-colors-vars.$bankai-semantic-color-error,
     /* Informative*/
     semantic-color-destructive: semantic-colors-vars.$bankai-semantic-color-destructive,
     semantic-color-info: #008fd2,
     /* Typography*/
-    semantic-color-text: #12161b,
-    semantic-color-text-alt: #646970,
-    semantic-color-canvas-brand-text: #f4f9ff,
+    semantic-color-text: #13171b,
+    semantic-color-text-alt: #686d74,
+    semantic-color-canvas-brand-text: #f5faff,
     semantic-color-text-error: semantic-colors-vars.$bankai-semantic-color-error,
 );

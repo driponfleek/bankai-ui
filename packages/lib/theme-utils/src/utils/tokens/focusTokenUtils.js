@@ -15,9 +15,9 @@ export const genFocusTokens = ({
         [FOCUS_INNER_TOKEN]: FOCUS_INNER_TOKEN,
         [FOCUS_OUTER_TOKEN]: FOCUS_OUTER_TOKEN,
     });
-    const darkColor = getNewColorByLightnessAdjustment(baseColor.hex, 30);
+    const darkColor = getNewColorByLightnessAdjustment(baseColor.hex, 20);
     const lightColor = convertColorToRGBA(
-        getNewColorByLightnessAdjustment(baseColor.hex, 70),
+        getNewColorByLightnessAdjustment(baseColor.hex, 65),
         0.8,
         true,
     );

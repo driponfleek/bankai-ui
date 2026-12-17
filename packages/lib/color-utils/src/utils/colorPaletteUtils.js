@@ -29,9 +29,9 @@ export const getShiftedHue = (baseHue, shiftAmount) => {
 };
 
 /**
- * Creates a function that returns the color at a given OKLCH lightness (0–100),
- * keeping the base color's chroma and hue, so each step's name is its real
- * lightness. Very light or dark steps can't be as vivid as the base on a
+ * Creates a function that returns the color at a given lightness (0–100,
+ * OkLr: see OKLR_TOE), keeping the base color's OKLCH chroma and hue, so each
+ * step's name is its real lightness. Very light or dark steps can't be as vivid as the base on a
  * screen, so they're toned down instead of shifting hue (see
  * reduceChromaToFitSRGB).
  * @param {string} hex

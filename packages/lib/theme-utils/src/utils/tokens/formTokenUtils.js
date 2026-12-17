@@ -146,12 +146,12 @@ export const genInputColorTokens = ({
     const disabledBGColor = isDarkMode
         ? NEUTRAL_COLORS[
               massageConstToDotNotation(
-                  CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_30,
+                  CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_20,
               )
           ]
         : NEUTRAL_COLORS[
               massageConstToDotNotation(
-                  CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_70,
+                  CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_66,
               )
           ];
 
@@ -161,7 +161,7 @@ export const genInputColorTokens = ({
     );
     const errorBGColor = getNewColorByLightnessAdjustment(
         errorBaseColor.hex,
-        80,
+        77,
     );
     const errorInputColorData = genErrorInputColorData(
         errorColor?.hex,

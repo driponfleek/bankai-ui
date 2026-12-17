@@ -144,7 +144,7 @@ export const genDesignTokens = (presets = {}, config = {}) => {
     const preferredTextColors = {
         dark: CORE_NEUTRAL_COLORS[
             massageConstToDotNotation(
-                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_20,
+                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_10,
             )
         ],
         light: CORE_NEUTRAL_COLORS[

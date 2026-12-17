@@ -18,8 +18,12 @@ import {
     getColorCorrelations,
     getPreferredColorAndVariantsCorrelations,
     genColorsData,
+    getDistinctColorScaleSteps,
+    getHiddenColorVariants,
 } from '@driponfleek/bankai-lib-color-utils';
 ```
+
+Lightness values (`l` from `convertColorToLCH`, and the steps in `genColorScale`) use OkLr: OKLCH lightness with Björn Ottosson's toe correction, so dark shades get usable numbers instead of all landing near 0. Hue and chroma are plain OKLCH. Because of this, `l` isn't a CSS `oklch()` value.
 
 ### Color Format Conversion Utils
 ```
