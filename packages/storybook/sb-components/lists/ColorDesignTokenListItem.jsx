@@ -1,4 +1,8 @@
-import { chromajs, getSanitizedHex } from '@driponfleek/bankai-lib-color-utils';
+import {
+    convertColorToHex,
+    getColorAlpha,
+    getSanitizedHex,
+} from '@driponfleek/bankai-lib-color-utils';
 import {
     ColorSwatchSimple,
     genSBBaseCls,
@@ -20,9 +24,8 @@ const ColorDesignTokenListItem = (props) => {
     const baseCls = genSBBaseCls('color-design-token-list-item');
     const sanatizedColor =
         !color || color.includes('#') ? getSanitizedHex(color) : color;
-    const chromaColorData = chromajs(sanatizedColor);
-    const alpha = chromaColorData.alpha();
-    const hex = chromaColorData.hex('rgb'); // Required to prevent hex containing alpha value
+    const alpha = getColorAlpha(sanatizedColor);
+    const hex = convertColorToHex(sanatizedColor, false);
     const hasTransparency = alpha < 1;
     const isTransparent = alpha === 0;
     let meta;

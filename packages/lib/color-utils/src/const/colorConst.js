@@ -26,4 +26,29 @@ export const COLOR_HARMONIES = {
     TRIAD: 'TRIAD',
 };
 
-// 70, 50, 60, #ea985d
+/**
+ * Raw OKLCH chroma that CSS treats as 100%. Raw chroma runs from 0 to about
+ * 0.4, so this library shows it as 0–100 to match lightness and converts
+ * with this value (defined by CSS Color 4).
+ * @type {number}
+ */
+export const OKLCH_CHROMA_AT_100_PERCENT = 0.4;
+
+/**
+ * Binary search steps used when reducing chroma to fit sRGB.
+ * @type {number}
+ */
+export const CHROMA_SEARCH_STEPS = 24;
+
+/**
+ * Color object formats, keyed by the object's channel keys sorted
+ * alphabetically with alpha (a) excluded.
+ * @type {Object<string, 'oklch'|'hsl'|'rgb'>}
+ */
+export const COLOR_OBJECT_FORMATS = { chl: 'oklch', hls: 'hsl', bgr: 'rgb' };
+
+/**
+ * culori color returned when a color input can't be recognized (black).
+ * @type {{mode: 'rgb', r: number, g: number, b: number}}
+ */
+export const FALLBACK_CULORI_COLOR = { mode: 'rgb', r: 0, g: 0, b: 0 };

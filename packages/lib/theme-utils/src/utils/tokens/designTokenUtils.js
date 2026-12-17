@@ -108,19 +108,18 @@ const genDesignTokenConfigsWithFallbacks = (config = {}) => {
     };
 };
 
-export const genDesignTokens = (
-    presets = {
-        // semantic.color.primary: '#006fa3',
-        // semantic.color.ff0000: '#ff0000',
-    },
-    config = {
-        // isDarkMode: false,
-        // shouldAutoCorrectColors: true,
-        // evaluateForTextCompliance: {},
-        // componentConfigs: {},
-        // variantsStep: 2,
-    },
-) => {
+/**
+ * Generates the full set of design tokens.
+ * @param {Object<string, string>} [presets] - Token values to use instead of defaults, keyed by token name (e.g. { 'semantic.color.primary': '#006fa3' })
+ * @param {object} [config]
+ * @param {boolean} [config.isDarkMode]
+ * @param {boolean} [config.shouldAutoCorrectColors]
+ * @param {object} [config.evaluateForTextCompliance]
+ * @param {object} [config.componentConfigs]
+ * @param {number} [config.variantsStep] - Lightness step between generated variants
+ * @returns {Object<string, string|number>}
+ */
+export const genDesignTokens = (presets = {}, config = {}) => {
     // Create Constant to Design Token mapping for semantic tokens
     // Rebuild config with fallbacks. Use this going forward
     const configWithFallbacks = genDesignTokenConfigsWithFallbacks(config);
@@ -145,12 +144,12 @@ export const genDesignTokens = (
     const preferredTextColors = {
         dark: CORE_NEUTRAL_COLORS[
             massageConstToDotNotation(
-                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_10,
+                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_20,
             )
         ],
         light: CORE_NEUTRAL_COLORS[
             massageConstToDotNotation(
-                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_90,
+                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_98,
             )
         ],
     };
@@ -642,10 +641,7 @@ export const genDesignTokens = (
         'background-color: white; color: black;',
         'Design Token Generator',
     );
-    // console.log('Semantic Colors: ', semanticColors);
     console.log('Core Neutral Colors:');
-    // console.table(CORE_NEUTRAL_COLORS);
-    // console.table(results);
 
     console.log(
         'results: ',
