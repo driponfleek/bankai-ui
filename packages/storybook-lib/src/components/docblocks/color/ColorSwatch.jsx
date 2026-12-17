@@ -89,7 +89,6 @@ const ColorSwatch = (props) => {
                     const accClone = { ...acc };
                     const isContrastRatioMeta = getIsContrastRatioMeta(meta);
 
-                    // TODO: Need to account for APCA threshold pass/fail scenarios
                     if (isContrastRatioMeta) {
                         accClone.contrastMeta.push(meta);
                     }

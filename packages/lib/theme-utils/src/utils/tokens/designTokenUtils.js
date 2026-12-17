@@ -96,7 +96,6 @@ const genDesignTokenConfigsWithFallbacks = (config = {}) => {
     return {
         variantsStep: 2,
         shouldAutoCorrectColors: true,
-        // shouldUseMinimumAPCATextCompliance: true,
         ...config,
         evaluateForTextCompliance: {
             ...getEvaluateForTextComplianceDefaults(),
@@ -117,7 +116,6 @@ export const genDesignTokens = (
     config = {
         // isDarkMode: false,
         // shouldAutoCorrectColors: true,
-        // shouldUseMinimumAPCATextCompliance: true,
         // evaluateForTextCompliance: {},
         // componentConfigs: {},
         // variantsStep: 2,

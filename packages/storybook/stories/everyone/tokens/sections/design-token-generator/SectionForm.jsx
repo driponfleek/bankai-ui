@@ -37,15 +37,10 @@ const SectionForm = (props) => {
         baseCls,
         fieldValues = {},
         onChange = () => Promise.resolve(),
-        // onAPCAChange = () => Promise.resolve(),
         onAutoCorrectForA11yChange = () => Promise.resolve(),
         onDarkModeChange = () => Promise.resolve(),
     } = props;
-    const {
-        isDarkMode = false,
-        shouldAutoCorrectForA11y = true,
-        // shouldUseMinimumAPCATextCompliance = true,
-    } = fieldValues;
+    const { isDarkMode = false, shouldAutoCorrectForA11y = true } = fieldValues;
     const pickerCommonProps = {
         fieldValues,
         onChange,
@@ -128,15 +123,6 @@ const SectionForm = (props) => {
                                 onChange={onAutoCorrectForA11yChange}
                                 fieldId="shouldAutoCorrectForA11y"
                             />
-                            {/* <ToggleSwitchField
-                                labelProps={{
-                                    content:
-                                        'Use Minimum APCA Contrast For Text',
-                                }}
-                                isChecked={shouldUseMinimumAPCATextCompliance}
-                                onChange={onAPCAChange}
-                                fieldId="shouldUseMinimumAPCATextCompliance"
-                            /> */}
                         </DynamicFormRow>
                     </FormLayoutSection>
                 </FormLayout>

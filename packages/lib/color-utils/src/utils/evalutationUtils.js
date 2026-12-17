@@ -1,7 +1,6 @@
 import chroma from 'chroma-js';
 import { getRecommendedColor } from './recommendationUtils';
 import { isValidHexColor } from './validationUtils';
-import { getSanitizedHex } from './dataSanitizerUtils';
 
 /**
  *
@@ -84,49 +83,6 @@ export const getIsA11yReadable = (
     return colorContrast >= passingContrast;
 };
 
-export const getAPCAContrast = (hex1, hex2) => {
-    const sanitizedHex1 = getSanitizedHex(hex1);
-    const sanitizedHex2 = getSanitizedHex(hex2);
-
-    return chroma.contrastAPCA(sanitizedHex1, sanitizedHex2);
-};
-
-export const getIsAPCAReadable = (hex1, hex2, isMinimumLC = false) => {
-    // https://git.apcacontrast.com/documentation/WhyAPCA.html
-    const passingLC = isMinimumLC ? 75 : 90;
-    let apcaContrast = getAPCAContrast(hex1, hex2);
-    apcaContrast = apcaContrast < 0 ? apcaContrast * -1 : apcaContrast; // APCA Contrasts can be negative and still compliant.
-
-    return apcaContrast >= passingLC;
-};
-
-export const getIsAPCACompliantForUI = (hex1, hex2) => {
-    let apcaContrast = getAPCAContrast(hex1, hex2);
-    apcaContrast = apcaContrast < 0 ? apcaContrast * -1 : apcaContrast; // APCA Contrasts can be negative and still compliant.
-
-    return apcaContrast >= 60;
-};
-
-export const getIsLinkAPCAReadable = ({
-    linkHex,
-    surroundingTextHex,
-    backgroundColorHex,
-    isMinimumLC = false,
-}) => {
-    // https://git.apcacontrast.com/documentation/WhyAPCA.html
-    const isPassingAgainstBgColor = getIsAPCAReadable(
-        linkHex,
-        backgroundColorHex,
-        isMinimumLC,
-    );
-
-    if (!isPassingAgainstBgColor) {
-        return isPassingAgainstBgColor;
-    }
-
-    return getIsAPCACompliantForUI(linkHex, surroundingTextHex);
-};
-
 /**
  * Use to determine if colors have sufficient non-text
  * foreground/background contrast.
@@ -153,7 +109,6 @@ export const getIsA11yForUI = (hex1, hex2) => {
 export const getControlVsOptionsA11yEvals = (
     controlColor = {},
     options = [],
-    shouldUseMinimumAPCATextCompliance = true,
 ) => {
     const { hex: controlHex } = controlColor;
     const { compatibleTextColors, compatibleNonTextColors, evals } =
@@ -161,28 +116,14 @@ export const getControlVsOptionsA11yEvals = (
             (acc, op) => {
                 const accClone = { ...acc };
                 const { hex: opHex, tokenId } = op;
-                // TODO: APCA is the future, revisit once it is the standard.
-                const isAPCAReadable = getIsAPCAReadable(
-                    opHex,
-                    controlHex,
-                    shouldUseMinimumAPCATextCompliance,
-                );
-                // TODO: APCA is the future, revisit once it is the standard.
-                const isAPCAUICompatible =
-                    isAPCAReadable ||
-                    getIsAPCACompliantForUI(opHex, controlHex);
                 const isA11yReadable = getIsA11yReadable(opHex, controlHex);
                 const isA11yUICompatible =
                     isA11yReadable || getIsA11yForUI(opHex, controlHex);
                 const wcagContrast = getColorContrast(opHex, controlHex, true);
-                const apcaContrast = getAPCAContrast(opHex, controlHex);
                 accClone.evals[tokenId] = {
-                    isAPCAReadable,
-                    isAPCAUICompatible,
                     isA11yReadable,
                     isA11yUICompatible,
                     wcagContrast,
-                    apcaContrast,
                 };
 
                 if (isA11yReadable) {

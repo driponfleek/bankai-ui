@@ -2,10 +2,9 @@ import {
     getIsA11yReadable,
     getIsA11yForUI,
     convertColorToRGBA,
-    // getIsAPCAReadable,
-    // getIsAPCACompliantForUI,
-    getAPCAContrast,
 } from '@driponfleek/bankai-lib-color-utils';
+
+const HOVER_MIN_LIGHTNESS_DIFFERENCE = 10;
 
 export const getCorrectedLightnessAdjustment = (
     sourceLightness,
@@ -26,47 +25,19 @@ export const getCorrectedLightnessAdjustment = (
     return lightness;
 };
 
-export const getAccessibleWhiteOrBlackColor = (
-    baseHex,
-    shouldEvalForText,
-    // shouldUseMinimumAPCATextCompliance,
-) => {
+export const getAccessibleWhiteOrBlackColor = (baseHex, shouldEvalForText) => {
     const whiteHex = '#ffffff';
     const blackHex = '#000000';
     const wcagValidator = shouldEvalForText
         ? getIsA11yReadable
         : getIsA11yForUI;
-    // TODO: APCA is the future, revisit once it is the standard.
-    // const apcaValidator = shouldEvalForText
-    //     ? getIsAPCAReadable
-    //     : getIsAPCACompliantForUI;
     const isValidWCAGWithWhite = wcagValidator(whiteHex, baseHex);
-    // const isValidWCAGWithBlack = wcagValidator(blackHex, baseHex);
-    // const isValidWithWhite =
-    //     isValidWCAGWithWhite &&
-    //     apcaValidator(whiteHex, baseHex, shouldUseMinimumAPCATextCompliance);
-    // const isValidWithBlack =
-    //     isValidWCAGWithBlack &&
-    //     apcaValidator(blackHex, baseHex, shouldUseMinimumAPCATextCompliance);
-
-    // if (!isValidWithWhite && !isValidWithBlack) {
-    //     // Fall back to WCAG only validation
-    //     return isValidWCAGWithWhite ? whiteHex : blackHex;
-    // }
 
     return isValidWCAGWithWhite ? whiteHex : blackHex;
 };
 
-export const getTextColor = (
-    baseHex,
-    // shouldUseMinimumAPCATextCompliance,
-) => {
-    return getAccessibleWhiteOrBlackColor(
-        baseHex,
-        true,
-        // TODO: APCA is the future, revisit once it is the standard.
-        // shouldUseMinimumAPCATextCompliance,
-    );
+export const getTextColor = (baseHex) => {
+    return getAccessibleWhiteOrBlackColor(baseHex, true);
 };
 
 /**
@@ -81,12 +52,8 @@ export const getPrioritizedAppTextColor = ({
     baseHex,
     preferredDarkTextColor,
     preferredLightTextColor,
-    // shouldUseMinimumAPCATextCompliance,
 }) => {
-    const evalTextColor = getTextColor(
-        baseHex,
-        // shouldUseMinimumAPCATextCompliance,
-    );
+    const evalTextColor = getTextColor(baseHex);
 
     if (
         (evalTextColor === '#ffffff' && !preferredLightTextColor) ||
@@ -104,18 +71,6 @@ export const getPrioritizedAppTextColor = ({
         preferredTextColor,
         baseHex,
     );
-    // TODO: APCA is the future, revisit once it is the standard.
-    // const isValidWithAppTextColor =
-    //     isValidWCAGWithAppTextColor &&
-    //     getIsAPCAReadable(
-    //         preferredTextColor,
-    //         baseHex,
-    //         shouldUseMinimumAPCATextCompliance,
-    //     );
-
-    // return isValidWithAppTextColor || isValidWCAGWithAppTextColor
-    //     ? preferredTextColor
-    //     : evalTextColor;
 
     return isValidWCAGWithAppTextColor ? preferredTextColor : evalTextColor;
 };
@@ -141,13 +96,11 @@ export const getDecorativeComplimentaryColor = (colorMetadata) => {
         ...(baseColor.hex !== recommendedColor.hex ? [baseColor] : []),
         ...variants.filter((variant) => variant.hex !== recommendedColor.hex),
     ].filter((variant) => sanitizedVariantIds.includes(variant.tokenId));
-    const evaluatedVariants = ops.filter((op) => {
-        const { hex: opHex } = op;
-        let apcaContrast = getAPCAContrast(opHex, recommendedColor.hex);
-        apcaContrast = apcaContrast < 0 ? apcaContrast * -1 : apcaContrast; // APCA Contrasts can be negative and still compliant.
-
-        return apcaContrast >= 10;
-    });
+    const evaluatedVariants = ops.filter(
+        (op) =>
+            Math.abs((op.lch?.l ?? 0) - recommendedColorLightness) >=
+            HOVER_MIN_LIGHTNESS_DIFFERENCE,
+    );
     const sanitizedVariants = evaluatedVariants.filter(
         (variant) => variant.evalsAgainstBGColor.isA11yUICompatible,
     );
