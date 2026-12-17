@@ -1,1 +1,0 @@
-import{g as o}from"./localeUtils-CdBOXFH8.js";import{b as t}from"./storiesConfigUtils-D8Djezz0.js";const s="0.1.0",e={version:s},a=t(o("stories.components.layouts.categoryTitle")),c=e;export{c as P,a as S};
