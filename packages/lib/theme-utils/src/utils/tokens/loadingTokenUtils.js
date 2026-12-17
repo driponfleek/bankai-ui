@@ -5,7 +5,7 @@ import { LOADING_TOKEN_NAMES } from '../../const/tokens/component/loadingConst';
 import { CORE_NEUTRAL_COLOR_TOKEN_NAMES } from '../../const/tokens/core/coreColorsConst';
 
 const loadingConstToTokenMap = genConstToDotNotationMap(LOADING_TOKEN_NAMES);
-const { CORE_COLOR_NEUTRAL_20, CORE_COLOR_NEUTRAL_80 } =
+const { CORE_COLOR_NEUTRAL_10, CORE_COLOR_NEUTRAL_76 } =
     CORE_NEUTRAL_COLOR_TOKEN_NAMES;
 
 export const genLoadingSkeletonTokens = (
@@ -14,8 +14,8 @@ export const genLoadingSkeletonTokens = (
 ) => {
     const { isDarkMode } = config;
     const bgColor = isDarkMode
-        ? CORE_NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_20)]
-        : CORE_NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_80)];
+        ? CORE_NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_10)]
+        : CORE_NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_76)];
     const { r, g, b } = convertColorToRGB('#ffffff');
 
     return {

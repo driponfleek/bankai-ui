@@ -1,7 +1,10 @@
 import { useState, useMemo } from 'react';
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import { CORE_COLOR_NEUTRAL_SEED_DEFAULT } from '@driponfleek/bankai-lib-theme-utils';
-import { getColorVariants } from './utils/colorVariantsGenStoryUtils';
+import {
+    getColorVariants,
+    getHiddenVariantsSummary,
+} from './utils/colorVariantsGenStoryUtils';
 import { STORY_SUB_TITLE } from './const/storyConst';
 import SectionCVGForm from './sections/color-variant-generator/SectionForm';
 import SectionCVGVariants from './sections/color-variant-generator/SectionVariants';
@@ -17,9 +20,14 @@ const StoryColorVariantsGen = () => {
     );
     const [shouldShowMaxVariants, setShouldShowMaxVariants] = useState(true);
     const baseCls = genSBBaseCls('color-variant-generator');
+    const step = shouldShowMaxVariants ? 1 : 5;
     const massagedVariants = useMemo(
-        () => getColorVariants(sourceColor, shouldShowMaxVariants ? 1 : 5),
-        [sourceColor, shouldShowMaxVariants],
+        () => getColorVariants(sourceColor, step),
+        [sourceColor, step],
+    );
+    const hiddenVariantsSummary = useMemo(
+        () => getHiddenVariantsSummary(sourceColor, step),
+        [sourceColor, step],
     );
     const handleToggleChange = () => {
         setShouldShowMaxVariants(!shouldShowMaxVariants);
@@ -45,7 +53,9 @@ const StoryColorVariantsGen = () => {
             />
             <SectionCVGVariants
                 contextCls={`${baseCls}__variants-list`}
+                bannerCls={`${baseCls}__hidden-variants-banner`}
                 variants={massagedVariants}
+                hiddenVariantsSummary={hiddenVariantsSummary}
             />
         </StoryLayout>
     );

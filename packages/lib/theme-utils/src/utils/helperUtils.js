@@ -14,11 +14,11 @@ export const getCorrectedLightnessAdjustment = (
     const lightnessModifier = isDarkMode ? threshold : threshold * -1;
     const lightness = sourceLightness + lightnessModifier;
 
-    if (lightness >= 90) {
+    if (lightness >= 88) {
         return sourceLightness - threshold;
     }
 
-    if (lightness <= 10) {
+    if (lightness <= 3) {
         return sourceLightness + threshold;
     }
 

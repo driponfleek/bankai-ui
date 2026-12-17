@@ -4,6 +4,7 @@ import {
     COLOR_OBJECT_FORMATS,
     FALLBACK_CULORI_COLOR,
     OKLCH_CHROMA_AT_100_PERCENT,
+    OKLR_TOE,
 } from '../const/colorConst';
 
 const toOklch = converter('oklch');
@@ -11,6 +12,31 @@ const toRgb = converter('rgb');
 const toHsl = converter('hsl');
 const toHsv = converter('hsv');
 const getIsInSRGB = inGamut('rgb');
+
+/**
+ * Converts plain OKLCH lightness (0–1) to toe-corrected lightness, OkLr
+ * (0–1). See OKLR_TOE for why the library uses OkLr.
+ * @param {number} lightness - OKLCH lightness, 0–1
+ * @returns {number} - OkLr lightness, 0–1
+ */
+const toOkLrLightness = (lightness) => {
+    const { K1, K2, K3 } = OKLR_TOE;
+    const base = K3 * lightness - K1;
+
+    return (base + Math.sqrt(base * base + 4 * K2 * K3 * lightness)) / 2;
+};
+
+/**
+ * Converts toe-corrected lightness, OkLr (0–1), back to plain OKLCH
+ * lightness (0–1), which is what culori and CSS work in.
+ * @param {number} lightness - OkLr lightness, 0–1
+ * @returns {number} - OKLCH lightness, 0–1
+ */
+const fromOkLrLightness = (lightness) => {
+    const { K1, K2, K3 } = OKLR_TOE;
+
+    return (lightness * lightness + K1 * lightness) / (K3 * (lightness + K2));
+};
 
 /**
  * Fits an OKLCH color into sRGB, the range of colors screens can show.
@@ -60,7 +86,7 @@ const getColorObjectFormat = (color) =>
 /**
  * Converts any supported color input to a culori color object.
  * Unrecognized input returns black.
- * @param {string|object} color - CSS color string, { r, g, b, a? } (0–255), { h, s, l, a? } (s and l 0–1) or { l, c, h, a? } (OKLCH, l and c 0–100)
+ * @param {string|object} color - CSS color string, { r, g, b, a? } (0–255), { h, s, l, a? } (s and l 0–1) or { l, c, h, a? } (OKLCH with OkLr lightness, l and c 0–100)
  * @returns {object} - culori color with a mode
  */
 const toCuloriColor = (val) => {
@@ -76,7 +102,7 @@ const toCuloriColor = (val) => {
         case 'oklch':
             return {
                 mode: 'oklch',
-                l: val.l / 100,
+                l: fromOkLrLightness(val.l / 100),
                 c: (val.c / 100) * OKLCH_CHROMA_AT_100_PERCENT,
                 h: val.h,
                 alpha: val.a,
@@ -109,21 +135,22 @@ export const convertColorToHSL = (val = '#000000', isString = false) => {
 };
 
 /**
- * Use to get the OKLCH format of a provided color: lightness (l), chroma
- * (c, how vivid it is) and hue (h, in degrees). OKLCH is used because the
- * same lightness number looks equally light in every hue, which HSL and LCH
- * don't manage. l and c are returned as 0–100, the way CSS writes oklch()
- * percentages, instead of the raw 0–1 and 0–0.4.
+ * Use to get a color's lightness (l), chroma (c, how vivid it is) and hue
+ * (h, in degrees). Chroma and hue are OKLCH, used because the same lightness
+ * looks equally light in every hue, which HSL and CIELCH don't manage.
+ * Lightness is OkLr: OKLCH lightness with Ottosson's toe correction, so dark
+ * colors get usable numbers (see OKLR_TOE). l and c are 0–100 instead of the
+ * raw 0–1 and 0–0.4. Because l is OkLr, these numbers aren't a CSS oklch()
+ * value; this function intentionally doesn't return a CSS string.
  * @param {string|object} val
- * @param {boolean} isString - Use to return a CSS oklch() string instead of object
- * @returns {string|{l: number, c: number, h: number}}
+ * @returns {{l: number, c: number, h: number}}
  */
-export const convertColorToLCH = (val = '#000000', isString = false) => {
+export const convertColorToLCH = (val = '#000000') => {
     const { l: rawL = 0, c: rawC = 0, h = 0 } = toOklch(toCuloriColor(val));
-    const l = rawL * 100;
+    const l = toOkLrLightness(rawL) * 100;
     const c = (rawC / OKLCH_CHROMA_AT_100_PERCENT) * 100;
 
-    return isString ? `oklch(${l}% ${c}% ${h})` : { l, c, h };
+    return { l, c, h };
 };
 
 /**
