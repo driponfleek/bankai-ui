@@ -63,7 +63,7 @@ export const getThemePresetDefaults = (isDarkMode = false) => ({
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_CANVAS_BRAND]]: isDarkMode
         ? getNewColorByLightnessAdjustment(
               SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_CANVAS_BRAND],
-              50,
+              42,
           )
         : SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_CANVAS_BRAND],
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_CAUTIONARY]]:

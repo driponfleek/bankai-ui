@@ -35,6 +35,23 @@ export const COLOR_HARMONIES = {
 export const OKLCH_CHROMA_AT_100_PERCENT = 0.4;
 
 /**
+ * Constants for Björn Ottosson's lightness "toe" (OkLr), which turns OKLCH
+ * lightness into the lightness this library reports and builds scales from.
+ * Plain OKLCH lightness squeezes dark shades into the bottom of the scale:
+ * its lightness 10 is #030303, nearly black, and 2–5 are all #000000. The
+ * toe spreads them back out so the numbers line up with how light colors
+ * look (and with CIELab, which the library used before): 10 becomes about
+ * #161616 and 50 a true middle gray. Light colors barely change. Values are
+ * from Ottosson's "Two new color spaces for color picking" (2021).
+ * @type {{K1: number, K2: number, K3: number}}
+ */
+export const OKLR_TOE = {
+    K1: 0.206,
+    K2: 0.03,
+    K3: (1 + 0.206) / (1 + 0.03),
+};
+
+/**
  * Binary search steps used when reducing chroma to fit sRGB.
  * @type {number}
  */
@@ -52,3 +69,31 @@ export const COLOR_OBJECT_FORMATS = { chl: 'oklch', hls: 'hsl', bgr: 'rgb' };
  * @type {{mode: 'rgb', r: number, g: number, b: number}}
  */
 export const FALLBACK_CULORI_COLOR = { mode: 'rgb', r: 0, g: 0, b: 0 };
+
+/**
+ * How far a color's real lightness may be from the step it's named for
+ * (lightness runs 0–100). Hex codes can't hit every lightness exactly, so a
+ * step usually lands a little off; within 1, the difference can't be seen.
+ * Further off than that, the step's number would describe the wrong color.
+ * @type {number}
+ */
+export const COLOR_SCALE_LIGHTNESS_TOLERANCE = 1;
+
+/**
+ * Why a step in a color scale was hidden. Hex codes only have 256 levels per
+ * channel, and near black those levels are far apart to the eye, so very
+ * dark steps run out of codes:
+ * - PURE_BLACK / PURE_WHITE: the step came out as #000000 or #ffffff, which
+ *   are really lightness 0 and 100, not the step's own number.
+ * - DUPLICATE: several steps rounded to the same hex code. The step whose
+ *   number is closest to that code's real lightness is kept.
+ * - INACCURATE_LIGHTNESS: the hex code's real lightness is further from the
+ *   step's number than COLOR_SCALE_LIGHTNESS_TOLERANCE.
+ * @type {{PURE_BLACK: string, PURE_WHITE: string, DUPLICATE: string, INACCURATE_LIGHTNESS: string}}
+ */
+export const HIDDEN_COLOR_STEP_REASONS = {
+    PURE_BLACK: 'PURE_BLACK',
+    PURE_WHITE: 'PURE_WHITE',
+    DUPLICATE: 'DUPLICATE',
+    INACCURATE_LIGHTNESS: 'INACCURATE_LIGHTNESS',
+};

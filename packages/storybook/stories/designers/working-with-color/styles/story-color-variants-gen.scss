@@ -2,9 +2,23 @@
 // Dependencies
 // ========================================================
 @use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout';
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
 
 .bankai-sb-color-variant-generator {
     $this: &;
+
+    &__hidden-variants-banner {
+        margin-bottom: bankai-to-px($bankai-core-spacing-04x);
+
+        // TODO: Remove once Banner keeps its icon and title with custom
+        // children; then render the message as real Paragraph components.
+        // Keeps the line break in the message, so the list of hidden
+        // variants sits on its own line under the explanation
+        .bankai-banner__msg {
+            white-space: pre-line;
+        }
+    }
 
     &__settings-container {
         > * {
