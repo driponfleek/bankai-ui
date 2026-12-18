@@ -1,6 +1,7 @@
 import {
     convertColorToLCH,
     convertColorToHex,
+    genColorAtHueAndChroma,
     genEvaluatedColorMetadata,
     getControlVsOptionsA11yEvals,
     getSanitizedHex,
@@ -15,8 +16,9 @@ import {
 } from './helperUtils';
 import {
     SEMANTIC_COLOR_TOKEN_NAMES,
-    STATUS_HUE_RANGES,
+    STATUS_COLOR_RULES,
 } from '../const/tokens/semantic/semanticColorsConst';
+import { PALETTE_NEUTRAL_SEED } from '../const/tokens/core/coreColorsConst';
 
 const {
     SEMANTIC_COLOR_ACCENT_PRIMARY,
@@ -36,86 +38,47 @@ const {
 } = SEMANTIC_COLOR_TOKEN_NAMES;
 
 /**
- * Use to pick the hue of status colors within reserved hue ranges that will compliment the brand color.
- * @param {number} baseHue
- * @param {number} rangeStart
- * @param {number} rangeEnd
+ * Picks the hue in a range that's closest to a given hue, going around the
+ * color wheel. Status colors use the brand's hue when it's in the status's
+ * range, otherwise the nearest edge, so they lean toward the brand while
+ * still reading as their meaning.
+ * @param {number} hue - In degrees
+ * @param {{min: number, max: number}} range - In degrees
  * @returns {number}
  */
-const calculateStatusHue = (baseHue, hueRange) => {
-    const { min, max } = hueRange ?? {};
+const getClosestHueInRange = (hue, { min, max }) => {
+    const normalizedHue = ((hue % 360) + 360) % 360;
 
-    if (min === max) {
-        return min;
+    if (normalizedHue >= min && normalizedHue <= max) {
+        return normalizedHue;
     }
 
-    const rangeWidth = max - min;
-    const normalizedBaseHue = ((baseHue % 360) + 360) % 360;
-    const wrappedHue =
-        (((normalizedBaseHue - max) % rangeWidth) + rangeWidth) % rangeWidth;
+    const getDistance = (edge) => {
+        const difference = Math.abs(normalizedHue - edge) % 360;
 
-    return min + wrappedHue;
+        return Math.min(difference, 360 - difference);
+    };
+
+    return getDistance(min) <= getDistance(max) ? min : max;
 };
 
-const calculateLightnessShiftWithCaps = (baseLightness, min, max) => {
-    if (baseLightness < min) {
-        return min - baseLightness;
-    }
+/**
+ * Suggests one status color (seed) from the brand color's OKLCH values,
+ * following that status's rules in STATUS_COLOR_RULES.
+ * @param {{l: number, c: number, h: number}} brandLCH
+ * @param {string} role - SEMANTIC_COLOR_TOKEN_NAMES status key
+ * @returns {string} - hex
+ */
+const genStatusColor = (brandLCH, role) => {
+    const { hue, minChroma, lightness } = STATUS_COLOR_RULES[role];
 
-    if (baseLightness > max) {
-        return max - baseLightness;
-    }
-
-    return 0;
-};
-
-const calcStatusColorLightnessShift = (role, baseLightness) => {
-    switch (role) {
-        case SEMANTIC_COLOR_AFFIRMATIVE:
-            return calculateLightnessShiftWithCaps(baseLightness, 50, 60);
-        case SEMANTIC_COLOR_CAUTIONARY:
-            return calculateLightnessShiftWithCaps(baseLightness, 60, 80);
-        case SEMANTIC_COLOR_ERROR:
-            return calculateLightnessShiftWithCaps(baseLightness, 40, 50);
-        case SEMANTIC_COLOR_INFO:
-            return calculateLightnessShiftWithCaps(baseLightness, 40, 45);
-        default:
-            return 0;
-    }
-};
-
-const calcStatusColorChromaAdjustment = (role, baseChroma) => {
-    switch (role) {
-        case SEMANTIC_COLOR_AFFIRMATIVE:
-            return baseChroma < 30 ? 10 : 5;
-        case SEMANTIC_COLOR_CAUTIONARY:
-            return baseChroma < 60 ? 60 - baseChroma : 0;
-        case SEMANTIC_COLOR_ERROR:
-            return baseChroma < 30 ? 30 : 10;
-        case SEMANTIC_COLOR_INFO:
-            return Math.max(baseChroma, 50);
-        default:
-            return 0;
-    }
-};
-
-const getStatusColor = ({
-    baseLightness,
-    baseChroma,
-    baseHue,
-    hueRange,
-    role,
-}) => {
-    const newHue = calculateStatusHue(baseHue, hueRange);
-    const lightnessShift = calcStatusColorLightnessShift(role, baseLightness);
-    const chromaAdjustment = calcStatusColorChromaAdjustment(role, baseChroma);
-    const lightness = Math.max(
-        10,
-        Math.min(90, baseLightness + lightnessShift),
-    );
-    const chroma = Math.max(10, baseChroma + chromaAdjustment);
-
-    return convertColorToHex({ l: lightness, c: chroma, h: newHue });
+    return genColorAtHueAndChroma({
+        hue: getClosestHueInRange(brandLCH.h, hue),
+        chroma: Math.max(brandLCH.c, minChroma),
+        preferredLightness: brandLCH.l,
+        minLightness: lightness.min,
+        maxLightness: lightness.max,
+    });
 };
 
 const getCompatibleDecorativeAccentVariants = (variants) => {
@@ -132,27 +95,6 @@ const getCompatibleDecorativeAccentVariants = (variants) => {
         (variant) => variant.evalsAgainstBGColor.wcagContrast >= 3,
     );
 };
-
-export const reservedStatusColorHues = [
-    [
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_AFFIRMATIVE].min,
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_AFFIRMATIVE].max,
-    ],
-    [
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_CAUTIONARY].min,
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_CAUTIONARY].max,
-    ],
-    [
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_ERROR].min,
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_ERROR].max,
-    ],
-    [
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_INFO].min,
-        STATUS_HUE_RANGES[SEMANTIC_COLOR_INFO].max,
-    ],
-].flatMap(([min, max]) =>
-    Array.from({ length: max - min + 1 }, (_, i) => min + i),
-);
 
 const getSemanticDecorativeColors = (
     colorMetadata,
@@ -353,35 +295,40 @@ export const genSemanticColorsMetadata = ({
     };
 };
 
+/**
+ * Suggests status color seeds (affirmative, cautionary, error, info) for a
+ * brand color, for the color palette generator. Each one keeps the brand's
+ * chroma (vividness) and stays near its lightness, so a muted brand gets
+ * muted status colors and a vivid brand gets vivid ones, while each hue stays
+ * in the range that reads as its meaning. See STATUS_COLOR_RULES for limits.
+ * @param {string} baseHex - Brand color
+ * @returns {{affirmative: string, cautionary: string, error: string, info: string}} - hex
+ */
 export const generateStatusPalette = (baseHex) => {
-    const sanitizedHex = getSanitizedHex(baseHex);
-    const { l: baseL, c: baseC, h: baseH } = convertColorToLCH(sanitizedHex); // l = lightness, c = chroma, h = hue
-    const sharedParams = {
-        baseHue: baseH,
-        baseLightness: baseL,
-        baseChroma: baseC,
-    };
+    const brandLCH = convertColorToLCH(getSanitizedHex(baseHex));
 
     return {
-        affirmative: getStatusColor({
-            ...sharedParams,
-            hueRange: STATUS_HUE_RANGES[SEMANTIC_COLOR_AFFIRMATIVE],
-            role: SEMANTIC_COLOR_AFFIRMATIVE,
-        }),
-        cautionary: getStatusColor({
-            ...sharedParams,
-            hueRange: STATUS_HUE_RANGES[SEMANTIC_COLOR_CAUTIONARY],
-            role: SEMANTIC_COLOR_CAUTIONARY,
-        }),
-        error: getStatusColor({
-            ...sharedParams,
-            hueRange: STATUS_HUE_RANGES[SEMANTIC_COLOR_ERROR],
-            role: SEMANTIC_COLOR_ERROR,
-        }),
-        info: getStatusColor({
-            ...sharedParams,
-            hueRange: STATUS_HUE_RANGES[SEMANTIC_COLOR_INFO],
-            role: SEMANTIC_COLOR_INFO,
-        }),
+        affirmative: genStatusColor(brandLCH, SEMANTIC_COLOR_AFFIRMATIVE),
+        cautionary: genStatusColor(brandLCH, SEMANTIC_COLOR_CAUTIONARY),
+        error: genStatusColor(brandLCH, SEMANTIC_COLOR_ERROR),
+        info: genStatusColor(brandLCH, SEMANTIC_COLOR_INFO),
     };
+};
+
+/**
+ * Suggests a neutral seed for a brand color, for the color palette
+ * generator: the brand's hue with only a hint of chroma, so the grays lean
+ * slightly toward the brand without looking colored. See
+ * PALETTE_NEUTRAL_SEED.
+ * @param {string} baseHex - Brand color
+ * @returns {string} - hex
+ */
+export const generateNeutralSeed = (baseHex) => {
+    const { c, h } = convertColorToLCH(getSanitizedHex(baseHex));
+
+    return convertColorToHex({
+        l: PALETTE_NEUTRAL_SEED.lightness,
+        c: Math.min(c, PALETTE_NEUTRAL_SEED.maxChroma),
+        h,
+    });
 };

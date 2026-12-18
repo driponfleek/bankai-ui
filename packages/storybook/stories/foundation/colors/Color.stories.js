@@ -9,13 +9,11 @@ const parameters = {
     actions: {
         disable: true,
     },
-    options: {
-        showPanel: false,
-    },
 };
 
 export default {
     title: 'Foundation/Color',
+    tags: ['no-panel'],
 };
 
 export const Core = {

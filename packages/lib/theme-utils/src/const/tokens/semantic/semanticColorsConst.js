@@ -203,21 +203,40 @@ export const SEMANTIC_COLOR_TOKEN_DEFAULTS = {
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_HOVER_BG]: CORE_COLOR_NEUTRAL_76,
 };
 
-export const STATUS_HUE_RANGES = {
+/**
+ * Rules for suggesting status colors (seeds) from a brand color in the
+ * color palette generator. Each status keeps the brand's chroma so the
+ * palette looks like one family, within these limits so it still reads as
+ * what it means:
+ * - hue: OKLCH hue range that reads as the status's meaning (green, amber,
+ *   red, blue). The hue in range closest to the brand's is used, so status
+ *   colors lean slightly warm or cool with the brand.
+ * - minChroma: below this, the color reads as gray (or, for amber, brown)
+ *   instead of its meaning, so a very muted brand can't mute status colors
+ *   past recognition.
+ * - lightness: range where the hue still reads as itself. Amber turns brown
+ *   when dark and red turns pink when light.
+ * @type {Object<string, {hue: {min: number, max: number}, minChroma: number, lightness: {min: number, max: number}}>}
+ */
+export const STATUS_COLOR_RULES = {
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_AFFIRMATIVE]: {
-        min: 140,
-        max: 180,
+        hue: { min: 135, max: 165 },
+        minChroma: 15,
+        lightness: { min: 40, max: 75 },
     },
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_CAUTIONARY]: {
-        min: 85,
-        max: 100,
+        hue: { min: 70, max: 95 },
+        minChroma: 25,
+        lightness: { min: 70, max: 90 },
     },
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_ERROR]: {
-        min: 0,
-        max: 30,
+        hue: { min: 20, max: 35 },
+        minChroma: 20,
+        lightness: { min: 35, max: 65 },
     },
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_INFO]: {
-        min: 200,
-        max: 240,
+        hue: { min: 225, max: 255 },
+        minChroma: 15,
+        lightness: { min: 40, max: 75 },
     },
 };

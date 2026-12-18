@@ -3,6 +3,7 @@ import StoryIcons from './StoryIcons';
 
 export default {
     title: 'Foundation/Iconography',
+    tags: ['no-panel'],
 };
 
 const parameters = {
@@ -11,9 +12,6 @@ const parameters = {
     },
     actions: {
         disable: true,
-    },
-    options: {
-        showPanel: false,
     },
 };
 

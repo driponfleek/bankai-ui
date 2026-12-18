@@ -2,6 +2,16 @@ import { genCoreNeutralColors } from '../../../utils/dataGenUtils';
 
 export const CORE_COLOR_NEUTRAL_SEED = 'CORE_COLOR_NEUTRAL_SEED';
 export const CORE_COLOR_NEUTRAL_SEED_DEFAULT = '#d7dde4';
+
+/**
+ * How the color palette generator builds a neutral seed from a brand color:
+ * the brand's hue with only a hint of chroma, so grays lean slightly toward
+ * the brand without looking colored. These match the default neutral seed
+ * (#d7dde4: lightness about 88, chroma about 3). Lightness barely matters,
+ * since the neutral scale is built from the seed's hue and chroma.
+ * @type {{lightness: number, maxChroma: number}}
+ */
+export const PALETTE_NEUTRAL_SEED = { lightness: 88, maxChroma: 3 };
 export const CORE_NEUTRAL_COLOR_TOKEN_NAMES = {
     CORE_COLOR_NEUTRAL_0: 'CORE_COLOR_NEUTRAL_0',
     CORE_COLOR_NEUTRAL_2: 'CORE_COLOR_NEUTRAL_2',

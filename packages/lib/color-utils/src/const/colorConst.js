@@ -97,3 +97,12 @@ export const HIDDEN_COLOR_STEP_REASONS = {
     DUPLICATE: 'DUPLICATE',
     INACCURATE_LIGHTNESS: 'INACCURATE_LIGHTNESS',
 };
+
+/**
+ * How much less vivid (chroma, 0–100) a generated palette color may be than
+ * the chroma it was asked for and still count as a match. Chroma is read
+ * back from a hex code, which rounds a little, so an exact match is rarely
+ * possible; a difference of 1 can't be seen.
+ * @type {number}
+ */
+export const COLOR_FAMILY_CHROMA_TOLERANCE = 1;

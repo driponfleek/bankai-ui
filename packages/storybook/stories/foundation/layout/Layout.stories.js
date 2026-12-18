@@ -7,13 +7,11 @@ const parameters = {
     actions: {
         disable: true,
     },
-    options: {
-        showPanel: false,
-    },
 };
 
 export default {
     title: 'Foundation/Structure',
+    tags: ['no-panel'],
 };
 
 export const ColorPalette = {

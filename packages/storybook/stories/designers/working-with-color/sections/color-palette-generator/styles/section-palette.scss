@@ -15,6 +15,10 @@
         }
     }
 
+    &__fewer-colors-banner {
+        margin-bottom: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-04x);
+    }
+
     .bankai-form-layout-row + .bankai-list {
         margin-top: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-04x);
     }
