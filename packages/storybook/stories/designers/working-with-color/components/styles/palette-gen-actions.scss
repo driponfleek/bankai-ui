@@ -1,0 +1,39 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/utils/theme-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+
+.bankai-sb-palette-gen-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: bankai-to-rem($bankai-core-spacing-04x);
+    border-top: 1px solid var(--bankai-semantic-color-decorative-border, bankai-get-light-theme-map-value('semantic-color-decorative-border'));
+    padding: bankai-to-rem($bankai-core-spacing-05x) bankai-to-rem($bankai-core-spacing-08x);
+
+    &__notes {
+        display: flex;
+        flex-direction: column;
+        gap: bankai-to-rem($bankai-core-spacing-01x);
+    }
+
+    &__hint,
+    &__legend {
+        color: var(--bankai-semantic-color-text-alt, bankai-get-light-theme-map-value('semantic-color-text-alt'));
+        margin: 0;
+    }
+
+    &__legend {
+        @include bankai-sub-text;
+    }
+
+    &__buttons {
+        display: flex;
+        gap: bankai-to-rem($bankai-core-spacing-04x);
+        // Keeps the buttons on the right whether or not the hint is shown
+        margin-left: auto;
+    }
+}

@@ -1,5 +1,3 @@
-import { useReducer } from 'react';
-import { reducer } from '@driponfleek/bankai-lib-helper-utils';
 import {
     FormFieldComposer,
     Fieldset,
@@ -11,14 +9,18 @@ import {
     FormLayoutSection,
     DynamicFormRow,
 } from '@driponfleek/bankai-ui-layouts';
-import { SEMANTIC_COLOR_TOKEN_NAMES } from '@driponfleek/bankai-lib-theme-utils';
+import {
+    CORE_COLOR_NEUTRAL_SEED,
+    SEMANTIC_COLOR_TOKEN_NAMES,
+} from '@driponfleek/bankai-lib-theme-utils';
 import {
     StorySection,
     SectionTitle,
     genSBBaseCls,
 } from '@driponfleek/bankai-lib-storybook';
-import { initialPaletteState } from '../../utils/colorPaletteGenStoryUtils';
+import { getLocale } from '../../../../../utils/localeUtils';
 import ColorPaletteGenSwatch from '../../components/ColorPaletteGenSwatch';
+import { getSwatchLabel } from '../../utils/colorPaletteGenStoryUtils';
 
 // Styles
 import './styles/section-palette-choices.scss';
@@ -41,18 +43,42 @@ const {
 } = SEMANTIC_COLOR_TOKEN_NAMES;
 
 /**
+ * Adds the Auto-map marker to a swatch label, for seeds Auto-map can fill.
+ * The marker is hidden from screen readers so labels aren't read as
+ * "Brand dagger"; Auto-map's description already lists these seeds.
+ * @param {string} label - The swatch label
+ * @returns {React.ReactElement} The label followed by the marker
+ */
+const withAutoMapMarker = (label) => (
+    <>
+        {label}{' '}
+        <sup aria-hidden="true">
+            {getLocale(
+                'stories.designers.workingWithColor.colorPaletteGenerator.export.autoMapMarker',
+            )}
+        </sup>
+    </>
+);
+
+/**
  * @param {Object} props
  * @param {Array<Object>} [props.colors] - Available harmony color options for the swatch dropdowns
  * @param {Object} [props.statusColors] - Status color options keyed by status name (affirmative, cautionary, error, info)
+ * @param {Array<string>} [props.neutralColors] - Neutral seed options
+ * @param {Object} [props.paletteChoices] - Mapped seeds and "same as" options; kept by the story so its actions can use them
+ * @param {Function} [props.onPaletteChoicesChange] - Called with an object of updates to paletteChoices
  */
 const SectionPaletteChoices = (props) => {
-    const { colors = [], statusColors = [] } = props;
+    const {
+        colors = [],
+        statusColors = [],
+        neutralColors = [],
+        paletteChoices: fieldValues = {},
+        onPaletteChoicesChange: dispatch = () => {},
+    } = props;
     const baseCls = genSBBaseCls('color-palette-gen-choices');
-    const [fieldValues, dispatch] = useReducer(reducer, initialPaletteState);
     const { isPrimarySameAsBrand, isDestructiveSameAsError } = fieldValues;
 
-    // TODO: Need a download button for grabbing these once picked to upload to
-    // the design token generator
     const handleIsPrimarySameAsBrandChange = () => {
         const newVal = !isPrimarySameAsBrand;
         const updates = { isPrimarySameAsBrand: newVal };
@@ -118,6 +144,9 @@ const SectionPaletteChoices = (props) => {
                         <DynamicFormRow>
                             <ColorPaletteGenSwatch
                                 token={SEMANTIC_COLOR_BRAND}
+                                label={withAutoMapMarker(
+                                    getSwatchLabel(SEMANTIC_COLOR_BRAND),
+                                )}
                                 options={colors}
                                 onChange={handleChange}
                                 color={fieldValues[SEMANTIC_COLOR_BRAND]}
@@ -175,22 +204,44 @@ const SectionPaletteChoices = (props) => {
                     </Fieldset>
                 </FormLayoutSection>
                 <FormLayoutSection>
+                    <Fieldset legend="Neutral">
+                        <DynamicFormRow>
+                            <ColorPaletteGenSwatch
+                                token={CORE_COLOR_NEUTRAL_SEED}
+                                label={withAutoMapMarker('Neutral Seed')}
+                                options={neutralColors}
+                                onChange={handleChange}
+                                color={fieldValues[CORE_COLOR_NEUTRAL_SEED]}
+                            />
+                        </DynamicFormRow>
+                    </Fieldset>
+                </FormLayoutSection>
+                <FormLayoutSection>
                     <Fieldset legend="Status and Informative">
                         <DynamicFormRow>
                             <ColorPaletteGenSwatch
                                 token={SEMANTIC_COLOR_AFFIRMATIVE}
+                                label={withAutoMapMarker(
+                                    getSwatchLabel(SEMANTIC_COLOR_AFFIRMATIVE),
+                                )}
                                 options={[statusColors.affirmative, ...colors]}
                                 onChange={handleChange}
                                 color={fieldValues[SEMANTIC_COLOR_AFFIRMATIVE]}
                             />
                             <ColorPaletteGenSwatch
                                 token={SEMANTIC_COLOR_CAUTIONARY}
+                                label={withAutoMapMarker(
+                                    getSwatchLabel(SEMANTIC_COLOR_CAUTIONARY),
+                                )}
                                 options={[statusColors.cautionary, ...colors]}
                                 onChange={handleChange}
                                 color={fieldValues[SEMANTIC_COLOR_CAUTIONARY]}
                             />
                             <ColorPaletteGenSwatch
                                 token={SEMANTIC_COLOR_ERROR}
+                                label={withAutoMapMarker(
+                                    getSwatchLabel(SEMANTIC_COLOR_ERROR),
+                                )}
                                 options={[statusColors.error, ...colors]}
                                 onChange={handleChange}
                                 color={fieldValues[SEMANTIC_COLOR_ERROR]}
@@ -204,6 +255,9 @@ const SectionPaletteChoices = (props) => {
                             />
                             <ColorPaletteGenSwatch
                                 token={SEMANTIC_COLOR_INFO}
+                                label={withAutoMapMarker(
+                                    getSwatchLabel(SEMANTIC_COLOR_INFO),
+                                )}
                                 options={[statusColors.info, ...colors]}
                                 onChange={handleChange}
                                 color={fieldValues[SEMANTIC_COLOR_INFO]}

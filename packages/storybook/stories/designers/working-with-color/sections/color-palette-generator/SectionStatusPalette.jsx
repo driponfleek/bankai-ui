@@ -12,14 +12,15 @@ import './styles/section-palette.scss';
 /**
  * @param {Object} props
  * @param {Array<Object>} [props.data] - Array of status color data objects to render as swatches
+ * @param {string} [props.title] - Section title
  */
 const SectionStatusPalette = (props) => {
-    const { data = [] } = props;
+    const { data = [], title = 'Status And Informative' } = props;
     const baseCls = genSBBaseCls('section-color-palette');
 
     return (
         <StorySection contextCls={baseCls}>
-            <SectionTitle>Status And Informative</SectionTitle>
+            <SectionTitle>{title}</SectionTitle>
             <ColorTokenTileList
                 renderListItem={StatusColorPaletteListItem}
                 data={data}

@@ -5,26 +5,93 @@
 @use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils';
 @use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as spacing-vars;
 
+// Sizes are in px and converted to rem where used, because bankai-to-rem
+// returns a string that SASS can't add together
+$form-and-results-min-width: 461;
+$palette-choices-min-width: 340;
+$columns-gap: spacing-vars.$bankai-core-spacing-11x;
+$scroll-region-padding: spacing-vars.$bankai-core-spacing-08x;
+// Room for the swatch cards' drop shadow, since a scrolling column clips
+// anything that spills past its edges
+$shadow-room: spacing-vars.$bankai-core-spacing-02-x;
+// Narrowest width where both columns fit without wrapping
+$side-by-side-min-width: $form-and-results-min-width + $palette-choices-min-width + $columns-gap + $scroll-region-padding * 2;
+
 .bankai-sb-color-palette-gen {
     $this: &;
     
+    // The page never grows taller than the viewport: the columns scroll
+    // inside &__scroll-region, and the actions stay pinned below it
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .bankai-sb-layout__inner {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .bankai-sb-layout__header {
+        flex: none;
+    }
+
     .bankai-sb-layout__content {
+        container: palette-gen-content / inline-size;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        padding: 0;
+    }
+
+    &__scroll-region {
         @include layout.bankai-flex-row;
-        gap: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-11x);
+        flex: 1 1 auto;
         flex-wrap: wrap;
+        gap: unit-conversion-utils.bankai-to-rem($columns-gap);
+        min-height: 0;
+        overflow-y: auto;
+        padding: unit-conversion-utils.bankai-to-rem($scroll-region-padding);
+    }
+
+    .bankai-sb-palette-gen-actions {
+        flex: none;
     }
 
     .bankai-sb-color-design-token-list-item {
         min-width: 22rem;
     }
 
-    .bankai-sb-color-palette-gen__form-and-results-container {
-        min-width: 46.1rem;
+    &__form-and-results-container {
+        min-width: unit-conversion-utils.bankai-to-rem($form-and-results-min-width);
         flex: 1;
     }
 
-    .bankai-sb-color-palette-gen-choices {
-        min-width: 34rem;
+    &__palette-choices-container {
+        min-width: unit-conversion-utils.bankai-to-rem($palette-choices-min-width);
         flex: 1 1 0;
+    }
+
+    // Once both columns fit side by side, each scrolls on its own so a
+    // swatch stays in view while picking it in Palette Choices
+    @container palette-gen-content (min-width: #{unit-conversion-utils.bankai-to-rem($side-by-side-min-width)}) {
+        // The shadow room is taken out of the gap and padding so the
+        // columns stay in the same place and the same width math holds
+        &__scroll-region {
+            flex-wrap: nowrap;
+            gap: unit-conversion-utils.bankai-to-rem($columns-gap - $shadow-room * 2);
+            overflow-y: hidden;
+            padding: unit-conversion-utils.bankai-to-rem($scroll-region-padding - $shadow-room);
+        }
+
+        &__form-and-results-container,
+        &__palette-choices-container {
+            min-height: 0;
+            overflow-y: auto;
+            padding: unit-conversion-utils.bankai-to-rem($shadow-room);
+        }
     }
 }
