@@ -7,15 +7,13 @@ export default {
 export const DesignTokenGenerator = {
     name: 'Design Token Generator',
     render: StoryDesignTokenGen,
+    tags: ['no-panel'],
     parameters: {
         a11y: {
             disable: true,
         },
         actions: {
             disable: true,
-        },
-        options: {
-            showPanel: false,
         },
     },
 };

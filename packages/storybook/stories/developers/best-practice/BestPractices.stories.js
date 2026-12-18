@@ -10,13 +10,11 @@ const parameters = {
     actions: {
         disable: true,
     },
-    options: {
-        showPanel: false,
-    },
 };
 
 export default {
     title: 'Developers/Best Practices',
+    tags: ['no-panel'],
 };
 
 export const CSSBestPractices = {

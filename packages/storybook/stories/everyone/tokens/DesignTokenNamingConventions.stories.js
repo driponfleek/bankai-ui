@@ -7,15 +7,13 @@ export default {
 export const NamingConventionAndStrategy = {
     name: 'Naming Convention and Strategy',
     render: StoryDesignTokenNamingConventionAndStrat,
+    tags: ['no-panel'],
     parameters: {
         a11y: {
             disable: true,
         },
         actions: {
             disable: true,
-        },
-        options: {
-            showPanel: false,
         },
     },
 };

@@ -11,6 +11,7 @@ const {
     MONOCHROMATIC,
     SHADES,
     SPLIT_COMPLEMENTARY,
+    TETRADIC,
     TINTS,
     TONES,
 } = COLOR_HARMONIES;
@@ -28,7 +29,12 @@ const {
     SEMANTIC_COLOR_PRIMARY,
     SEMANTIC_COLOR_SECONDARY,
 } = SEMANTIC_COLOR_TOKEN_NAMES;
-const harmoniesWithOffset = [ANALOGOUS, COMPOUND, SPLIT_COMPLEMENTARY];
+const harmoniesWithOffset = [
+    ANALOGOUS,
+    COMPOUND,
+    SPLIT_COMPLEMENTARY,
+    TETRADIC,
+];
 const harmoniesWithNumberOfColors = [MONOCHROMATIC, SHADES, TINTS, TONES];
 
 export const convertScreamingSnakeToTitleCase = (str) =>
@@ -84,6 +90,14 @@ export const getColorPaletteListData = (colors = []) =>
 
 export const getShouldShowOffset = (harmony) =>
     harmoniesWithOffset.includes(harmony);
+
+/**
+ * Largest spread (offset) a harmony can use. Tetradic is two complementary
+ * pairs, so at 90° or more its pairs land on the same hues and colors repeat.
+ * @param {string} harmony - COLOR_HARMONIES value
+ * @returns {number} - Degrees
+ */
+export const getMaxOffset = (harmony) => (harmony === TETRADIC ? 80 : 150);
 
 export const getShouldShowNumberOfColors = (harmony) =>
     harmoniesWithNumberOfColors.includes(harmony);
