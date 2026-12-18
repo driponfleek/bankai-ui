@@ -1,0 +1,1 @@
+import{j as t}from"./iframe-CHxbJKmh.js";import{m as l,c as m,b as n}from"./shared-B6m6EjyO.js";const i=a=>{const{contextCls:s,className:e,...r}=a;return t.jsx(l,{...r,className:m(`${n}-calendar`,e,s)})};export{i as B};
