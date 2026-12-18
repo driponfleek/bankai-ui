@@ -1,5 +1,8 @@
 import { useMemo, useReducer } from 'react';
-import { reducer } from '@driponfleek/bankai-lib-helper-utils';
+import {
+    downloadJSONFile,
+    reducer,
+} from '@driponfleek/bankai-lib-helper-utils';
 import { IFLFormFieldComposer } from '@driponfleek/bankai-ui-form-elements';
 import {
     Dropdown,
@@ -10,12 +13,20 @@ import {
     genColorMetadata,
     genHarmonyColors,
 } from '@driponfleek/bankai-lib-color-utils';
-import { generateStatusPalette } from '@driponfleek/bankai-lib-theme-utils';
+import {
+    generateNeutralSeed,
+    generateStatusPalette,
+} from '@driponfleek/bankai-lib-theme-utils';
 import { DynamicFormRow } from '@driponfleek/bankai-ui-layouts';
 // import { v4 as uuidv4 } from 'uuid';
 import { getColorSwatchData } from './utils/colorVariantsGenStoryUtils';
 import {
+    genPaletteSeedsFile,
+    getAutoMappedSeeds,
+    getUnmappedSeedCount,
+    initialPaletteState,
     getColorPaletteListData,
+    getNeutralSeedOptions,
     getShouldShowNumberOfColors,
     getMaxOffset,
     getShouldShowOffset,
@@ -26,6 +37,7 @@ import { STORY_SUB_TITLE } from './const/storyConst';
 import SectionStatusPalette from './sections/color-palette-generator/SectionStatusPalette';
 import SectionPalette from './sections/color-palette-generator/SectionPalette';
 import SectionPaletteChoices from './sections/color-palette-generator/SectionPaletteChoices';
+import PaletteGenActions from './components/PaletteGenActions';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 import ColorPickerField from '../../../sb-components/form-elements/ColorPickerField';
 
@@ -38,6 +50,10 @@ const NumberPickerInput = IFLFormFieldComposer(NumberPicker);
 const StoryColorPaletteGenerator = () => {
     const baseCls = genSBBaseCls('color-palette-gen');
     const [fieldValues, dispatch] = useReducer(reducer, initialState);
+    const [paletteChoices, dispatchPaletteChoices] = useReducer(
+        reducer,
+        initialPaletteState,
+    );
     const { baseColor, harmony, numberOfColors, offset } = fieldValues;
     const shouldShowNumberOfColors = getShouldShowNumberOfColors(harmony);
     const shouldShowOffset = getShouldShowOffset(harmony);
@@ -62,7 +78,23 @@ const StoryColorPaletteGenerator = () => {
         () => generateStatusPalette(baseColor),
         [baseColor],
     );
-    // TODO: Add neutral seed color by reducing chroma so that base color slightly is present in the gray
+    const neutralSeed = useMemo(
+        () => generateNeutralSeed(baseColor),
+        [baseColor],
+    );
+    const neutralListData = useMemo(
+        () => [
+            getColorSwatchData({
+                ...genColorMetadata(neutralSeed),
+                tokenId: 'Neutral',
+            }),
+        ],
+        [neutralSeed],
+    );
+    const neutralColors = useMemo(
+        () => getNeutralSeedOptions([baseColor, ...harmonyColors]),
+        [baseColor, harmonyColors],
+    );
     const statusPalette = useMemo(
         () => ({
             Affirmative: statusColors.affirmative,
@@ -81,6 +113,24 @@ const StoryColorPaletteGenerator = () => {
             }),
         );
     }, [statusPalette]);
+
+    const handleAutoMap = () => {
+        dispatchPaletteChoices(
+            getAutoMappedSeeds({
+                paletteChoices,
+                baseColor,
+                neutralSeed,
+                statusColors,
+            }),
+        );
+    };
+
+    const handleExport = () => {
+        downloadJSONFile(
+            genPaletteSeedsFile(paletteChoices),
+            'bankai-palette-seeds.json',
+        );
+    };
 
     const handleBaseColorChange = (value) => {
         dispatch({ baseColor: value });
@@ -107,65 +157,88 @@ const StoryColorPaletteGenerator = () => {
             title="Color Palette Generator"
             subTitle={STORY_SUB_TITLE}
         >
-            <div className={`${baseCls}__form-and-results-container`}>
-                <StorySection contextCls={`${baseCls}__form-container`}>
-                    <DynamicFormRow>
-                        <ColorPickerField
-                            color={baseColor}
-                            value={baseColor}
-                            labelProps={{ content: 'Base Color' }}
-                            onChange={handleBaseColorChange}
-                            isLeftAlignedLabel
-                        />
-                    </DynamicFormRow>
-                    <DynamicFormRow>
-                        <DropdownInput
-                            dataKey="id"
-                            textField="text"
-                            data={harmonyDropdownOps}
-                            value={harmony}
-                            labelProps={{ content: 'Color Harmony' }}
-                            onChange={handleHarmonyChange}
-                            isLeftAlignedLabel
-                        />
-                    </DynamicFormRow>
-                    {shouldShowNumberOfColors && (
+            {/*
+                On wide screens each column scrolls on its own so the swatches
+                and Palette Choices stay side by side; when the columns stack,
+                this outer area scrolls instead.
+            */}
+            <div className={`${baseCls}__scroll-region`}>
+                <div className={`${baseCls}__form-and-results-container`}>
+                    <StorySection contextCls={`${baseCls}__form-container`}>
                         <DynamicFormRow>
-                            <NumberPickerInput
-                                labelProps={{ content: 'Number of Colors' }}
-                                value={numberOfColors}
-                                onChange={handleNumberOfColorsChange}
-                                min={2}
-                                max={99}
+                            <ColorPickerField
+                                color={baseColor}
+                                value={baseColor}
+                                labelProps={{ content: 'Base Color' }}
+                                onChange={handleBaseColorChange}
                                 isLeftAlignedLabel
                             />
                         </DynamicFormRow>
-                    )}
-                    {shouldShowOffset && (
                         <DynamicFormRow>
-                            <NumberPickerInput
-                                labelProps={{ content: 'Spread' }}
-                                value={limitedOffset}
-                                onChange={handleOffsetChange}
-                                min={10}
-                                max={getMaxOffset(harmony)}
+                            <DropdownInput
+                                dataKey="id"
+                                textField="text"
+                                data={harmonyDropdownOps}
+                                value={harmony}
+                                labelProps={{ content: 'Color Harmony' }}
+                                onChange={handleHarmonyChange}
                                 isLeftAlignedLabel
                             />
                         </DynamicFormRow>
-                    )}
-                </StorySection>
-                <SectionPalette
-                    listData={harmonyListData}
-                    requestedCount={
-                        shouldShowNumberOfColors ? numberOfColors : undefined
-                    }
-                />
-                <SectionStatusPalette data={statusListData} />
+                        {shouldShowNumberOfColors && (
+                            <DynamicFormRow>
+                                <NumberPickerInput
+                                    labelProps={{ content: 'Number of Colors' }}
+                                    value={numberOfColors}
+                                    onChange={handleNumberOfColorsChange}
+                                    min={2}
+                                    max={99}
+                                    isLeftAlignedLabel
+                                />
+                            </DynamicFormRow>
+                        )}
+                        {shouldShowOffset && (
+                            <DynamicFormRow>
+                                <NumberPickerInput
+                                    labelProps={{ content: 'Spread' }}
+                                    value={limitedOffset}
+                                    onChange={handleOffsetChange}
+                                    min={10}
+                                    max={getMaxOffset(harmony)}
+                                    isLeftAlignedLabel
+                                />
+                            </DynamicFormRow>
+                        )}
+                    </StorySection>
+                    <SectionPalette
+                        listData={harmonyListData}
+                        requestedCount={
+                            shouldShowNumberOfColors
+                                ? numberOfColors
+                                : undefined
+                        }
+                    />
+                    <SectionStatusPalette data={statusListData} />
+                    <SectionStatusPalette
+                        title="Neutral"
+                        data={neutralListData}
+                    />
+                </div>
+                <div className={`${baseCls}__palette-choices-container`}>
+                    <SectionPaletteChoices
+                        contextCls={`${baseCls}__palette-choices`}
+                        colors={[baseColor, ...harmonyColors]}
+                        statusColors={statusColors}
+                        neutralColors={neutralColors}
+                        paletteChoices={paletteChoices}
+                        onPaletteChoicesChange={dispatchPaletteChoices}
+                    />
+                </div>
             </div>
-            <SectionPaletteChoices
-                contextCls={`${baseCls}__palette-choices`}
-                colors={[baseColor, ...harmonyColors]}
-                statusColors={statusColors}
+            <PaletteGenActions
+                unmappedSeedCount={getUnmappedSeedCount(paletteChoices)}
+                onAutoMap={handleAutoMap}
+                onExport={handleExport}
             />
         </StoryLayout>
     );
