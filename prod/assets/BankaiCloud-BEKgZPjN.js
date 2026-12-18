@@ -1,0 +1,1 @@
+import{j as e}from"./iframe-BkUmudv0.js";import{e as l,c as r,b as c}from"./shared-gHWaR_du.js";const i=s=>{const{contextCls:a,className:o,...t}=s;return e.jsx(l,{...t,className:r(`${c}-cloud`,o,a)})};export{i as B};

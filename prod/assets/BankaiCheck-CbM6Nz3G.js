@@ -1,0 +1,1 @@
+import{j as c}from"./iframe-BkUmudv0.js";import{h as o,c as r,b as m}from"./shared-gHWaR_du.js";const i=s=>{const{contextCls:a,className:e,...t}=s;return c.jsx(o,{...t,className:r(`${m}-check`,e,a)})};export{i as B};

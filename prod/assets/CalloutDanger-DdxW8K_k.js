@@ -1,0 +1,1 @@
+import{j as a}from"./iframe-BkUmudv0.js";import{c as r}from"./localeUtils-BxdEA2Tl.js";import{C as e}from"./Callout-BYehXbaV.js";const m=t=>{const{contextCls:s,...o}=t;return a.jsx(e,{...o,contextCls:r("bankai-callout--danger",s)})};export{m as C};

@@ -1,1 +1,0 @@
-import{j as t,a as n}from"./iframe-CHxbJKmh.js";import{c as a}from"./localeUtils-BSPmxJhX.js";import{B as c}from"./BannerInfo-D3eI7Fhm.js";import{B as m}from"./BankaiCircleInfo-Cp4bWFzj.js";const p=o=>{const{contextCls:r,...s}=o,e=`${n("banner")} ${n("banner-info")}`;return t.jsx(c,{...s,contextCls:a(e,r),renderIcon:m})};export{p as B};
