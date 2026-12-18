@@ -7,15 +7,13 @@ export default {
 export const ColorVariantsGenerator = {
     name: 'Color Variants Generator',
     render: StoryColorVariantsGen,
+    tags: ['no-panel'],
     parameters: {
         a11y: {
             disable: true,
         },
         actions: {
             disable: true,
-        },
-        options: {
-            showPanel: false,
         },
     },
 };

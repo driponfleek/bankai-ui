@@ -13,15 +13,13 @@ export default {
 export const ButtonGuidelines = {
     name: 'Guidelines',
     render: StoryButtonGuidelines,
+    tags: ['no-panel'],
     parameters: {
         a11y: {
             disable: true,
         },
         actions: {
             disable: true,
-        },
-        options: {
-            showPanel: false,
         },
     },
 };

@@ -7,15 +7,13 @@ export default {
 export const AccessibleColorPalettes = {
     name: 'Accessible Color Palettes',
     render: StoryAccessibleColorPalettes,
+    tags: ['no-panel'],
     parameters: {
         a11y: {
             disable: true,
         },
         actions: {
             disable: true,
-        },
-        options: {
-            showPanel: false,
         },
     },
 };

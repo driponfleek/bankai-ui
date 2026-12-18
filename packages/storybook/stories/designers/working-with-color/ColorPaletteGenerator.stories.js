@@ -7,15 +7,13 @@ export default {
 export const ColorPaletteGenerator = {
     name: 'Color Palette Generator',
     render: StoryColorPaletteGenerator,
+    tags: ['no-panel'],
     parameters: {
         a11y: {
             disable: true,
         },
         actions: {
             disable: true,
-        },
-        options: {
-            showPanel: false,
         },
     },
 };

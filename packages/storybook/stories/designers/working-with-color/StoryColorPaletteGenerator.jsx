@@ -17,6 +17,7 @@ import { getColorSwatchData } from './utils/colorVariantsGenStoryUtils';
 import {
     getColorPaletteListData,
     getShouldShowNumberOfColors,
+    getMaxOffset,
     getShouldShowOffset,
     harmonyDropdownOps,
     initialState,
@@ -40,6 +41,8 @@ const StoryColorPaletteGenerator = () => {
     const { baseColor, harmony, numberOfColors, offset } = fieldValues;
     const shouldShowNumberOfColors = getShouldShowNumberOfColors(harmony);
     const shouldShowOffset = getShouldShowOffset(harmony);
+    // Switching harmonies can leave a spread above the new harmony's limit
+    const limitedOffset = Math.min(offset, getMaxOffset(harmony));
     // TODO: Need to add Brewer stuff for data vis.
     // When doing Brewer need to hide palette choices
     const harmonyColors = useMemo(
@@ -47,9 +50,9 @@ const StoryColorPaletteGenerator = () => {
             genHarmonyColors(harmony, {
                 baseHex: baseColor,
                 numberOfColors,
-                offset,
+                offset: limitedOffset,
             }),
-        [harmony, baseColor, numberOfColors, offset],
+        [harmony, baseColor, numberOfColors, limitedOffset],
     );
     const harmonyListData = useMemo(
         () => getColorPaletteListData(harmonyColors),
@@ -141,17 +144,22 @@ const StoryColorPaletteGenerator = () => {
                     {shouldShowOffset && (
                         <DynamicFormRow>
                             <NumberPickerInput
-                                labelProps={{ content: 'Offset' }}
-                                value={offset}
+                                labelProps={{ content: 'Spread' }}
+                                value={limitedOffset}
                                 onChange={handleOffsetChange}
                                 min={10}
-                                max={150}
+                                max={getMaxOffset(harmony)}
                                 isLeftAlignedLabel
                             />
                         </DynamicFormRow>
                     )}
                 </StorySection>
-                <SectionPalette listData={harmonyListData} />
+                <SectionPalette
+                    listData={harmonyListData}
+                    requestedCount={
+                        shouldShowNumberOfColors ? numberOfColors : undefined
+                    }
+                />
                 <SectionStatusPalette data={statusListData} />
             </div>
             <SectionPaletteChoices

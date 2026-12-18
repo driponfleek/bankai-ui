@@ -7,15 +7,13 @@ export default {
 export const Icons = {
     name: 'Icons',
     render: StoryIcons,
+    tags: ['no-panel'],
     parameters: {
         a11y: {
             disable: true,
         },
         actions: {
             disable: true,
-        },
-        options: {
-            showPanel: false,
         },
     },
 };
