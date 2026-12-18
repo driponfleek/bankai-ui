@@ -2,7 +2,11 @@ import {
     COLOR_HARMONIES,
     genColorMetadata,
 } from '@driponfleek/bankai-lib-color-utils';
-import { SEMANTIC_COLOR_TOKEN_NAMES } from '@driponfleek/bankai-lib-theme-utils';
+import {
+    CORE_COLOR_NEUTRAL_SEED,
+    generateNeutralSeed,
+    SEMANTIC_COLOR_TOKEN_NAMES,
+} from '@driponfleek/bankai-lib-theme-utils';
 import { getColorSwatchData } from './colorVariantsGenStoryUtils';
 
 const {
@@ -44,6 +48,14 @@ export const convertScreamingSnakeToTitleCase = (str) =>
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
 
+/**
+ * Readable swatch label from a token name, e.g. SEMANTIC_COLOR_BRAND → "Brand".
+ * @param {string} [token] - Token name in SCREAMING_SNAKE case
+ * @returns {string} Title-cased label
+ */
+export const getSwatchLabel = (token = '') =>
+    convertScreamingSnakeToTitleCase(token.replace('SEMANTIC_COLOR_', ''));
+
 export const initialState = {
     baseColor: '#006fa3',
     harmony: ANALOGOUS,
@@ -52,6 +64,7 @@ export const initialState = {
 };
 
 export const initialPaletteState = {
+    [CORE_COLOR_NEUTRAL_SEED]: undefined,
     [SEMANTIC_COLOR_ACCENT_PRIMARY]: undefined,
     [SEMANTIC_COLOR_ACCENT_SECONDARY]: undefined,
     [SEMANTIC_COLOR_ACCENT_TERTIARY]: undefined,
@@ -101,3 +114,116 @@ export const getMaxOffset = (harmony) => (harmony === TETRADIC ? 80 : 150);
 
 export const getShouldShowNumberOfColors = (harmony) =>
     harmoniesWithNumberOfColors.includes(harmony);
+
+/**
+ * Every seed the token generator takes, in the order its form lists them.
+ * The palette generator can only export once all of these are mapped.
+ * @type {string[]}
+ */
+export const PALETTE_SEED_KEYS = [
+    CORE_COLOR_NEUTRAL_SEED,
+    SEMANTIC_COLOR_BRAND,
+    SEMANTIC_COLOR_PRIMARY,
+    SEMANTIC_COLOR_SECONDARY,
+    SEMANTIC_COLOR_ACCENT_PRIMARY,
+    SEMANTIC_COLOR_ACCENT_SECONDARY,
+    SEMANTIC_COLOR_ACCENT_TERTIARY,
+    SEMANTIC_COLOR_CANVAS_BRAND,
+    SEMANTIC_COLOR_AFFIRMATIVE,
+    SEMANTIC_COLOR_CAUTIONARY,
+    SEMANTIC_COLOR_ERROR,
+    SEMANTIC_COLOR_DESTRUCTIVE,
+    SEMANTIC_COLOR_INFO,
+];
+
+/**
+ * Identifies an exported palette seeds file, so the token generator's
+ * import can tell it apart from other JSON and handle format changes.
+ * @type {{type: string, formatVersion: number}}
+ */
+export const PALETTE_SEEDS_FILE_FORMAT = {
+    type: 'bankai-palette-seeds',
+    formatVersion: 1,
+};
+
+/**
+ * Neutral seed options: one neutral per color on screen (the base and each
+ * harmony color), so designers can choose which hue their grays lean toward.
+ * @param {string[]} colors - hex
+ * @returns {string[]} - hex, without duplicates
+ */
+export const getNeutralSeedOptions = (colors = []) => [
+    ...new Set(colors.map((color) => generateNeutralSeed(color))),
+];
+
+/**
+ * Fills the seeds whose mapping is clear-cut, leaving any already mapped
+ * alone: Brand is the base color, the neutral and status seeds are the
+ * suggestions for it, and Primary and Destructive follow Brand and Error
+ * when their "same as" options are on. Secondary, accents and canvas brand
+ * stay manual: which harmony color fits those is a design choice.
+ * @param {Object} params
+ * @param {Object} params.paletteChoices - Palette Choices state, keyed by seed
+ * @param {string} params.baseColor - hex
+ * @param {string} params.neutralSeed - Suggested neutral seed, hex
+ * @param {{affirmative: string, cautionary: string, error: string, info: string}} params.statusColors - Suggested status colors, hex
+ * @returns {Object} - Updates for the seeds that were empty
+ */
+export const getAutoMappedSeeds = ({
+    paletteChoices = {},
+    baseColor,
+    neutralSeed,
+    statusColors = {},
+}) => {
+    const { isPrimarySameAsBrand, isDestructiveSameAsError } = paletteChoices;
+    const suggestions = {
+        [SEMANTIC_COLOR_BRAND]: baseColor,
+        [CORE_COLOR_NEUTRAL_SEED]: neutralSeed,
+        [SEMANTIC_COLOR_AFFIRMATIVE]: statusColors.affirmative,
+        [SEMANTIC_COLOR_CAUTIONARY]: statusColors.cautionary,
+        [SEMANTIC_COLOR_ERROR]: statusColors.error,
+        [SEMANTIC_COLOR_INFO]: statusColors.info,
+    };
+    const updates = Object.keys(suggestions)
+        .filter((key) => !paletteChoices[key])
+        .reduce((acc, key) => ({ ...acc, [key]: suggestions[key] }), {});
+    const brand =
+        updates[SEMANTIC_COLOR_BRAND] ?? paletteChoices[SEMANTIC_COLOR_BRAND];
+    const error =
+        updates[SEMANTIC_COLOR_ERROR] ?? paletteChoices[SEMANTIC_COLOR_ERROR];
+
+    if (isPrimarySameAsBrand && !paletteChoices[SEMANTIC_COLOR_PRIMARY]) {
+        updates[SEMANTIC_COLOR_PRIMARY] = brand;
+    }
+
+    if (
+        isDestructiveSameAsError &&
+        !paletteChoices[SEMANTIC_COLOR_DESTRUCTIVE]
+    ) {
+        updates[SEMANTIC_COLOR_DESTRUCTIVE] = error;
+    }
+
+    return updates;
+};
+
+/**
+ * @param {Object} paletteChoices - Palette Choices state, keyed by seed
+ * @returns {number} - How many seeds still need a color
+ */
+export const getUnmappedSeedCount = (paletteChoices = {}) =>
+    PALETTE_SEED_KEYS.filter((key) => !paletteChoices[key]).length;
+
+/**
+ * Builds the palette seeds file. Seeds are the colors the token generator
+ * derives tokens from, not tokens themselves, so the file uses the token
+ * generator's own seed names rather than a design token format.
+ * @param {Object} paletteChoices - Palette Choices state, keyed by seed
+ * @returns {{type: string, formatVersion: number, seeds: Object<string, string>}}
+ */
+export const genPaletteSeedsFile = (paletteChoices = {}) => ({
+    ...PALETTE_SEEDS_FILE_FORMAT,
+    seeds: PALETTE_SEED_KEYS.reduce(
+        (acc, key) => ({ ...acc, [key]: paletteChoices[key] }),
+        {},
+    ),
+});
