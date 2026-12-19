@@ -76,7 +76,7 @@ export const genDefaultBannerColorTokens = ({
                 tokenId: 'core.neutral.color',
                 step: variantStep,
             }),
-            genColorMetadata(canvasAlt),
+            [genColorMetadata(canvasAlt)],
         ),
         false,
         true,
@@ -106,7 +106,7 @@ export const genDefaultBannerColorTokens = ({
             baseColor: bgColor,
             variants: remainingVariants,
         },
-        bgColor,
+        [bgColor],
     );
     const text = {
         hex: getPrioritizedAppTextColor({

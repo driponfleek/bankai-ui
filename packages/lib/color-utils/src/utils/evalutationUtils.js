@@ -1,6 +1,18 @@
-import { wcagContrast, wcagLuminance } from 'culori';
+import { wcagLuminance } from 'culori';
 import { getRecommendedColor } from './recommendationUtils';
 import { isValidHexColor } from './validationUtils';
+
+/**
+ * WCAG AA minimum contrast for text.
+ * @type {number}
+ */
+const TEXT_CONTRAST = 4.5;
+
+/**
+ * WCAG AA minimum contrast for non-text UI (and large text).
+ * @type {number}
+ */
+const NON_TEXT_CONTRAST = 3;
 
 /**
  *
@@ -13,6 +25,42 @@ export const getContrastAsFloat = (contrast) => {
     }
 
     return parseFloat(contrast.toString().match(/^-?\d+(?:\.\d{0,2})?/)[0]);
+};
+
+/**
+ * Computed luminances by hex code. The generator compares the
+ * same colors (canvases, text colors, variants) thousands of times per
+ * theme, and parsing a hex code is the expensive part of each comparison.
+ * @type {Map<string, number>}
+ */
+const luminanceCache = new Map();
+
+/**
+ * Upper bound for luminanceCache, so a long session can't grow it forever.
+ * @type {number}
+ */
+const LUMINANCE_CACHE_LIMIT = 10000;
+
+/**
+ * WCAG relative luminance of a hex color, cached by hex code.
+ * @param {string} hex - Valid hex color (must include hash)
+ * @returns {number}
+ */
+const getCachedLuminance = (hex) => {
+    const cached = luminanceCache.get(hex);
+
+    if (cached !== undefined) {
+        return cached;
+    }
+
+    if (luminanceCache.size >= LUMINANCE_CACHE_LIMIT) {
+        luminanceCache.clear();
+    }
+
+    const luminance = wcagLuminance(hex);
+    luminanceCache.set(hex, luminance);
+
+    return luminance;
 };
 
 /**
@@ -30,11 +78,14 @@ export const getColorContrast = (hex1, hex2, isSanatized = false) => {
         return 0;
     }
 
-    if (isSanatized) {
-        return getContrastAsFloat(wcagContrast(hex1, hex2));
-    }
+    // Same formula as culori's wcagContrast, using cached luminances
+    const luminance1 = getCachedLuminance(hex1);
+    const luminance2 = getCachedLuminance(hex2);
+    const contrast =
+        (Math.max(luminance1, luminance2) + 0.05) /
+        (Math.min(luminance1, luminance2) + 0.05);
 
-    return wcagContrast(hex1, hex2);
+    return isSanatized ? getContrastAsFloat(contrast) : contrast;
 };
 
 /**
@@ -96,42 +147,55 @@ export const getIsA11yForUI = (hex1, hex2) => {
 };
 
 /**
- * Use to evalute a control color against a list of options for accessible text/UI pairing compatabilities.
- * @param {object} controlColorData
- * @param {array} variants
+ * Use to evaluate control colors against a list of options for accessible text/UI pairing compatibilities.
+ * Control colors are whatever the options will be paired with (usually a
+ * background, but not always). Always a list, even for one color. With
+ * several (e.g. canvas and canvas-alt), each option is judged against the
+ * control color it has the least contrast with, so it only counts as
+ * compatible if it works with all of them.
+ * @param {Array<object>} controlColors - Color data to evaluate against (at least one)
+ * @param {array} options
  * @returns {object}
  * @returns {array} object.controlColor.compatibleTextColors
  * @returns {array} object.controlColor.compatibleNonTextColors
- * @returns {number} object.options[0].contrast
- * @returns {boolean} object.options[0].isReadable
- * @returns {boolean} object.options[0].isUIAccessible
+ * @returns {object} object.evals - Per option tokenId: isA11yReadable, isA11yUICompatible, wcagContrast (against its worst control color)
  */
 export const getControlVsOptionsA11yEvals = (
-    controlColor = {},
+    controlColors = [],
     options = [],
 ) => {
-    const { hex: controlHex } = controlColor;
     const { compatibleTextColors, compatibleNonTextColors, evals } =
         options.reduce(
             (acc, op) => {
                 const accClone = { ...acc };
                 const { hex: opHex, tokenId } = op;
-                const isA11yReadable = getIsA11yReadable(opHex, controlHex);
-                const isA11yUICompatible =
-                    isA11yReadable || getIsA11yForUI(opHex, controlHex);
-                const wcagContrast = getColorContrast(opHex, controlHex, true);
-                accClone.evals[tokenId] = {
-                    isA11yReadable,
-                    isA11yUICompatible,
-                    wcagContrast,
-                };
+                const worstEval = controlColors
+                    .map(({ hex: bgHex } = {}) => {
+                        // Contrast is measured once per pair; both checks
+                        // and the stored ratio come from it
+                        const contrast = getColorContrast(opHex, bgHex);
 
-                if (isA11yReadable) {
+                        return {
+                            isA11yReadable: contrast >= TEXT_CONTRAST,
+                            isA11yUICompatible: contrast >= NON_TEXT_CONTRAST,
+                            wcagContrast: contrast
+                                ? getContrastAsFloat(contrast)
+                                : 0,
+                        };
+                    })
+                    .reduce((worst, current) =>
+                        current.wcagContrast < worst.wcagContrast
+                            ? current
+                            : worst,
+                    );
+                accClone.evals[tokenId] = worstEval;
+
+                if (worstEval.isA11yReadable) {
                     accClone.compatibleTextColors.push(tokenId);
                     accClone.compatibleNonTextColors.push(tokenId);
                 }
 
-                if (!isA11yReadable && isA11yUICompatible) {
+                if (!worstEval.isA11yReadable && worstEval.isA11yUICompatible) {
                     accClone.compatibleNonTextColors.push(tokenId);
                 }
 
@@ -146,7 +210,7 @@ export const getControlVsOptionsA11yEvals = (
 
     return {
         controlColor: {
-            ...controlColor,
+            ...controlColors[0],
             compatibleTextColors,
             compatibleNonTextColors,
         },
@@ -214,19 +278,27 @@ export const getColorsA11yEvals = (colors = []) => {
  * @returns {object} - Evaulated preferred color data
  */
 export const getColorCorrelations = (preferredColorData, options) => {
-    return getControlVsOptionsA11yEvals(preferredColorData, options);
+    return getControlVsOptionsA11yEvals([preferredColorData], options);
 };
 
+/**
+ * Evaluates a color's base and variants against control colors and stores
+ * each result on the color (evalsAgainstBGColor), so consumers can reuse it
+ * instead of evaluating again.
+ * @param {object} colorMetadata - Color data with baseColor and variants
+ * @param {Array<object>} controlColors - Color data to evaluate against (at least one); see getControlVsOptionsA11yEvals
+ * @returns {object} The color data with evaluation results added
+ */
 export const genEvaluatedColorMetadata = (
     colorMetadata = {},
-    bgColorMetadata = {},
+    controlColors = [],
 ) => {
     const { baseColor, variants = [] } = colorMetadata;
 
     const { tokenId: baseColorTokenId } = baseColor ?? {};
     // Evaluate the color against the background color
     const { controlColor, evals } = getControlVsOptionsA11yEvals(
-        bgColorMetadata,
+        controlColors,
         [
             // TODO: Check what is passing an empty object to this and remove Object.keys check once fixed.
             ...(baseColor ? [baseColor] : []),

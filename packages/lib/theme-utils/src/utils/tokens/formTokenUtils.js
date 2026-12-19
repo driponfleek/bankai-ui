@@ -312,7 +312,7 @@ export const genToggleSwitchTokens = ({
                 hex: coreColorNeutralSeed,
                 step: 1,
             }),
-            canvasAltColor,
+            [canvasAltColor],
         );
     let trackColor = trackColorMetadata.hex;
 

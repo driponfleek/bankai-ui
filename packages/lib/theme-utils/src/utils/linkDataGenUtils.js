@@ -39,24 +39,23 @@ export const genLinkData = (params) => {
 
     const shouldUnderline = shouldUnderlineLinks;
     const textColorData = genColorAndVariantsWithMetadata({ hex: textColor });
-    const { bgColor, recommendedColor = {}, variants } = sourceColor;
+    const { recommendedColor = {}, variants } = sourceColor;
     const testOps = [
         recommendedColor,
         ...variants.filter((variant) => variant.hex !== recommendedColor.hex),
     ];
     const { controlColor: evalTextColor = {} } = getControlVsOptionsA11yEvals(
-        textColorData?.baseColor,
-        testOps,
-    );
-    const { controlColor: evalBgColor = {} } = getControlVsOptionsA11yEvals(
-        bgColor,
+        [textColorData?.baseColor],
         testOps,
     );
 
     // Color only needs 3:1 contrast ratio against text
     const { compatibleNonTextColors = [] } = evalTextColor;
-    // Color needs 4.5:1 contrast ratio against background
-    const { compatibleTextColors = [] } = evalBgColor;
+    // Color needs 4.5:1 contrast ratio against the canvases. The source color
+    // was already evaluated against them, so its stored results are reused
+    const compatibleTextColors = testOps
+        .filter((op) => op.evalsAgainstBGColor?.isA11yReadable)
+        .map((op) => op.tokenId);
     // An underline already sets links apart from the text around them, so
     // links underlined by default only need to be readable on the background
     const identicalIds = shouldUnderlineLinks
