@@ -1,5 +1,8 @@
 import { wcagContrast } from 'culori';
-import { genDesignTokens } from '../../index';
+import {
+    genDesignTokens,
+    getEvaluateForTextComplianceDefaults,
+} from '../../index';
 import { NEUTRAL_SEEDS, getIsHex } from '../mock-data/colorTestMockData';
 
 const TEXT_CONTRAST = 4.5;
@@ -10,21 +13,41 @@ const NON_TEXT_CONTRAST = 3;
  * files), so it's silenced here to keep test output readable.
  * @param {string} neutralSeed
  * @param {boolean} isDarkMode
+ * @param {Object} [config] - Extra genDesignTokens config
  * @returns {Object<string, string|number>}
  */
-const genTokensQuietly = (neutralSeed, isDarkMode) => {
+const genTokensQuietly = (neutralSeed, isDarkMode, config = {}) => {
     const spies = ['log', 'group', 'groupCollapsed', 'groupEnd'].map((method) =>
         jest.spyOn(console, method).mockImplementation(() => {}),
     );
     const tokens = genDesignTokens(
         { 'core.color.neutral.seed': neutralSeed },
-        { isDarkMode },
+        { isDarkMode, ...config },
     );
 
     spies.forEach((spy) => spy.mockRestore());
 
     return tokens;
 };
+
+/**
+ * Semantic colors made from seeds; each is checked against the canvases.
+ * @type {string[]}
+ */
+const SEMANTIC_COLOR_TOKENS = [
+    'semantic.color.brand',
+    'semantic.color.primary',
+    'semantic.color.secondary',
+    'semantic.color.accent.primary',
+    'semantic.color.accent.secondary',
+    'semantic.color.accent.tertiary',
+    'semantic.color.canvas.brand',
+    'semantic.color.affirmative',
+    'semantic.color.cautionary',
+    'semantic.color.error',
+    'semantic.color.destructive',
+    'semantic.color.info',
+];
 
 /**
  * Light and dark mode for each neutral seed.
@@ -68,6 +91,7 @@ describe('genDesignTokens contrast', () => {
                 'semantic.color.text',
                 'semantic.color.text.alt',
                 'semantic.color.text.headings',
+                'semantic.color.text.error',
             ].forEach((textToken) => {
                 getCanvases(tokens).forEach((canvas) => {
                     expect(
@@ -140,6 +164,89 @@ describe('genDesignTokens contrast', () => {
                 expect(wcagContrast(text, background)).toBeGreaterThanOrEqual(
                     TEXT_CONTRAST,
                 );
+            });
+        },
+    );
+    it.each(THEMES)(
+        'should make every semantic color stand out from both canvases (%s, %s)',
+        (seed, mode, tokens) => {
+            const textCompliance = getEvaluateForTextComplianceDefaults();
+            const semanticColorTokens = SEMANTIC_COLOR_TOKENS.filter((token) =>
+                getIsHex(tokens[token]),
+            );
+
+            // Guards against token names changing and nothing being checked
+            expect(semanticColorTokens).toHaveLength(
+                SEMANTIC_COLOR_TOKENS.length,
+            );
+            semanticColorTokens.forEach((token) => {
+                // Colors also used as text need text contrast; the rest only
+                // need to be visible as shapes
+                const minContrast = textCompliance[token]
+                    ? TEXT_CONTRAST
+                    : NON_TEXT_CONTRAST;
+
+                getCanvases(tokens).forEach((canvas) => {
+                    expect(
+                        wcagContrast(tokens[token], canvas),
+                    ).toBeGreaterThanOrEqual(minContrast);
+                });
+            });
+        },
+    );
+
+    it.each(THEMES)(
+        'should make each decorative accent visible on its decorative color (%s, %s)',
+        (seed, mode, tokens) => {
+            const pairs = getPairs(
+                tokens,
+                /^(semantic\.color\..+\.decorative)\.accent$/,
+                '$1',
+            );
+
+            // Guards against token names changing and nothing being checked
+            expect(pairs.length).toBeGreaterThan(5);
+            pairs.forEach(([accent, decorative]) => {
+                expect(wcagContrast(accent, decorative)).toBeGreaterThanOrEqual(
+                    NON_TEXT_CONTRAST,
+                );
+            });
+        },
+    );
+
+    it.each(THEMES)(
+        'should keep text readable on the hover background (%s, %s)',
+        (seed, mode, tokens) => {
+            expect(
+                wcagContrast(
+                    tokens['semantic.color.text'],
+                    tokens['semantic.color.hover.bg'],
+                ),
+            ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+        },
+    );
+    it.each(
+        NEUTRAL_SEEDS.flatMap((seed) => [
+            [seed, 'light', false],
+            [seed, 'dark', true],
+        ]),
+    )(
+        'should make links underlined by default readable even from a non-text source color (%s, %s)',
+        (seed, mode, isDarkMode) => {
+            // Info is only held to 3:1 as a shape, so the link can't rely on
+            // it already being readable as text
+            const tokens = genTokensQuietly(seed, isDarkMode, {
+                shouldUnderlineLinks: true,
+                componentConfigs: {
+                    link: { sourceColorToken: 'semantic.color.info' },
+                },
+            });
+
+            expect(tokens['link.text.decoration']).toBe('underline');
+            getCanvases(tokens).forEach((canvas) => {
+                expect(
+                    wcagContrast(tokens['link.text.color'], canvas),
+                ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
             });
         },
     );

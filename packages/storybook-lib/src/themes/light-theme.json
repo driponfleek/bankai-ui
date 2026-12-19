@@ -142,7 +142,7 @@
     "link.border.radius": 8,
     "link.focus.halo.inner.color": "#00324d",
     "link.focus.halo.outer.color": "rgba(48, 168, 238, 0.8)",
-    "link.text.color": "#006a9d",
+    "link.text.color": "#006fa4",
     "link.text.decoration": "none",
     "list.border.width": 1,
     "loading.icon.accent.color": "#cd609a",

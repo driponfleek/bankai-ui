@@ -15,12 +15,25 @@ const genLinkDataEasy = (sourceColor = {}, shouldUnderlineLinks = false) => {
     };
 };
 
+/**
+ * Picks the link color. With auto-correct on, the color must reach 4.5:1
+ * against the background, and also 3:1 against body text unless links are
+ * underlined by default. If no variant passes, links fall back to being
+ * underlined. With auto-correct off, the source color is used as-is.
+ * @param {Object} params
+ * @param {Object} params.sourceColor - Color metadata the link is made from (e.g. primary)
+ * @param {string} params.textColor - Body text color (hex)
+ * @param {Object} [params.config]
+ * @param {boolean} [params.config.shouldAutoCorrectColors]
+ * @param {boolean} [params.config.shouldUnderlineLinks] - Whether links are underlined by default (they're always underlined on hover)
+ * @returns {{linkColor: Object, shouldUnderline: boolean}}
+ */
 export const genLinkData = (params) => {
     const { sourceColor = {}, textColor, config = {} } = params;
     const { shouldAutoCorrectColors = true, shouldUnderlineLinks = false } =
         config;
 
-    if (!shouldAutoCorrectColors || shouldUnderlineLinks) {
+    if (!shouldAutoCorrectColors) {
         return genLinkDataEasy(sourceColor, shouldUnderlineLinks);
     }
 
@@ -40,15 +53,15 @@ export const genLinkData = (params) => {
         testOps,
     );
 
-    // TODO: Link color evaluation is not working...
     // Color only needs 3:1 contrast ratio against text
     const { compatibleNonTextColors = [] } = evalTextColor;
     // Color needs 4.5:1 contrast ratio against background
     const { compatibleTextColors = [] } = evalBgColor;
-    const identicalIds = getIdenticalIds(
-        compatibleTextColors,
-        compatibleNonTextColors,
-    );
+    // An underline already sets links apart from the text around them, so
+    // links underlined by default only need to be readable on the background
+    const identicalIds = shouldUnderlineLinks
+        ? compatibleTextColors
+        : getIdenticalIds(compatibleTextColors, compatibleNonTextColors);
 
     if (identicalIds.length === 0) {
         return {
@@ -57,7 +70,7 @@ export const genLinkData = (params) => {
         };
     }
 
-    const canUseRecommended = identicalIds.includes('recommended');
+    const canUseRecommended = identicalIds.includes(recommendedColor.tokenId);
 
     if (canUseRecommended) {
         return {
@@ -66,7 +79,6 @@ export const genLinkData = (params) => {
         };
     }
 
-    // TODO: Need to refactor due to new data structure
     const compatibleColors = identicalIds.map((id) =>
         testOps.find((op) => op.tokenId === id),
     );
