@@ -1,1 +1,0 @@
-import{g as e}from"./localeUtils-BxdEA2Tl.js";import{a as o}from"./storiesConfigUtils-C4jCNIP-.js";import{a as t}from"./iframe-BkUmudv0.js";const r=o(e("stories.everyone.designTokens.categoryTitle")),i=t("design-token-naming-convention-and-strat");export{i as B,r as S};
