@@ -132,7 +132,7 @@ const getSemanticDecorativeColors = (
 
     const evaluatedColorMetadata = genEvaluatedColorMetadata(
         { baseColor: decorativeColor, variants: remainingVariants },
-        decorativeColor,
+        [decorativeColor],
     );
     const { variants: evaluatedDecorativeAccents } = evaluatedColorMetadata;
 
@@ -208,6 +208,10 @@ export const genSemanticColorsMetadata = ({
             tokenId: canvasAltToken,
         },
     };
+    const canvasBackgrounds = [
+        canvasColorMetadata.baseColor,
+        canvasAltColorMetadata.baseColor,
+    ];
     const semanticColors = {
         [canvasToken]: canvasColorMetadata,
         [canvasAltToken]: canvasAltColorMetadata,
@@ -240,11 +244,12 @@ export const genSemanticColorsMetadata = ({
             tokenId: colorToken,
             step: variantsStep,
         });
-        // Evaluate tokenMetadata against canvas alt background
-        const { evals } = getControlVsOptionsA11yEvals(
-            canvasAltColorMetadata.baseColor,
-            [tokenMetadata.baseColor, ...tokenMetadata.variants],
-        );
+        // Evaluate tokenMetadata against both canvases; each color is judged
+        // against whichever one it has less contrast with
+        const { evals } = getControlVsOptionsA11yEvals(canvasBackgrounds, [
+            tokenMetadata.baseColor,
+            ...tokenMetadata.variants,
+        ]);
         // Separate base eval from variant evals
         const { [`${colorToken}.base`]: baseEval, ...variantEvals } = evals;
         tokenMetadata.baseColor.evalsAgainstBGColor = baseEval;
@@ -254,10 +259,7 @@ export const genSemanticColorsMetadata = ({
         }));
         // Determine the recommended color based on config settings
         const finalizedMetadata = finalizeColorMetadata(
-            genEvaluatedColorMetadata(
-                tokenMetadata,
-                canvasAltColorMetadata.baseColor,
-            ),
+            genEvaluatedColorMetadata(tokenMetadata, canvasBackgrounds),
             evaluateForTextCompliance[colorToken],
             shouldAutoCorrectColors,
         );

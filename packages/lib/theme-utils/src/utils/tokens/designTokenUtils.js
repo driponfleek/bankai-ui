@@ -114,6 +114,7 @@ const genDesignTokenConfigsWithFallbacks = (config = {}) => {
  * @param {object} [config]
  * @param {boolean} [config.isDarkMode]
  * @param {boolean} [config.shouldAutoCorrectColors]
+ * @param {{canvas?: string, canvasAlt?: string}} [config.canvasColors] - Canvas and canvas-alt hex colors for this mode, instead of the neutral defaults
  * @param {object} [config.evaluateForTextCompliance]
  * @param {object} [config.componentConfigs]
  * @param {number} [config.variantsStep] - Lightness step between generated variants
@@ -123,13 +124,13 @@ export const genDesignTokens = (presets = {}, config = {}) => {
     // Create Constant to Design Token mapping for semantic tokens
     // Rebuild config with fallbacks. Use this going forward
     const configWithFallbacks = genDesignTokenConfigsWithFallbacks(config);
-    const { isDarkMode, componentConfigs = {} } = configWithFallbacks;
+    const { componentConfigs = {} } = configWithFallbacks;
     const semanticColorsConstToTokenMap = genConstToDotNotationMap(
         SEMANTIC_COLOR_TOKEN_NAMES,
     );
     // Merge passed in presets with defaults to ensure none are left out
     const tokenPresetsWithFallbacks = {
-        ...getThemePresetDefaults(isDarkMode),
+        ...getThemePresetDefaults(),
         ...presets,
     };
     // Remove the neutral seed color so we don't have to handle everywhere else.

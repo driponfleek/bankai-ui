@@ -28,10 +28,9 @@ export const genDisabledInputColorData = (
         variants,
     };
     const disabledColorEvalMetadata = finalizeColorMetadata(
-        genEvaluatedColorMetadata(
-            disabledColorData,
+        genEvaluatedColorMetadata(disabledColorData, [
             genColorMetadata(disabledColor),
-        ),
+        ]),
         true,
     );
 
@@ -44,7 +43,7 @@ export const genErrorInputColorData = (errorColor, bgColor) => {
         tokenId: 'error-color',
     });
     const evalData = finalizeColorMetadata(
-        genEvaluatedColorMetadata(colorData, genColorMetadata(bgColor)),
+        genEvaluatedColorMetadata(colorData, [genColorMetadata(bgColor)]),
         true,
     );
 
@@ -79,7 +78,7 @@ export const genToggleSwitchHoverColorsData = ({
         variants: sanitizedNeutralVariants,
     };
     const evalTrackData = finalizeColorMetadata(
-        genEvaluatedColorMetadata(trackOffColorMetadata, bgColorClone),
+        genEvaluatedColorMetadata(trackOffColorMetadata, [bgColorClone]),
     );
     const interactionColor = getDecorativeComplimentaryColor(evalTrackData);
     const interactionOnColor = getDecorativeComplimentaryColor(trackOnColor);

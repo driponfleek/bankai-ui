@@ -42,6 +42,7 @@ export const genSemanticTextBorderHoverColorTokens = (params) => {
         ? preferredTextColors.light
         : preferredTextColors.dark;
     const {
+        [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS)]: semanticColorCanvas,
         [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_ALT)]:
             semanticColorCanvasAlt,
         [massageConstToDotNotation(SEMANTIC_COLOR_ERROR)]: semanticColorError,
@@ -61,7 +62,8 @@ export const genSemanticTextBorderHoverColorTokens = (params) => {
                     neutralColor.tokenId.hex !== recommendedTextColor,
             ),
         },
-        semanticColorCanvasAlt.baseColor,
+        // Judged against whichever canvas each color has less contrast with
+        [semanticColorCanvas.baseColor, semanticColorCanvasAlt.baseColor],
     );
     const {
         recommendedColorForText: recommendedAltTextColor,
@@ -94,20 +96,35 @@ export const genSemanticTextBorderHoverColorTokens = (params) => {
     return result;
 };
 
+/**
+ * Canvas and canvas-alt tokens. By default they come from the neutral scale
+ * (light: 100 and 94, dark: 10 and 14); `config.canvasColors` replaces
+ * either one, for the mode being generated.
+ * @param {Object} params
+ * @param {string} params.coreColorNeutralSeed - Neutral seed (hex)
+ * @param {Object} [params.config]
+ * @param {boolean} [params.config.isDarkMode]
+ * @param {{canvas?: string, canvasAlt?: string}} [params.config.canvasColors] - Hex colors to use instead of the neutral defaults
+ * @returns {Object<string, string>}
+ */
 export const genSemanticCanvasColorsTokens = ({
     coreColorNeutralSeed: NEUTRAL_SEED,
     config,
 }) => {
-    const { isDarkMode = false } = config ?? {};
+    const { isDarkMode = false, canvasColors = {} } = config ?? {};
     const NEUTRAL_COLORS = genCoreNeutralColors(NEUTRAL_SEED, 1);
+    const defaultCanvas = isDarkMode
+        ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_10)]
+        : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_100)];
+    const defaultCanvasAlt = isDarkMode
+        ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_14)]
+        : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_94)];
 
     return {
-        [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS)]: isDarkMode
-            ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_10)]
-            : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_100)],
-        [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_ALT)]: isDarkMode
-            ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_14)]
-            : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_94)],
+        [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS)]:
+            canvasColors.canvas ?? defaultCanvas,
+        [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_ALT)]:
+            canvasColors.canvasAlt ?? defaultCanvasAlt,
     };
 };
 
