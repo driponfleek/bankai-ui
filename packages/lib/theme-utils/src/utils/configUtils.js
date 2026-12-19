@@ -1,4 +1,3 @@
-import { getNewColorByLightnessAdjustment } from '@driponfleek/bankai-lib-color-utils';
 import { massageConstToDotNotation } from './dataMassageUtils';
 import { genConstToDotNotationMap } from './dataGenUtils';
 import { BUTTON_STYLES } from '../const/btnStylesConst';
@@ -51,7 +50,7 @@ export const getEvaluateForTextComplianceDefaults = () => ({
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_SECONDARY]]: true,
 });
 
-export const getThemePresetDefaults = (isDarkMode = false) => ({
+export const getThemePresetDefaults = () => ({
     // Neutral Seed
     [massageConstToDotNotation(CORE_COLOR_NEUTRAL_SEED)]:
         CORE_COLOR_NEUTRAL_SEED_DEFAULT,
@@ -66,12 +65,8 @@ export const getThemePresetDefaults = (isDarkMode = false) => ({
         SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_AFFIRMATIVE],
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_BRAND]]:
         SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_BRAND],
-    [semanticColorConstToTokenMap[SEMANTIC_COLOR_CANVAS_BRAND]]: isDarkMode
-        ? getNewColorByLightnessAdjustment(
-              SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_CANVAS_BRAND],
-              42,
-          )
-        : SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_CANVAS_BRAND],
+    [semanticColorConstToTokenMap[SEMANTIC_COLOR_CANVAS_BRAND]]:
+        SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_CANVAS_BRAND],
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_CAUTIONARY]]:
         SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_CAUTIONARY],
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_ERROR]]:

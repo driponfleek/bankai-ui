@@ -61,7 +61,7 @@ export const getHowWeGetAccessibleColorsData = (bgColor, textColor) => {
     const {
         controlColor: evaluatedBgColor,
         evals: evaluatedPreferredColorOps,
-    } = getControlVsOptionsA11yEvals(bgColorData, preferredColorOps);
+    } = getControlVsOptionsA11yEvals([bgColorData], preferredColorOps);
     textColorAndVariantsData.baseColor.evalsAgainstBGColor =
         evaluatedPreferredColorOps.base;
     textColorAndVariantsData.variants = textColorAndVariantsData.variants.map(

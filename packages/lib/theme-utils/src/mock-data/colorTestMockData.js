@@ -73,3 +73,17 @@ export const getMaxShowableChroma = (hue, lightness) => {
  */
 export const getIsHex = (value) =>
     typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+
+/**
+ * Tinted canvases inside the usual lightness range (a cream light theme and
+ * a navy dark theme), used to check that canvas overrides keep every
+ * contrast guarantee.
+ * @type {Object<string, {canvas: string, canvasAlt: string}>}
+ */
+export const CUSTOM_CANVASES = {
+    light: { canvas: '#fdf6e3', canvasAlt: '#eee8d5' },
+    dark: { canvas: '#002b36', canvasAlt: '#073642' },
+    // Canvas-alt slightly lighter than the default (95 vs 94), which once let
+    // the ghost button's hover text drop just below 4.5:1
+    lightLighterAlt: { canvas: '#ffffff', canvasAlt: '#f1f1f1' },
+};

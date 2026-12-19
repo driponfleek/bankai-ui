@@ -65,9 +65,9 @@ export const getJuxtaposedColorRec = (colors, shouldEvalForText = false) => {
         ),
     ];
     const { controlColor: evaluatedTestColor1 = {} } =
-        getControlVsOptionsA11yEvals(testColor1, testOptions);
+        getControlVsOptionsA11yEvals([testColor1], testOptions);
     const { controlColor: evaluatedTestColor2 = {} } =
-        getControlVsOptionsA11yEvals(testColor2, testOptions);
+        getControlVsOptionsA11yEvals([testColor2], testOptions);
     const { compatibleNonTextColors, compatibleTextColors } =
         getIdenticalCompatibleColorIds(
             evaluatedTestColor1,

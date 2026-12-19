@@ -3,7 +3,11 @@ import {
     genDesignTokens,
     getEvaluateForTextComplianceDefaults,
 } from '../../index';
-import { NEUTRAL_SEEDS, getIsHex } from '../mock-data/colorTestMockData';
+import {
+    CUSTOM_CANVASES,
+    NEUTRAL_SEEDS,
+    getIsHex,
+} from '../mock-data/colorTestMockData';
 
 const TEXT_CONTRAST = 4.5;
 const NON_TEXT_CONTRAST = 3;
@@ -50,13 +54,45 @@ const SEMANTIC_COLOR_TOKENS = [
 ];
 
 /**
- * Light and dark mode for each neutral seed.
+ * Light and dark mode for each neutral seed, plus both modes on custom
+ * canvases so overrides are held to the same checks.
  * @type {Array<[string, string, Object]>}
  */
-const THEMES = NEUTRAL_SEEDS.flatMap((seed) => [
-    [seed, 'light', genTokensQuietly(seed, false)],
-    [seed, 'dark', genTokensQuietly(seed, true)],
-]);
+const THEMES = [
+    ...NEUTRAL_SEEDS.flatMap((seed) => [
+        [seed, 'light', genTokensQuietly(seed, false)],
+        [seed, 'dark', genTokensQuietly(seed, true)],
+    ]),
+    [
+        NEUTRAL_SEEDS[0],
+        'light, custom canvas',
+        genTokensQuietly(NEUTRAL_SEEDS[0], false, {
+            canvasColors: CUSTOM_CANVASES.light,
+        }),
+    ],
+    [
+        NEUTRAL_SEEDS[0],
+        'light, custom canvas with a lighter canvas-alt',
+        genTokensQuietly(NEUTRAL_SEEDS[0], false, {
+            canvasColors: CUSTOM_CANVASES.lightLighterAlt,
+        }),
+    ],
+    [
+        NEUTRAL_SEEDS[0],
+        'dark, custom canvas',
+        genTokensQuietly(NEUTRAL_SEEDS[0], true, {
+            canvasColors: CUSTOM_CANVASES.dark,
+        }),
+    ],
+];
+
+/**
+ * The themes generated on the default (neutral) canvases.
+ * @type {Array<[string, string, Object]>}
+ */
+const DEFAULT_CANVAS_THEMES = THEMES.filter(
+    ([, mode]) => !mode.includes('custom canvas'),
+);
 
 /**
  * @param {Object} tokens
@@ -117,20 +153,30 @@ describe('genDesignTokens contrast', () => {
     );
 
     it.each(THEMES)(
-        'should make links readable without an underline (%s, %s)',
+        'should make links readable, underlining them when color alone cannot mark them (%s, %s)',
         (seed, mode, tokens) => {
             const link = tokens['link.text.color'];
+            // Without an underline, color is the only thing that marks a
+            // link, so it also has to stand out from the text around it.
+            // When no color can, the engine underlines links instead.
+            const isUnderlined = tokens['link.text.decoration'] === 'underline';
+            const minContrastWithText = isUnderlined ? 0 : NON_TEXT_CONTRAST;
 
             getCanvases(tokens).forEach((canvas) => {
                 expect(wcagContrast(link, canvas)).toBeGreaterThanOrEqual(
                     TEXT_CONTRAST,
                 );
             });
-            // Without an underline, color is the only thing that marks a
-            // link, so it also has to stand out from the text around it
             expect(
                 wcagContrast(link, tokens['semantic.color.text']),
-            ).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
+            ).toBeGreaterThanOrEqual(minContrastWithText);
+        },
+    );
+
+    it.each(DEFAULT_CANVAS_THEMES)(
+        'should not need an underline on the default canvases (%s, %s)',
+        (seed, mode, tokens) => {
+            expect(tokens['link.text.decoration']).toBe('none');
         },
     );
 
@@ -250,4 +296,18 @@ describe('genDesignTokens contrast', () => {
             });
         },
     );
+    it.each([
+        ['light', false],
+        ['dark', true],
+    ])('should use the canvas colors passed in (%s)', (mode, isDarkMode) => {
+        const canvasColors = CUSTOM_CANVASES[mode];
+        const tokens = genTokensQuietly(NEUTRAL_SEEDS[0], isDarkMode, {
+            canvasColors,
+        });
+
+        expect(tokens['semantic.color.canvas']).toBe(canvasColors.canvas);
+        expect(tokens['semantic.color.canvas.alt']).toBe(
+            canvasColors.canvasAlt,
+        );
+    });
 });
