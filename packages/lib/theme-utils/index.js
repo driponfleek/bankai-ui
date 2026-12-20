@@ -26,6 +26,7 @@ export * from './src/const/tokens/utility/utilityDataConst';
 export * from './src/const/tokens/semantic/semanticColorsConst';
 export * from './src/const/tokens/semantic/semanticTypographyConst';
 export * from './src/utils/btnColorUtils';
+export * from './src/utils/canvasVariantUtils';
 export * from './src/utils/configUtils';
 export * from './src/utils/dataEvalUtils';
 export * from './src/utils/dataGenUtils';

@@ -29,6 +29,7 @@ const {
     SEMANTIC_COLOR_DESTRUCTIVE,
     SEMANTIC_COLOR_ERROR,
     SEMANTIC_COLOR_INFO,
+    SEMANTIC_COLOR_LINK,
     SEMANTIC_COLOR_PRIMARY,
     SEMANTIC_COLOR_SECONDARY,
 } = SEMANTIC_COLOR_TOKEN_NAMES;
@@ -46,6 +47,7 @@ export const getEvaluateForTextComplianceDefaults = () => ({
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_ERROR]]: true,
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_DESTRUCTIVE]]: true,
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_INFO]]: false,
+    [semanticColorConstToTokenMap[SEMANTIC_COLOR_LINK]]: true,
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_PRIMARY]]: true,
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_SECONDARY]]: true,
 });
@@ -75,6 +77,8 @@ export const getThemePresetDefaults = () => ({
         SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_DESTRUCTIVE],
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_INFO]]:
         SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_INFO],
+    [semanticColorConstToTokenMap[SEMANTIC_COLOR_LINK]]:
+        SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_LINK],
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_PRIMARY]]:
         SEMANTIC_COLOR_TOKEN_DEFAULTS[SEMANTIC_COLOR_PRIMARY],
     [semanticColorConstToTokenMap[SEMANTIC_COLOR_SECONDARY]]:
@@ -172,7 +176,7 @@ export const getUIConfigsDefaults = () => ({
         sourceColorToken: semanticColorConstToTokenMap[SEMANTIC_COLOR_PRIMARY],
     },
     link: {
-        sourceColorToken: semanticColorConstToTokenMap[SEMANTIC_COLOR_PRIMARY],
+        sourceColorToken: semanticColorConstToTokenMap[SEMANTIC_COLOR_LINK],
     },
     loadingIconAccent: {
         sourceColorToken:

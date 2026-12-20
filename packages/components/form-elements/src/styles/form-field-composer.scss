@@ -54,7 +54,7 @@
     &--inline-right {
         #{$this}__inner {
             @include layout.bankai-flex-row;
-            gap: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x);
+            gap: unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-02-x);
         }
 
         #{$this}__label-container {

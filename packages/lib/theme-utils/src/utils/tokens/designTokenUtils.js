@@ -1,4 +1,7 @@
-import { genCustomNeutralColors } from './coreNeutralColorTokenUtils';
+import {
+    genCustomNeutralColors,
+    getPreferredTextColors,
+} from './coreNeutralColorTokenUtils';
 import {
     genSemanticCanvasColorsTokens,
     genSemanticTextBorderHoverColorTokens,
@@ -83,14 +86,17 @@ import {
 import { BUTTON_VARIANTS } from '../../const/tokens/component/buttonsConst';
 import { CALLOUT_VARIANTS } from '../../const/tokens/component/calloutsConst';
 import { BADGE_VARIANTS } from '../../const/tokens/component/badgeConst';
-import {
-    CORE_COLOR_NEUTRAL_SEED,
-    CORE_NEUTRAL_COLOR_TOKEN_NAMES,
-} from '../../const/tokens/core/coreColorsConst';
+import { CORE_COLOR_NEUTRAL_SEED } from '../../const/tokens/core/coreColorsConst';
 import { SEMANTIC_COLOR_TOKEN_NAMES } from '../../const/tokens/semantic/semanticColorsConst';
 
-const { SEMANTIC_COLOR_CANVAS, SEMANTIC_COLOR_CANVAS_ALT } =
-    SEMANTIC_COLOR_TOKEN_NAMES;
+const {
+    SEMANTIC_COLOR_CANVAS,
+    SEMANTIC_COLOR_CANVAS_ALT,
+    SEMANTIC_COLOR_CANVAS_ALT_SEED,
+    SEMANTIC_COLOR_CANVAS_SEED,
+    SEMANTIC_COLOR_LINK,
+    SEMANTIC_COLOR_PRIMARY,
+} = SEMANTIC_COLOR_TOKEN_NAMES;
 
 const genDesignTokenConfigsWithFallbacks = (config = {}) => {
     return {
@@ -114,7 +120,9 @@ const genDesignTokenConfigsWithFallbacks = (config = {}) => {
  * @param {object} [config]
  * @param {boolean} [config.isDarkMode]
  * @param {boolean} [config.shouldAutoCorrectColors]
- * @param {{canvas?: string, canvasAlt?: string}} [config.canvasColors] - Canvas and canvas-alt hex colors for this mode, instead of the neutral defaults
+ * @param {{canvas?: number, canvasAlt?: number}} [config.canvasLightness] - Canvas and canvas-alt lightness (OkLr) for this mode; the Canvas seed (presets) gives their hue and chroma
+ * @param {{min: number, max: number}} [config.canvasLightnessBand] - Allowed canvas lightness for this mode (a style family's band); defaults to the default band
+ * @param {{canvas?: string, canvasAlt?: string}} [config.canvasColors] - Exact canvas and canvas-alt hex colors for this mode, used instead of the Canvas seed
  * @param {object} [config.evaluateForTextCompliance]
  * @param {object} [config.componentConfigs]
  * @param {number} [config.variantsStep] - Lightness step between generated variants
@@ -128,35 +136,39 @@ export const genDesignTokens = (presets = {}, config = {}) => {
     const semanticColorsConstToTokenMap = genConstToDotNotationMap(
         SEMANTIC_COLOR_TOKEN_NAMES,
     );
+    const linkToken = massageConstToDotNotation(SEMANTIC_COLOR_LINK);
+    const primaryToken = massageConstToDotNotation(SEMANTIC_COLOR_PRIMARY);
     // Merge passed in presets with defaults to ensure none are left out
     const tokenPresetsWithFallbacks = {
         ...getThemePresetDefaults(),
         ...presets,
     };
-    // Remove the neutral seed color so we don't have to handle everywhere else.
+    // Link is "same as Primary" unless it's given its own seed, so themes
+    // made before the Link seed keep their links
+    tokenPresetsWithFallbacks[linkToken] =
+        presets[linkToken] ?? tokenPresetsWithFallbacks[primaryToken];
+    // Remove the neutral and canvas seeds so we don't have to handle them
+    // everywhere else (the canvas seeds would otherwise be treated as
+    // semantic colors). The canvas seeds have no defaults: without them,
+    // canvases come from the neutral seed ("same as Neutral"), so themes made
+    // before the Canvas seeds keep their canvases
     const {
         [massageConstToDotNotation(CORE_COLOR_NEUTRAL_SEED)]:
             coreColorNeutralSeed,
+        [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_SEED)]: canvasSeed,
+        [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_ALT_SEED)]:
+            canvasAltSeed,
         ...tokenPresets
     } = tokenPresetsWithFallbacks;
     // Give users the opportunity to seed their own Core Neutral colors
     // that will be aliased through semantic color tokens
     const CORE_NEUTRAL_COLORS = genCustomNeutralColors(coreColorNeutralSeed);
-    const preferredTextColors = {
-        dark: CORE_NEUTRAL_COLORS[
-            massageConstToDotNotation(
-                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_10,
-            )
-        ],
-        light: CORE_NEUTRAL_COLORS[
-            massageConstToDotNotation(
-                CORE_NEUTRAL_COLOR_TOKEN_NAMES.CORE_COLOR_NEUTRAL_98,
-            )
-        ],
-    };
+    const preferredTextColors = getPreferredTextColors(CORE_NEUTRAL_COLORS);
     // Generate Canvas design tokens
     const canvasBaseTokens = genSemanticCanvasColorsTokens({
         coreColorNeutralSeed,
+        canvasSeed,
+        canvasAltSeed,
         config: configWithFallbacks,
     });
     // Generate semantic color metadata and semantic tokens
