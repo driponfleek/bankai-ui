@@ -2,7 +2,9 @@ import { useReducer, useMemo } from 'react';
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import {
     genConstToDotNotationMap,
+    genCanvasVariants,
     BUTTON_STYLES,
+    CANVAS_LIGHTNESS_DEFAULTS,
 } from '@driponfleek/bankai-lib-theme-utils';
 import { reducer } from '@driponfleek/bankai-lib-helper-utils';
 import AvatarCompPreview from './components/design-token-gen/AvatarCompPreview';
@@ -13,6 +15,9 @@ import CalloutCompPreview from './components/design-token-gen/CalloutCompPreview
 import LinkCompPreview from './components/design-token-gen/LinkCompPreview';
 import {
     genTokens,
+    getMode,
+    getCheckboxUpdates,
+    getSeedChangeUpdates,
     getTokensByCategory,
 } from './utils/designTokenGenStoryUtils';
 import { STORY_SUB_TITLE } from './const/storyConst';
@@ -39,10 +44,13 @@ const {
     SEMANTIC_COLOR_AFFIRMATIVE,
     SEMANTIC_COLOR_BRAND,
     SEMANTIC_COLOR_CAUTIONARY,
+    SEMANTIC_COLOR_CANVAS_ALT_SEED,
     SEMANTIC_COLOR_CANVAS_BRAND,
+    SEMANTIC_COLOR_CANVAS_SEED,
     SEMANTIC_COLOR_DESTRUCTIVE,
     SEMANTIC_COLOR_ERROR,
     SEMANTIC_COLOR_INFO,
+    SEMANTIC_COLOR_LINK,
     SEMANTIC_COLOR_PRIMARY,
     SEMANTIC_COLOR_SECONDARY,
 } = FIELD_IDS;
@@ -131,9 +139,12 @@ const initialState = {
     [SEMANTIC_COLOR_BRAND]: DEFAULTS[SEMANTIC_COLOR_BRAND],
     [SEMANTIC_COLOR_CAUTIONARY]: DEFAULTS[SEMANTIC_COLOR_CAUTIONARY],
     [SEMANTIC_COLOR_CANVAS_BRAND]: DEFAULTS[SEMANTIC_COLOR_CANVAS_BRAND],
+    [SEMANTIC_COLOR_CANVAS_SEED]: DEFAULTS[SEMANTIC_COLOR_CANVAS_SEED],
+    [SEMANTIC_COLOR_CANVAS_ALT_SEED]: DEFAULTS[SEMANTIC_COLOR_CANVAS_ALT_SEED],
     [SEMANTIC_COLOR_DESTRUCTIVE]: DEFAULTS[SEMANTIC_COLOR_DESTRUCTIVE],
     [SEMANTIC_COLOR_ERROR]: DEFAULTS[SEMANTIC_COLOR_ERROR],
     [SEMANTIC_COLOR_INFO]: DEFAULTS[SEMANTIC_COLOR_INFO],
+    [SEMANTIC_COLOR_LINK]: DEFAULTS[SEMANTIC_COLOR_LINK],
     [SEMANTIC_COLOR_PRIMARY]: DEFAULTS[SEMANTIC_COLOR_PRIMARY],
     [SEMANTIC_COLOR_SECONDARY]: DEFAULTS[SEMANTIC_COLOR_SECONDARY],
     avatarSourceColorToken: constToTokenMap[SEMANTIC_COLOR_CANVAS_BRAND],
@@ -164,7 +175,12 @@ const initialState = {
         constToTokenMap[SEMANTIC_COLOR_CAUTIONARY],
     calloutDangerSourceColorToken: constToTokenMap[SEMANTIC_COLOR_ERROR],
     calloutInfoSourceColorToken: constToTokenMap[SEMANTIC_COLOR_INFO],
-    linkSourceColorToken: constToTokenMap[SEMANTIC_COLOR_PRIMARY],
+    isPrimarySameAsBrand: true,
+    isLinkSameAsPrimary: true,
+    isDestructiveSameAsError: true,
+    isCanvasesSameAsNeutral: true,
+    canvasLightness: CANVAS_LIGHTNESS_DEFAULTS,
+    shouldUnderlineLinks: false,
     isDarkMode: false,
     shouldAutoCorrectForA11y: true,
 };
@@ -174,18 +190,52 @@ const StoryDesignTokenGen = () => {
     const [fieldValues, dispatch] = useReducer(reducer, initialState);
     // TODO: Pass dispatch to form and let it handle the state updates
     const handleChange = (value, fieldId) => {
-        dispatch({ [fieldId]: value });
+        dispatch(getSeedChangeUpdates(fieldValues, fieldId, value));
     };
-    const handleDarkModeChange = (value, fieldId) => {
-        const { isDarkMode } = fieldValues;
+    const handleCheckboxChange = (value, stateKey) => {
+        dispatch(getCheckboxUpdates(fieldValues, stateKey));
+    };
+    const handleCanvasVariantChange = (option, key) => {
+        const mode = getMode(fieldValues.isDarkMode);
+        const { canvasLightness } = fieldValues;
 
-        dispatch({ [fieldId]: !isDarkMode });
+        dispatch({
+            canvasLightness: {
+                ...canvasLightness,
+                [mode]: { ...canvasLightness[mode], [key]: option.id },
+            },
+        });
     };
-    const handleAutoCorrectForA11yChange = (value, fieldId) => {
-        const { shouldAutoCorrectForA11y } = fieldValues;
-
-        dispatch({ [fieldId]: !shouldAutoCorrectForA11y });
-    };
+    const {
+        [CORE_COLOR_NEUTRAL_SEED]: neutralSeed,
+        [SEMANTIC_COLOR_CANVAS_SEED]: canvasSeed,
+        [SEMANTIC_COLOR_CANVAS_ALT_SEED]: canvasAltSeed,
+        [SEMANTIC_COLOR_LINK]: linkSeed,
+        isCanvasesSameAsNeutral,
+        isDarkMode,
+    } = fieldValues;
+    // Recomputed only when a seed it depends on or the mode changes; it
+    // checks every canvas pair, so it's too slow to run on every render
+    const canvasVariants = useMemo(
+        () =>
+            genCanvasVariants({
+                neutralSeed,
+                canvasSeed: isCanvasesSameAsNeutral ? undefined : canvasSeed,
+                canvasAltSeed: isCanvasesSameAsNeutral
+                    ? undefined
+                    : canvasAltSeed,
+                linkSeed,
+                isDarkMode,
+            }),
+        [
+            neutralSeed,
+            canvasSeed,
+            canvasAltSeed,
+            linkSeed,
+            isCanvasesSameAsNeutral,
+            isDarkMode,
+        ],
+    );
 
     // TODO: To improve performance here we need to have every section
     // generate its own tokens and memoize them instead of doing all at once
@@ -253,8 +303,9 @@ const StoryDesignTokenGen = () => {
                 baseCls={baseCls}
                 fieldValues={fieldValues}
                 onChange={handleChange}
-                onDarkModeChange={handleDarkModeChange}
-                onAutoCorrectForA11yChange={handleAutoCorrectForA11yChange}
+                onCheckboxChange={handleCheckboxChange}
+                canvasVariants={canvasVariants}
+                onCanvasVariantChange={handleCanvasVariantChange}
             />
             <SectionTokens
                 baseCls={baseCls}
@@ -667,12 +718,6 @@ const StoryDesignTokenGen = () => {
                     isDarkMode={fieldValues.isDarkMode}
                     semanticTokens={semanticTokens}
                     tokensData={linkTokens}
-                    dispatch={dispatch}
-                    opsProps={{
-                        label: 'Link Source Color Token',
-                        sourceTokenOps: tokenDropdownListData,
-                        value: fieldValues.linkSourceColorToken,
-                    }}
                 />
             </SectionTokens>
             <SectionTokens

@@ -14,6 +14,12 @@
 // applied in CSS.
 // ================================================================
 // Spacing
+// TODO: The names aren't consistent. Most use NNx (01x, 03x), which is the
+// pattern to keep: the x is part of the value ("2x the scale"), and hyphens
+// separate name segments. Rename 02-x to 02x, 06-x to 06x, 12-x to 12x and
+// none-x to 00x (halfx and quarterx already fit). Renaming is a breaking
+// change, so the fix needs an audit of every package and Storybook for the
+// old names first.
 $bankai-core-spacing-01x: scales.$bankai-core-system-scale;
 $bankai-core-spacing-02-x: math.round(scales.$bankai-core-system-scale * 2);
 $bankai-core-spacing-03x: math.round(scales.$bankai-core-system-scale * 3);

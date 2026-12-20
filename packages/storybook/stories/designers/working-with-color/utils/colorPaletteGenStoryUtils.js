@@ -25,11 +25,14 @@ const {
     SEMANTIC_COLOR_ACCENT_TERTIARY,
     SEMANTIC_COLOR_AFFIRMATIVE,
     SEMANTIC_COLOR_BRAND,
+    SEMANTIC_COLOR_CANVAS_ALT_SEED,
     SEMANTIC_COLOR_CANVAS_BRAND,
+    SEMANTIC_COLOR_CANVAS_SEED,
     SEMANTIC_COLOR_CAUTIONARY,
     SEMANTIC_COLOR_DESTRUCTIVE,
     SEMANTIC_COLOR_ERROR,
     SEMANTIC_COLOR_INFO,
+    SEMANTIC_COLOR_LINK,
     SEMANTIC_COLOR_PRIMARY,
     SEMANTIC_COLOR_SECONDARY,
 } = SEMANTIC_COLOR_TOKEN_NAMES;
@@ -71,13 +74,18 @@ export const initialPaletteState = {
     [SEMANTIC_COLOR_AFFIRMATIVE]: undefined,
     [SEMANTIC_COLOR_BRAND]: undefined,
     [SEMANTIC_COLOR_CANVAS_BRAND]: undefined,
+    [SEMANTIC_COLOR_CANVAS_SEED]: undefined,
+    [SEMANTIC_COLOR_CANVAS_ALT_SEED]: undefined,
     [SEMANTIC_COLOR_CAUTIONARY]: undefined,
     [SEMANTIC_COLOR_DESTRUCTIVE]: undefined,
     [SEMANTIC_COLOR_ERROR]: undefined,
     [SEMANTIC_COLOR_INFO]: undefined,
+    [SEMANTIC_COLOR_LINK]: undefined,
     [SEMANTIC_COLOR_PRIMARY]: undefined,
     [SEMANTIC_COLOR_SECONDARY]: undefined,
+    isCanvasesSameAsNeutral: true,
     isDestructiveSameAsError: true,
+    isLinkSameAsPrimary: true,
     isPrimarySameAsBrand: true,
 };
 
@@ -122,8 +130,11 @@ export const getShouldShowNumberOfColors = (harmony) =>
  */
 export const PALETTE_SEED_KEYS = [
     CORE_COLOR_NEUTRAL_SEED,
+    SEMANTIC_COLOR_CANVAS_SEED,
+    SEMANTIC_COLOR_CANVAS_ALT_SEED,
     SEMANTIC_COLOR_BRAND,
     SEMANTIC_COLOR_PRIMARY,
+    SEMANTIC_COLOR_LINK,
     SEMANTIC_COLOR_SECONDARY,
     SEMANTIC_COLOR_ACCENT_PRIMARY,
     SEMANTIC_COLOR_ACCENT_SECONDARY,
@@ -159,8 +170,8 @@ export const getNeutralSeedOptions = (colors = []) => [
 /**
  * Fills the seeds whose mapping is clear-cut, leaving any already mapped
  * alone: Brand is the base color, the neutral and status seeds are the
- * suggestions for it, and Primary and Destructive follow Brand and Error
- * when their "same as" options are on. Secondary, accents and canvas brand
+ * suggestions for it, and Primary, Link, Destructive and both canvases follow
+ * Brand, Primary, Error and Neutral when their "same as" options are on. Secondary, accents and canvas brand
  * stay manual: which harmony color fits those is a design choice.
  * @param {Object} params
  * @param {Object} params.paletteChoices - Palette Choices state, keyed by seed
@@ -175,7 +186,12 @@ export const getAutoMappedSeeds = ({
     neutralSeed,
     statusColors = {},
 }) => {
-    const { isPrimarySameAsBrand, isDestructiveSameAsError } = paletteChoices;
+    const {
+        isPrimarySameAsBrand,
+        isLinkSameAsPrimary,
+        isDestructiveSameAsError,
+        isCanvasesSameAsNeutral,
+    } = paletteChoices;
     const suggestions = {
         [SEMANTIC_COLOR_BRAND]: baseColor,
         [CORE_COLOR_NEUTRAL_SEED]: neutralSeed,
@@ -196,11 +212,33 @@ export const getAutoMappedSeeds = ({
         updates[SEMANTIC_COLOR_PRIMARY] = brand;
     }
 
+    const primary =
+        updates[SEMANTIC_COLOR_PRIMARY] ??
+        paletteChoices[SEMANTIC_COLOR_PRIMARY];
+
+    if (isLinkSameAsPrimary && !paletteChoices[SEMANTIC_COLOR_LINK]) {
+        updates[SEMANTIC_COLOR_LINK] = primary;
+    }
+
     if (
         isDestructiveSameAsError &&
         !paletteChoices[SEMANTIC_COLOR_DESTRUCTIVE]
     ) {
         updates[SEMANTIC_COLOR_DESTRUCTIVE] = error;
+    }
+
+    const neutral =
+        updates[CORE_COLOR_NEUTRAL_SEED] ??
+        paletteChoices[CORE_COLOR_NEUTRAL_SEED];
+
+    if (isCanvasesSameAsNeutral) {
+        [SEMANTIC_COLOR_CANVAS_SEED, SEMANTIC_COLOR_CANVAS_ALT_SEED].forEach(
+            (token) => {
+                if (!paletteChoices[token]) {
+                    updates[token] = neutral;
+                }
+            },
+        );
     }
 
     return updates;

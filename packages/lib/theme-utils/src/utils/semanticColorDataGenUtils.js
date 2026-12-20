@@ -33,6 +33,7 @@ const {
     SEMANTIC_COLOR_DESTRUCTIVE,
     SEMANTIC_COLOR_ERROR,
     SEMANTIC_COLOR_INFO,
+    SEMANTIC_COLOR_LINK,
     SEMANTIC_COLOR_PRIMARY,
     SEMANTIC_COLOR_SECONDARY,
 } = SEMANTIC_COLOR_TOKEN_NAMES;
@@ -179,6 +180,50 @@ const getSemanticDecorativeColors = (
     };
 };
 
+/**
+ * Generates a semantic color's variants, evaluates them against both
+ * canvases and picks the recommended color.
+ * @param {Object} params
+ * @param {string} params.hex - Seed color
+ * @param {string} params.colorToken - Token id, e.g. semantic.color.primary
+ * @param {Array<Object>} params.canvasBackgrounds - Canvas and canvas-alt color metadata
+ * @param {boolean} [params.shouldEvalForText] - Recommended color must be readable as text (4.5:1)
+ * @param {boolean} [params.shouldAutoCorrectColors]
+ * @param {number} [params.variantsStep]
+ * @returns {Object} - Finalized color metadata
+ */
+export const genEvaluatedSemanticColor = ({
+    hex,
+    colorToken,
+    canvasBackgrounds,
+    shouldEvalForText,
+    shouldAutoCorrectColors,
+    variantsStep,
+}) => {
+    const tokenMetadata = genColorAndVariantsWithMetadata({
+        hex,
+        tokenId: colorToken,
+        step: variantsStep,
+    });
+    // Each color is judged against whichever canvas it has less contrast with
+    const { evals } = getControlVsOptionsA11yEvals(canvasBackgrounds, [
+        tokenMetadata.baseColor,
+        ...tokenMetadata.variants,
+    ]);
+    const { [`${colorToken}.base`]: baseEval, ...variantEvals } = evals;
+    tokenMetadata.baseColor.evalsAgainstBGColor = baseEval;
+    tokenMetadata.variants = tokenMetadata.variants.map((variant) => ({
+        ...variant,
+        evalsAgainstBGColor: variantEvals[variant.tokenId],
+    }));
+
+    return finalizeColorMetadata(
+        genEvaluatedColorMetadata(tokenMetadata, canvasBackgrounds),
+        shouldEvalForText,
+        shouldAutoCorrectColors,
+    );
+};
+
 export const genSemanticColorsMetadata = ({
     presets = {},
     config = {},
@@ -191,9 +236,11 @@ export const genSemanticColorsMetadata = ({
     } = config;
     const canvasToken = massageConstToDotNotation(SEMANTIC_COLOR_CANVAS);
     const canvasAltToken = massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_ALT);
+    const linkToken = massageConstToDotNotation(SEMANTIC_COLOR_LINK);
     const {
         [canvasToken]: canvasHex,
         [canvasAltToken]: canvasAltHex,
+        [linkToken]: linkHex,
         ...presetsRest
     } = sanitizeDataForSemanticColorOnly(presets);
     const canvasColorMetadata = {
@@ -238,31 +285,14 @@ export const genSemanticColorsMetadata = ({
 
     for (let index = 0; index < semanticColorTokens.length; index += 1) {
         const colorToken = semanticColorTokens[index];
-        // Generate the variants for the color and all color metadata
-        const tokenMetadata = genColorAndVariantsWithMetadata({
+        const finalizedMetadata = genEvaluatedSemanticColor({
             hex: presetsRest[colorToken],
-            tokenId: colorToken,
-            step: variantsStep,
-        });
-        // Evaluate tokenMetadata against both canvases; each color is judged
-        // against whichever one it has less contrast with
-        const { evals } = getControlVsOptionsA11yEvals(canvasBackgrounds, [
-            tokenMetadata.baseColor,
-            ...tokenMetadata.variants,
-        ]);
-        // Separate base eval from variant evals
-        const { [`${colorToken}.base`]: baseEval, ...variantEvals } = evals;
-        tokenMetadata.baseColor.evalsAgainstBGColor = baseEval;
-        tokenMetadata.variants = tokenMetadata.variants.map((variant) => ({
-            ...variant,
-            evalsAgainstBGColor: variantEvals[variant.tokenId],
-        }));
-        // Determine the recommended color based on config settings
-        const finalizedMetadata = finalizeColorMetadata(
-            genEvaluatedColorMetadata(tokenMetadata, canvasBackgrounds),
-            evaluateForTextCompliance[colorToken],
+            colorToken,
+            canvasBackgrounds,
+            shouldEvalForText: evaluateForTextCompliance[colorToken],
             shouldAutoCorrectColors,
-        );
+            variantsStep,
+        });
 
         semanticColors[colorToken] = finalizedMetadata;
         semanticTokens[colorToken] = finalizedMetadata.recommendedColor.hex;
@@ -290,6 +320,17 @@ export const genSemanticColorsMetadata = ({
         semanticColors[colorTextToken] = textColor;
         semanticTokens[colorTextToken] = textColor.hex;
     }
+
+    // Link is a seed only: its metadata feeds the link tokens, so it gets no
+    // semantic token of its own and no decorative family
+    semanticColors[linkToken] = genEvaluatedSemanticColor({
+        hex: linkHex,
+        colorToken: linkToken,
+        canvasBackgrounds,
+        shouldEvalForText: evaluateForTextCompliance[linkToken],
+        shouldAutoCorrectColors,
+        variantsStep,
+    });
 
     return {
         semanticColorsMetadata: semanticColors,

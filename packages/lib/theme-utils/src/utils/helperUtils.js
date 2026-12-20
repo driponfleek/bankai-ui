@@ -3,6 +3,10 @@ import {
     getIsA11yForUI,
     convertColorToRGBA,
 } from '@driponfleek/bankai-lib-color-utils';
+import {
+    CANVAS_LIGHTNESS_BANDS,
+    CANVAS_LIGHTNESS_LIMITS,
+} from '../const/tokens/semantic/semanticColorsConst';
 
 const HOVER_MIN_LIGHTNESS_DIFFERENCE = 10;
 
@@ -203,5 +207,34 @@ export const finalizeColorMetadata = (
             ...recommendedColor,
             tokenId: recommendedColorTokenId,
         },
+    };
+};
+
+/**
+ * Keeps a lightness inside a range.
+ * @param {number} lightness
+ * @param {{min: number, max: number}} range
+ * @returns {number}
+ */
+export const clampLightness = (lightness, { min, max }) =>
+    Math.min(max, Math.max(min, lightness));
+
+/**
+ * The canvas lightness band for a mode: the band asked for (a style
+ * family's), or the default band, kept inside the mode's limits so no
+ * setting can reach a canvas lightness the contrast checks weren't verified
+ * for.
+ * @param {boolean} isDarkMode
+ * @param {{min: number, max: number}} [band]
+ * @returns {{min: number, max: number}}
+ */
+export const getCanvasLightnessBand = (isDarkMode, band) => {
+    const mode = isDarkMode ? 'dark' : 'light';
+    const limits = CANVAS_LIGHTNESS_LIMITS[mode];
+    const requestedBand = band ?? CANVAS_LIGHTNESS_BANDS.default[mode];
+
+    return {
+        min: clampLightness(requestedBand.min, limits),
+        max: clampLightness(requestedBand.max, limits),
     };
 };

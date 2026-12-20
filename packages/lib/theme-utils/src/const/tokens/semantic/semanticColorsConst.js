@@ -72,6 +72,12 @@ export const SEMANTIC_COLOR_TOKEN_NAMES = {
     // CANVAS and CANVAS ALT
     SEMANTIC_COLOR_CANVAS: 'SEMANTIC_COLOR_CANVAS',
     SEMANTIC_COLOR_CANVAS_ALT: 'SEMANTIC_COLOR_CANVAS_ALT',
+    // A seed only: a tint (hue and chroma) the engine places at a lightness
+    // per mode to make canvas and canvas-alt
+    SEMANTIC_COLOR_CANVAS_SEED: 'SEMANTIC_COLOR_CANVAS_SEED',
+    // A seed only, like the Canvas seed; defaults to the Canvas seed so both
+    // canvases share a tint unless canvas-alt is given its own
+    SEMANTIC_COLOR_CANVAS_ALT_SEED: 'SEMANTIC_COLOR_CANVAS_ALT_SEED',
     // CANVAS BRAND
     SEMANTIC_COLOR_CANVAS_BRAND: 'SEMANTIC_COLOR_CANVAS_BRAND',
     SEMANTIC_COLOR_CANVAS_BRAND_TEXT: 'SEMANTIC_COLOR_CANVAS_BRAND_TEXT',
@@ -124,6 +130,10 @@ export const SEMANTIC_COLOR_TOKEN_NAMES = {
         'SEMANTIC_COLOR_INFO_DECORATIVE_ACCENT',
     SEMANTIC_COLOR_INFO_DECORATIVE_ACCENT_TEXT:
         'SEMANTIC_COLOR_INFO_TEXT_DECORATIVE_ACCENT',
+    // LINK
+    // A seed only: it produces the link's own color (link tokens), not a
+    // semantic color family
+    SEMANTIC_COLOR_LINK: 'SEMANTIC_COLOR_LINK',
     // PRIMARY
     SEMANTIC_COLOR_PRIMARY: 'SEMANTIC_COLOR_PRIMARY',
     SEMANTIC_COLOR_PRIMARY_TEXT: 'SEMANTIC_COLOR_PRIMARY_TEXT',
@@ -169,6 +179,11 @@ export const SEMANTIC_COLOR_TOKEN_DEFAULTS = {
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_BRAND]: PRIMARY_COLOR,
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_PRIMARY]: PRIMARY_COLOR,
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_SECONDARY]: '#9eadbd',
+    [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_LINK]: PRIMARY_COLOR,
+    [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_CANVAS_SEED]:
+        CORE_COLOR_NEUTRAL_SEED_DEFAULT,
+    [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_CANVAS_ALT_SEED]:
+        CORE_COLOR_NEUTRAL_SEED_DEFAULT,
     // ACCENTS
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_ACCENT_PRIMARY]:
         ACCENT_COLOR_PRIMARY,
@@ -201,6 +216,51 @@ export const SEMANTIC_COLOR_TOKEN_DEFAULTS = {
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_DECORATIVE_BORDER]:
         CORE_COLOR_NEUTRAL_76,
     [SEMANTIC_COLOR_TOKEN_NAMES.SEMANTIC_COLOR_HOVER_BG]: CORE_COLOR_NEUTRAL_76,
+};
+
+/**
+ * Lightness (OkLr) of canvas and canvas-alt when no lightness is chosen.
+ * These match the neutral canvases used before the Canvas seed existed.
+ * @type {Object<string, {canvas: number, canvasAlt: number}>}
+ */
+export const CANVAS_LIGHTNESS_DEFAULTS = {
+    light: { canvas: 100, canvasAlt: 94 },
+    dark: { canvas: 10, canvasAlt: 14 },
+};
+
+/**
+ * The widest lightness range a canvas can take in each mode. Every
+ * contrast check passes inside it (canvas sweep, 12/19), but outside the
+ * narrow zone where links can stay un-underlined, links must be underlined
+ * by default. No style family can go past these limits.
+ * @type {Object<string, {min: number, max: number}>}
+ */
+export const CANVAS_LIGHTNESS_LIMITS = {
+    light: { min: 60, max: 100 },
+    dark: { min: 0, max: 40 },
+};
+
+/**
+ * The lightness range each style family allows its canvas, per mode. Most
+ * families use the default band; families that need a certain surface
+ * narrow it (neumorphism needs a mid-tone canvas so its highlights and
+ * shadows both show). A family with no band for a mode doesn't support that
+ * mode (cyberpunk is dark only). Neumorphism's numbers are estimates until
+ * they're checked visually.
+ * @type {Object<string, Object<string, {min: number, max: number}>>}
+ */
+export const CANVAS_LIGHTNESS_BANDS = {
+    default: {
+        light: { min: 80, max: 100 },
+        dark: { min: 0, max: 25 },
+    },
+    neumorphism: {
+        light: { min: 80, max: 90 },
+        dark: { min: 25, max: 40 },
+    },
+    cyberpunk: {
+        dark: { min: 0, max: 25 },
+    },
 };
 
 /**
