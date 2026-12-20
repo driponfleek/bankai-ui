@@ -1,1 +1,0 @@
-import{j as e}from"./iframe-CqX3WQw-.js";import{g as r,c,b as m}from"./shared-B3xJL30s.js";const n=s=>{const{contextCls:a,className:o,...t}=s;return e.jsx(r,{...t,className:c(`${m}-copy`,o,a)})};export{n as B};
