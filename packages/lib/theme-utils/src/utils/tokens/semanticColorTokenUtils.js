@@ -1,18 +1,19 @@
-import { genEvaluatedColorMetadata } from '@driponfleek/bankai-lib-color-utils';
+import {
+    genColorScale,
+    genEvaluatedColorMetadata,
+} from '@driponfleek/bankai-lib-color-utils';
 import { genFocusTokens } from './focusTokenUtils';
 import { genCoreNeutralColors } from '../dataGenUtils';
 import { massageConstToDotNotation } from '../dataMassageUtils';
-import { SEMANTIC_COLOR_TOKEN_NAMES } from '../../const/tokens/semantic/semanticColorsConst';
+import { clampLightness, getCanvasLightnessBand } from '../helperUtils';
+import {
+    CANVAS_LIGHTNESS_DEFAULTS,
+    SEMANTIC_COLOR_TOKEN_NAMES,
+} from '../../const/tokens/semantic/semanticColorsConst';
 import { CORE_NEUTRAL_COLOR_TOKEN_NAMES } from '../../const/tokens/core/coreColorsConst';
 
-const {
-    CORE_COLOR_NEUTRAL_10,
-    CORE_COLOR_NEUTRAL_14,
-    CORE_COLOR_NEUTRAL_20,
-    CORE_COLOR_NEUTRAL_76,
-    CORE_COLOR_NEUTRAL_94,
-    CORE_COLOR_NEUTRAL_100,
-} = CORE_NEUTRAL_COLOR_TOKEN_NAMES;
+const { CORE_COLOR_NEUTRAL_20, CORE_COLOR_NEUTRAL_76 } =
+    CORE_NEUTRAL_COLOR_TOKEN_NAMES;
 const {
     SEMANTIC_COLOR_CANVAS,
     SEMANTIC_COLOR_CANVAS_ALT,
@@ -97,34 +98,55 @@ export const genSemanticTextBorderHoverColorTokens = (params) => {
 };
 
 /**
- * Canvas and canvas-alt tokens. By default they come from the neutral scale
- * (light: 100 and 94, dark: 10 and 14); `config.canvasColors` replaces
- * either one, for the mode being generated.
+ * Canvas and canvas-alt tokens. Each comes from its seed, a tint whose hue
+ * and chroma are kept (canvas-alt falls back to the Canvas seed, and both
+ * fall back to the neutral seed), placed at a lightness for the mode being
+ * generated (by default light 100 and 94, dark 10 and 14, the neutral
+ * canvases used before the Canvas seed existed). Chosen lightnesses are kept
+ * inside the band, and the band inside the mode's limits, so no setting can
+ * push a canvas outside the range every contrast check was verified for.
+ * `config.canvasColors` replaces either canvas with an exact hex.
  * @param {Object} params
- * @param {string} params.coreColorNeutralSeed - Neutral seed (hex)
+ * @param {string} params.coreColorNeutralSeed - Neutral seed (hex), used when there's no Canvas seed
+ * @param {string} [params.canvasSeed] - Canvas seed (hex); only its hue and chroma are used
+ * @param {string} [params.canvasAltSeed] - Canvas-alt seed (hex); defaults to the Canvas seed
  * @param {Object} [params.config]
  * @param {boolean} [params.config.isDarkMode]
- * @param {{canvas?: string, canvasAlt?: string}} [params.config.canvasColors] - Hex colors to use instead of the neutral defaults
+ * @param {{canvas?: number, canvasAlt?: number}} [params.config.canvasLightness] - OkLr lightness for this mode
+ * @param {{min: number, max: number}} [params.config.canvasLightnessBand] - Allowed lightness for this mode, e.g. a style family's band from CANVAS_LIGHTNESS_BANDS; defaults to the default band
+ * @param {{canvas?: string, canvasAlt?: string}} [params.config.canvasColors] - Exact hex colors, used instead of the seed
  * @returns {Object<string, string>}
  */
 export const genSemanticCanvasColorsTokens = ({
-    coreColorNeutralSeed: NEUTRAL_SEED,
+    coreColorNeutralSeed,
+    canvasSeed,
+    canvasAltSeed,
     config,
 }) => {
-    const { isDarkMode = false, canvasColors = {} } = config ?? {};
-    const NEUTRAL_COLORS = genCoreNeutralColors(NEUTRAL_SEED, 1);
-    const defaultCanvas = isDarkMode
-        ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_10)]
-        : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_100)];
-    const defaultCanvasAlt = isDarkMode
-        ? NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_14)]
-        : NEUTRAL_COLORS[massageConstToDotNotation(CORE_COLOR_NEUTRAL_94)];
+    const {
+        isDarkMode = false,
+        canvasColors = {},
+        canvasLightness = {},
+        canvasLightnessBand,
+    } = config ?? {};
+    const mode = isDarkMode ? 'dark' : 'light';
+    const band = getCanvasLightnessBand(isDarkMode, canvasLightnessBand);
+    const lightness = {
+        ...CANVAS_LIGHTNESS_DEFAULTS[mode],
+        ...canvasLightness,
+    };
+    const canvasScale = genColorScale(canvasSeed ?? coreColorNeutralSeed);
+    const canvasAltScale = genColorScale(
+        canvasAltSeed ?? canvasSeed ?? coreColorNeutralSeed,
+    );
 
     return {
         [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS)]:
-            canvasColors.canvas ?? defaultCanvas,
+            canvasColors.canvas ??
+            canvasScale(clampLightness(lightness.canvas, band)),
         [massageConstToDotNotation(SEMANTIC_COLOR_CANVAS_ALT)]:
-            canvasColors.canvasAlt ?? defaultCanvasAlt,
+            canvasColors.canvasAlt ??
+            canvasAltScale(clampLightness(lightness.canvasAlt, band)),
     };
 };
 

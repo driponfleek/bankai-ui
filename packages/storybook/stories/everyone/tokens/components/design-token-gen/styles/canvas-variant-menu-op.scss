@@ -1,0 +1,35 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils'
+    as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss'
+    as *;
+
+.bankai-sb-canvas-variant-menu-op {
+    @include bankai-flex-row;
+    align-items: center;
+    gap: bankai-to-rem($bankai-core-spacing-02-x);
+
+    &__swatch {
+        width: 24px;
+        height: 24px;
+        border-radius: 100%;
+        display: block;
+        flex-shrink: 0;
+        // A swatch of the canvas itself can match the menu behind it, so the
+        // outline keeps its edge visible
+        box-shadow: inset 0 0 0 1px currentColor;
+    }
+
+    // The note sits under the hex so it doesn't get squeezed in a narrow card
+    &__text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__note {
+        font-size: 0.875em;
+    }
+}

@@ -1,10 +1,13 @@
+import { convertColorToLCH } from '@driponfleek/bankai-lib-color-utils';
 import { wcagContrast } from 'culori';
 import {
     genDesignTokens,
     getEvaluateForTextComplianceDefaults,
 } from '../../index';
 import {
+    CANVAS_TEST_SEED,
     CUSTOM_CANVASES,
+    LINK_TEST_SEEDS,
     NEUTRAL_SEEDS,
     getIsHex,
 } from '../mock-data/colorTestMockData';
@@ -18,14 +21,20 @@ const NON_TEXT_CONTRAST = 3;
  * @param {string} neutralSeed
  * @param {boolean} isDarkMode
  * @param {Object} [config] - Extra genDesignTokens config
+ * @param {Object<string, string>} [presets] - Extra seeds, keyed by token name
  * @returns {Object<string, string|number>}
  */
-const genTokensQuietly = (neutralSeed, isDarkMode, config = {}) => {
+const genTokensQuietly = (
+    neutralSeed,
+    isDarkMode,
+    config = {},
+    presets = {},
+) => {
     const spies = ['log', 'group', 'groupCollapsed', 'groupEnd'].map((method) =>
         jest.spyOn(console, method).mockImplementation(() => {}),
     );
     const tokens = genDesignTokens(
-        { 'core.color.neutral.seed': neutralSeed },
+        { 'core.color.neutral.seed': neutralSeed, ...presets },
         { isDarkMode, ...config },
     );
 
@@ -309,5 +318,198 @@ describe('genDesignTokens contrast', () => {
         expect(tokens['semantic.color.canvas.alt']).toBe(
             canvasColors.canvasAlt,
         );
+    });
+    it.each([
+        ['light', false],
+        ['dark', true],
+    ])(
+        'should theme links from the Link seed, separately from Primary (%s)',
+        (mode, isDarkMode) => {
+            const defaults = genTokensQuietly(NEUTRAL_SEEDS[0], isDarkMode);
+            const tokens = genTokensQuietly(
+                NEUTRAL_SEEDS[0],
+                isDarkMode,
+                {},
+                { 'semantic.color.link': LINK_TEST_SEEDS.link },
+            );
+            const link = tokens['link.text.color'];
+            const isUnderlined = tokens['link.text.decoration'] === 'underline';
+
+            expect(link).not.toBe(defaults['link.text.color']);
+            expect(tokens['semantic.color.primary']).toBe(
+                defaults['semantic.color.primary'],
+            );
+            getCanvases(tokens).forEach((canvas) => {
+                expect(wcagContrast(link, canvas)).toBeGreaterThanOrEqual(
+                    TEXT_CONTRAST,
+                );
+            });
+            expect(
+                isUnderlined ||
+                    wcagContrast(link, tokens['semantic.color.text']) >=
+                        NON_TEXT_CONTRAST,
+            ).toBe(true);
+        },
+    );
+    it.each([
+        ['light', false],
+        ['dark', true],
+    ])(
+        'should use the Primary seed for links when there is no Link seed (%s)',
+        (mode, isDarkMode) => {
+            const withoutLink = genTokensQuietly(
+                NEUTRAL_SEEDS[0],
+                isDarkMode,
+                {},
+                { 'semantic.color.primary': LINK_TEST_SEEDS.primary },
+            );
+            const withLinkSameAsPrimary = genTokensQuietly(
+                NEUTRAL_SEEDS[0],
+                isDarkMode,
+                {},
+                {
+                    'semantic.color.primary': LINK_TEST_SEEDS.primary,
+                    'semantic.color.link': LINK_TEST_SEEDS.primary,
+                },
+            );
+
+            expect(withoutLink['link.text.color']).toBe(
+                withLinkSameAsPrimary['link.text.color'],
+            );
+        },
+    );
+    it('should not generate semantic tokens for the Link seed', () => {
+        const tokens = genTokensQuietly(NEUTRAL_SEEDS[0], false);
+        const linkSemanticTokens = Object.keys(tokens).filter((token) =>
+            token.startsWith('semantic.color.link'),
+        );
+
+        expect(linkSemanticTokens).toEqual([]);
+    });
+    it.each([
+        ['light', false, { canvas: 96, canvasAlt: 90 }],
+        ['dark', true, { canvas: 12, canvasAlt: 18 }],
+    ])(
+        'should place the Canvas seed at the chosen lightness, keeping its hue (%s)',
+        (mode, isDarkMode, canvasLightness) => {
+            const tokens = genTokensQuietly(
+                NEUTRAL_SEEDS[0],
+                isDarkMode,
+                { canvasLightness },
+                { 'semantic.color.canvas.seed': CANVAS_TEST_SEED },
+            );
+            const seedHue = convertColorToLCH(CANVAS_TEST_SEED).h;
+            const canvas = convertColorToLCH(tokens['semantic.color.canvas']);
+            const canvasAlt = convertColorToLCH(
+                tokens['semantic.color.canvas.alt'],
+            );
+
+            expect(Math.round(canvas.l)).toBe(canvasLightness.canvas);
+            expect(Math.round(canvasAlt.l)).toBe(canvasLightness.canvasAlt);
+            expect(Math.abs(canvasAlt.h - seedHue)).toBeLessThan(5);
+        },
+    );
+    it.each([
+        ['light', false, { canvas: 50, canvasAlt: 50 }, undefined, 80],
+        [
+            'light',
+            false,
+            { canvas: 100, canvasAlt: 100 },
+            { min: 80, max: 90 },
+            90,
+        ],
+        [
+            'light',
+            false,
+            { canvas: 40, canvasAlt: 40 },
+            { min: 20, max: 100 },
+            60,
+        ],
+        ['dark', true, { canvas: 60, canvasAlt: 60 }, undefined, 25],
+    ])(
+        'should keep canvases inside the band and the mode limits (%s, %j, band %j)',
+        (mode, isDarkMode, canvasLightness, canvasLightnessBand, expected) => {
+            const tokens = genTokensQuietly(NEUTRAL_SEEDS[0], isDarkMode, {
+                canvasLightness,
+                canvasLightnessBand,
+            });
+
+            expect(
+                Math.round(
+                    convertColorToLCH(tokens['semantic.color.canvas']).l,
+                ),
+            ).toBe(expected);
+        },
+    );
+    it.each([
+        ['light', false],
+        ['dark', true],
+    ])(
+        'should make canvases from the neutral seed when there is no Canvas seed (%s)',
+        (mode, isDarkMode) => {
+            const withoutSeed = genTokensQuietly(NEUTRAL_SEEDS[1], isDarkMode);
+            const withNeutralAsSeed = genTokensQuietly(
+                NEUTRAL_SEEDS[1],
+                isDarkMode,
+                {},
+                { 'semantic.color.canvas.seed': NEUTRAL_SEEDS[1] },
+            );
+
+            expect(withoutSeed['semantic.color.canvas']).toBe(
+                withNeutralAsSeed['semantic.color.canvas'],
+            );
+            expect(withoutSeed['semantic.color.canvas.alt']).toBe(
+                withNeutralAsSeed['semantic.color.canvas.alt'],
+            );
+        },
+    );
+    it('should make canvas-alt from its own seed, separately from canvas', () => {
+        const canvasLightness = { canvas: 96, canvasAlt: 90 };
+        const tokens = genTokensQuietly(
+            NEUTRAL_SEEDS[0],
+            false,
+            { canvasLightness },
+            { 'semantic.color.canvas.alt.seed': CANVAS_TEST_SEED },
+        );
+        const neutralOnly = genTokensQuietly(NEUTRAL_SEEDS[0], false, {
+            canvasLightness,
+        });
+        const seedHue = convertColorToLCH(CANVAS_TEST_SEED).h;
+        const canvasAlt = convertColorToLCH(
+            tokens['semantic.color.canvas.alt'],
+        );
+
+        expect(tokens['semantic.color.canvas']).toBe(
+            neutralOnly['semantic.color.canvas'],
+        );
+        expect(Math.round(canvasAlt.l)).toBe(canvasLightness.canvasAlt);
+        expect(Math.abs(canvasAlt.h - seedHue)).toBeLessThan(5);
+    });
+    it('should use exact canvas colors over the Canvas seed', () => {
+        const canvasColors = CUSTOM_CANVASES.light;
+        const tokens = genTokensQuietly(
+            NEUTRAL_SEEDS[0],
+            false,
+            { canvasColors },
+            { 'semantic.color.canvas.seed': CANVAS_TEST_SEED },
+        );
+
+        expect(tokens['semantic.color.canvas']).toBe(canvasColors.canvas);
+        expect(tokens['semantic.color.canvas.alt']).toBe(
+            canvasColors.canvasAlt,
+        );
+    });
+    it('should not generate semantic tokens for the Canvas seed', () => {
+        const tokens = genTokensQuietly(
+            NEUTRAL_SEEDS[0],
+            false,
+            {},
+            { 'semantic.color.canvas.seed': CANVAS_TEST_SEED },
+        );
+        const canvasSeedTokens = Object.keys(tokens).filter((token) =>
+            token.startsWith('semantic.color.canvas.seed'),
+        );
+
+        expect(canvasSeedTokens).toEqual([]);
     });
 });

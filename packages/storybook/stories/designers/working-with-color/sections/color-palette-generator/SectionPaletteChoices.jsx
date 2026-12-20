@@ -33,11 +33,14 @@ const {
     SEMANTIC_COLOR_ACCENT_TERTIARY,
     SEMANTIC_COLOR_AFFIRMATIVE,
     SEMANTIC_COLOR_BRAND,
+    SEMANTIC_COLOR_CANVAS_ALT_SEED,
     SEMANTIC_COLOR_CANVAS_BRAND,
+    SEMANTIC_COLOR_CANVAS_SEED,
     SEMANTIC_COLOR_CAUTIONARY,
     SEMANTIC_COLOR_DESTRUCTIVE,
     SEMANTIC_COLOR_ERROR,
     SEMANTIC_COLOR_INFO,
+    SEMANTIC_COLOR_LINK,
     SEMANTIC_COLOR_PRIMARY,
     SEMANTIC_COLOR_SECONDARY,
 } = SEMANTIC_COLOR_TOKEN_NAMES;
@@ -77,7 +80,12 @@ const SectionPaletteChoices = (props) => {
         onPaletteChoicesChange: dispatch = () => {},
     } = props;
     const baseCls = genSBBaseCls('color-palette-gen-choices');
-    const { isPrimarySameAsBrand, isDestructiveSameAsError } = fieldValues;
+    const {
+        isPrimarySameAsBrand,
+        isLinkSameAsPrimary,
+        isDestructiveSameAsError,
+        isCanvasesSameAsNeutral,
+    } = fieldValues;
 
     const handleIsPrimarySameAsBrandChange = () => {
         const newVal = !isPrimarySameAsBrand;
@@ -85,10 +93,40 @@ const SectionPaletteChoices = (props) => {
 
         if (newVal) {
             updates[SEMANTIC_COLOR_PRIMARY] = fieldValues[SEMANTIC_COLOR_BRAND];
+
+            if (isLinkSameAsPrimary) {
+                updates[SEMANTIC_COLOR_LINK] =
+                    fieldValues[SEMANTIC_COLOR_BRAND];
+            }
         }
 
         dispatch(updates);
     };
+
+    const handleIsLinkSameAsPrimaryChange = () => {
+        const newVal = !isLinkSameAsPrimary;
+        const updates = { isLinkSameAsPrimary: newVal };
+
+        if (newVal) {
+            updates[SEMANTIC_COLOR_LINK] = fieldValues[SEMANTIC_COLOR_PRIMARY];
+        }
+
+        dispatch(updates);
+    };
+
+    // const handleCanvasesSameAsNeutralChange = () => {
+    //     const newVal = !isCanvasesSameAsNeutral;
+    //     const updates = { isCanvasesSameAsNeutral: newVal };
+
+    //     if (newVal) {
+    //         updates[SEMANTIC_COLOR_CANVAS_SEED] =
+    //             fieldValues[CORE_COLOR_NEUTRAL_SEED];
+    //         updates[SEMANTIC_COLOR_CANVAS_ALT_SEED] =
+    //             fieldValues[CORE_COLOR_NEUTRAL_SEED];
+    //     }
+
+    //     dispatch(updates);
+    // };
 
     const handleDestructiveSameAsErrorChange = () => {
         const newVal = !isDestructiveSameAsError;
@@ -110,6 +148,20 @@ const SectionPaletteChoices = (props) => {
             updates[SEMANTIC_COLOR_PRIMARY] = value;
         }
 
+        // A link that follows Primary also follows Brand when Primary does
+        if (
+            isLinkSameAsPrimary &&
+            (token === SEMANTIC_COLOR_PRIMARY ||
+                updates[SEMANTIC_COLOR_PRIMARY] !== undefined)
+        ) {
+            updates[SEMANTIC_COLOR_LINK] = value;
+        }
+
+        if (token === CORE_COLOR_NEUTRAL_SEED && isCanvasesSameAsNeutral) {
+            updates[SEMANTIC_COLOR_CANVAS_SEED] = value;
+            updates[SEMANTIC_COLOR_CANVAS_ALT_SEED] = value;
+        }
+
         if (token === SEMANTIC_COLOR_ERROR && isDestructiveSameAsError) {
             updates[SEMANTIC_COLOR_DESTRUCTIVE] = value;
         }
@@ -124,19 +176,48 @@ const SectionPaletteChoices = (props) => {
                 <FormLayoutSection>
                     <DynamicFormRow>
                         <CheckboxInput
-                            labelProps={{ content: 'Primary Is Same As Brand' }}
+                            labelProps={{
+                                content: getLocale(
+                                    'stories.designers.workingWithColor.colorPaletteGenerator.choices.primaryUsesBrand',
+                                ),
+                            }}
                             isChecked={isPrimarySameAsBrand}
                             onChange={handleIsPrimarySameAsBrandChange}
                             variant={INLINE_RIGHT}
                         />
                         <CheckboxInput
                             labelProps={{
-                                content: 'Destructive Is Same As Error',
+                                content: getLocale(
+                                    'stories.designers.workingWithColor.colorPaletteGenerator.choices.linkUsesPrimary',
+                                ),
+                            }}
+                            isChecked={isLinkSameAsPrimary}
+                            onChange={handleIsLinkSameAsPrimaryChange}
+                            variant={INLINE_RIGHT}
+                        />
+                        <CheckboxInput
+                            labelProps={{
+                                content: getLocale(
+                                    'stories.designers.workingWithColor.colorPaletteGenerator.choices.destructiveUsesError',
+                                ),
                             }}
                             isChecked={isDestructiveSameAsError}
                             onChange={handleDestructiveSameAsErrorChange}
                             variant={INLINE_RIGHT}
                         />
+                        {/* Canvas customization is hidden until every component can be previewed, because component tokens still alias the canvas. The canvas seeds keep following Neutral. */}
+                        {/*
+                        <CheckboxInput
+                            labelProps={{
+                                content: getLocale(
+                                    'stories.designers.workingWithColor.colorPaletteGenerator.choices.canvasesUseNeutral',
+                                ),
+                            }}
+                            isChecked={isCanvasesSameAsNeutral}
+                            onChange={handleCanvasesSameAsNeutralChange}
+                            variant={INLINE_RIGHT}
+                        />
+                        */}
                     </DynamicFormRow>
                 </FormLayoutSection>
                 <FormLayoutSection>
@@ -157,6 +238,13 @@ const SectionPaletteChoices = (props) => {
                                 onChange={handleChange}
                                 color={fieldValues[SEMANTIC_COLOR_PRIMARY]}
                                 isDisabled={isPrimarySameAsBrand}
+                            />
+                            <ColorPaletteGenSwatch
+                                token={SEMANTIC_COLOR_LINK}
+                                options={colors}
+                                onChange={handleChange}
+                                color={fieldValues[SEMANTIC_COLOR_LINK]}
+                                isDisabled={isLinkSameAsPrimary}
                             />
                             <ColorPaletteGenSwatch
                                 token={SEMANTIC_COLOR_SECONDARY}
@@ -204,7 +292,7 @@ const SectionPaletteChoices = (props) => {
                     </Fieldset>
                 </FormLayoutSection>
                 <FormLayoutSection>
-                    <Fieldset legend="Neutral">
+                    <Fieldset legend="Neutral and Canvas">
                         <DynamicFormRow>
                             <ColorPaletteGenSwatch
                                 token={CORE_COLOR_NEUTRAL_SEED}
@@ -213,6 +301,30 @@ const SectionPaletteChoices = (props) => {
                                 onChange={handleChange}
                                 color={fieldValues[CORE_COLOR_NEUTRAL_SEED]}
                             />
+                            {/*
+                            <ColorPaletteGenSwatch
+                                token={SEMANTIC_COLOR_CANVAS_SEED}
+                                label={getLocale(
+                                    'stories.designers.workingWithColor.colorPaletteGenerator.choices.canvasSeed',
+                                )}
+                                options={neutralColors}
+                                onChange={handleChange}
+                                color={fieldValues[SEMANTIC_COLOR_CANVAS_SEED]}
+                                isDisabled={isCanvasesSameAsNeutral}
+                            />
+                            <ColorPaletteGenSwatch
+                                token={SEMANTIC_COLOR_CANVAS_ALT_SEED}
+                                label={getLocale(
+                                    'stories.designers.workingWithColor.colorPaletteGenerator.choices.canvasAltSeed',
+                                )}
+                                options={neutralColors}
+                                onChange={handleChange}
+                                color={
+                                    fieldValues[SEMANTIC_COLOR_CANVAS_ALT_SEED]
+                                }
+                                isDisabled={isCanvasesSameAsNeutral}
+                            />
+                            */}
                         </DynamicFormRow>
                     </Fieldset>
                 </FormLayoutSection>

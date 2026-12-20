@@ -2,6 +2,103 @@ import {
     genDesignTokens,
     massageConstToDotNotation,
 } from '@driponfleek/bankai-lib-theme-utils';
+import { getLocale } from '../../../../utils/localeUtils';
+import { FIELD_IDS } from '../const/designTokenGenConst';
+
+const LOCALE_PREFIX = 'stories.everyone.designTokens.designTokenGenerator';
+const {
+    CORE_COLOR_NEUTRAL_SEED,
+    SEMANTIC_COLOR_BRAND,
+    SEMANTIC_COLOR_CANVAS_ALT_SEED,
+    SEMANTIC_COLOR_CANVAS_SEED,
+    SEMANTIC_COLOR_DESTRUCTIVE,
+    SEMANTIC_COLOR_ERROR,
+    SEMANTIC_COLOR_LINK,
+    SEMANTIC_COLOR_PRIMARY,
+} = FIELD_IDS;
+
+/**
+ * Seeds that follow another seed while their "same as" checkbox is on:
+ * the checkbox's state key, the seed it follows, and the seeds that follow.
+ * @type {Array<{flag: string, source: string, targets: string[]}>}
+ */
+const SAME_AS_RULES = [
+    {
+        flag: 'isPrimarySameAsBrand',
+        source: SEMANTIC_COLOR_BRAND,
+        targets: [SEMANTIC_COLOR_PRIMARY],
+    },
+    {
+        flag: 'isLinkSameAsPrimary',
+        source: SEMANTIC_COLOR_PRIMARY,
+        targets: [SEMANTIC_COLOR_LINK],
+    },
+    {
+        flag: 'isDestructiveSameAsError',
+        source: SEMANTIC_COLOR_ERROR,
+        targets: [SEMANTIC_COLOR_DESTRUCTIVE],
+    },
+    {
+        flag: 'isCanvasesSameAsNeutral',
+        source: CORE_COLOR_NEUTRAL_SEED,
+        targets: [SEMANTIC_COLOR_CANVAS_SEED, SEMANTIC_COLOR_CANVAS_ALT_SEED],
+    },
+];
+
+/**
+ * Updates for a seed change, including every seed that follows it through
+ * "same as" (Link follows Brand when Primary does).
+ * @param {Object} fieldValues - Current form state
+ * @param {string} fieldId - The seed that changed
+ * @param {string} value - Its new color
+ * @returns {Object<string, string>}
+ */
+export const getSeedChangeUpdates = (fieldValues, fieldId, value) => {
+    const updates = { [fieldId]: value };
+    const changed = [fieldId];
+
+    while (changed.length) {
+        const source = changed.shift();
+
+        SAME_AS_RULES.forEach((rule) => {
+            if (rule.source === source && fieldValues[rule.flag]) {
+                rule.targets.forEach((target) => {
+                    updates[target] = value;
+                    changed.push(target);
+                });
+            }
+        });
+    }
+
+    return updates;
+};
+
+/**
+ * Updates for turning a checkbox on or off. Turning a "same as" checkbox on
+ * also copies its source seed into its followers, and on to anything
+ * following them.
+ * @param {Object} fieldValues - Current form state
+ * @param {string} flag - The checkbox's state key, e.g. isLinkSameAsPrimary or isDarkMode
+ * @returns {Object}
+ */
+export const getCheckboxUpdates = (fieldValues, flag) => {
+    const isOn = !fieldValues[flag];
+    const rule = SAME_AS_RULES.find((option) => option.flag === flag);
+
+    if (!isOn || !rule) {
+        return { [flag]: isOn };
+    }
+
+    const sourceValue = fieldValues[rule.source];
+
+    return rule.targets.reduce(
+        (updates, target) => ({
+            ...updates,
+            ...getSeedChangeUpdates(fieldValues, target, sourceValue),
+        }),
+        { [flag]: isOn },
+    );
+};
 
 const getColorOnlyTokens = (tokens = {}) => {
     const tokenKeys = Object.keys(tokens);
@@ -21,10 +118,85 @@ const getColorOnlyTokens = (tokens = {}) => {
     return colorTokens;
 };
 
+/**
+ * @param {boolean} isDarkMode
+ * @returns {string} - "light" or "dark"
+ */
+export const getMode = (isDarkMode) => (isDarkMode ? 'dark' : 'light');
+
+/**
+ * Dropdown options for the canvas or canvas-alt variant. Each option is
+ * shown as a swatch with its hex, and says so in text when pairing it with
+ * the other canvas's current variant would force underlined links.
+ * @param {Object} params
+ * @param {{canvasOptions: Array<Object>, canvasAltOptions: Array<Object>, pairs: Array<Object>}} params.canvasVariants - From genCanvasVariants
+ * @param {number} params.otherLightness - The other canvas's chosen lightness
+ * @param {boolean} [params.isCanvasAlt] - Options are for canvas-alt
+ * @param {boolean} [params.shouldShowNotes] - Note options that force underlined links; only true with auto-correct on, since only then does a choice force it
+ * @returns {Array<{id: number, hex: string, text: string, note?: string, isDisabled: boolean}>}
+ */
+export const getCanvasVariantOps = ({
+    canvasVariants = { canvasOptions: [], canvasAltOptions: [], pairs: [] },
+    otherLightness,
+    isCanvasAlt = false,
+    shouldShowNotes = true,
+}) => {
+    const { canvasOptions, canvasAltOptions, pairs } = canvasVariants;
+    const options = isCanvasAlt ? canvasAltOptions : canvasOptions;
+    const underlinedNote = getLocale(
+        `${LOCALE_PREFIX}.fields.canvasVariantUnderlined`,
+    );
+
+    return options.map(({ lightness, hex }) => {
+        const pair = pairs.find((option) =>
+            isCanvasAlt
+                ? option.canvas === otherLightness &&
+                  option.canvasAlt === lightness
+                : option.canvas === lightness &&
+                  option.canvasAlt === otherLightness,
+        );
+        const note =
+            shouldShowNotes && pair && !pair.canLinksBeUnunderlined
+                ? underlinedNote
+                : undefined;
+
+        return {
+            id: lightness,
+            hex,
+            note,
+            text: note ? `${hex}, ${note}` : hex,
+            // Canvas and canvas-alt can't be the same surface
+            isDisabled: !pair,
+        };
+    });
+};
+
+/**
+ * Whether links can stay un-underlined with the chosen canvas variants
+ * (assuming auto-correct is on).
+ * @param {{pairs: Array<Object>}} canvasVariants - From genCanvasVariants
+ * @param {{canvas: number, canvasAlt: number}} [lightness] - Chosen variants
+ * @returns {boolean}
+ */
+export const getCanLinksBeUnunderlined = (canvasVariants, lightness = {}) =>
+    !!canvasVariants?.pairs.find(
+        (pair) =>
+            pair.canvas === lightness.canvas &&
+            pair.canvasAlt === lightness.canvasAlt,
+    )?.canLinksBeUnunderlined;
+
 export const genTokens = (fieldValues = {}) => {
     const {
         isDarkMode,
         shouldAutoCorrectForA11y,
+        isCanvasesSameAsNeutral,
+        isPrimarySameAsBrand,
+        isLinkSameAsPrimary,
+        isDestructiveSameAsError,
+        shouldUnderlineLinks,
+        canvasLightness,
+        SEMANTIC_COLOR_CANVAS_SEED: canvasSeed,
+        SEMANTIC_COLOR_CANVAS_ALT_SEED: canvasAltSeed,
         avatarSourceColorToken,
         badgeAffirmativeSourceColorToken,
         badgeCautionarySourceColorToken,
@@ -46,7 +218,6 @@ export const genTokens = (fieldValues = {}) => {
         calloutCautionarySourceColorToken,
         calloutDangerSourceColorToken,
         calloutInfoSourceColorToken,
-        linkSourceColorToken,
         ...fieldVals
     } = fieldValues;
     const presets = {};
@@ -59,10 +230,21 @@ export const genTokens = (fieldValues = {}) => {
         presets[massageConstToDotNotation(fieldValKey)] = fieldVal;
     }
 
+    // "Same as Neutral" passes no canvas seed, so canvases come from the
+    // neutral seed
+    if (!isCanvasesSameAsNeutral) {
+        presets[massageConstToDotNotation('SEMANTIC_COLOR_CANVAS_SEED')] =
+            canvasSeed;
+        presets[massageConstToDotNotation('SEMANTIC_COLOR_CANVAS_ALT_SEED')] =
+            canvasAltSeed;
+    }
+
     const results = getColorOnlyTokens(
         genDesignTokens(presets, {
             isDarkMode,
             shouldAutoCorrectColors: shouldAutoCorrectForA11y,
+            canvasLightness: canvasLightness?.[getMode(isDarkMode)],
+            shouldUnderlineLinks,
             componentConfigs: {
                 avatar: {
                     sourceColorToken: avatarSourceColorToken,
@@ -119,9 +301,6 @@ export const genTokens = (fieldValues = {}) => {
                 },
                 calloutInfo: {
                     sourceColorToken: calloutInfoSourceColorToken,
-                },
-                link: {
-                    sourceColorToken: linkSourceColorToken,
                 },
             },
         }),
