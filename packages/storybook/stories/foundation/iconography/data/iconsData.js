@@ -44,10 +44,13 @@ import {
     BankaiDeviceLaptop,
     BankaiDeviceSmartphone,
     BankaiDeviceTablet,
+    BankaiDownload,
     BankaiEdit,
     BankaiEye,
     BankaiEyeSlash,
     BankaiFile,
+    BankaiFileExport,
+    BankaiFileImport,
     BankaiFileText,
     BankaiFilm,
     BankaiFilter,
@@ -121,6 +124,7 @@ import {
     BankaiTrash,
     BankaiTriangleAlert,
     BankaiUndo,
+    BankaiUpload,
     BankaiUser,
     BankaiUserAdd,
     BankaiUserDelete,
@@ -310,6 +314,10 @@ export default [
         name: 'BankaiDeviceTablet',
     },
     {
+        Icon: BankaiDownload,
+        name: 'BankaiDownload',
+    },
+    {
         Icon: BankaiSocialDiscord,
         name: 'BankaiSocialDiscord',
     },
@@ -328,6 +336,14 @@ export default [
     {
         Icon: BankaiFile,
         name: 'BankaiFile',
+    },
+    {
+        Icon: BankaiFileExport,
+        name: 'BankaiFileExport',
+    },
+    {
+        Icon: BankaiFileImport,
+        name: 'BankaiFileImport',
     },
     {
         Icon: BankaiFileText,
@@ -616,6 +632,10 @@ export default [
     {
         Icon: BankaiUndo,
         name: 'BankaiUndo',
+    },
+    {
+        Icon: BankaiUpload,
+        name: 'BankaiUpload',
     },
     {
         Icon: BankaiUser,

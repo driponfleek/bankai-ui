@@ -1,0 +1,66 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+
+.bankai-sb-theme-builder-tab-bar {
+    @include bankai-flex-row;
+    background: var(--bankai-semantic-color-canvas);
+    border-bottom: 1px solid var(--bankai-tabs-border-color);
+    padding: 0 bankai-to-rem($bankai-core-spacing-04x);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: bankai-to-rem($bankai-core-spacing-04x);
+
+    &__lock-message {
+        @include bankai-sub-text;
+        align-self: end;
+        padding-bottom: bankai-to-rem($bankai-core-spacing-02-x);
+    }
+
+    // The tabs and the lock message sit together, so the message reads
+    // as part of the locked tabs rather than of the actions
+    &__steps {
+        @include bankai-flex-row;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        align-items: center;
+        align-self: stretch;
+        gap: bankai-to-rem($bankai-core-spacing-04x);
+    }
+
+    &__lock-message {
+        margin: 0;
+        color: var(--bankai-semantic-color-text-alt);
+    }
+
+    .bankai-tabs-list {
+        flex: 0 1 auto;
+        align-self: end;
+    }
+
+    .bankai-tab {
+        border-radius: 0;
+        flex: 0 0 auto;
+
+        &__content {
+            padding: bankai-to-rem($bankai-core-spacing-03x) bankai-to-rem($bankai-core-spacing-04x);
+        }
+    }
+
+    .bankai-tab,
+    .bankai-tab:last-child {
+        border: 0;
+    }
+
+    &__actions {
+        @include bankai-flex-row;
+        flex-wrap: wrap;
+        gap: bankai-to-rem($bankai-core-spacing-02-x);
+    }
+}
