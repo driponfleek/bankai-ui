@@ -2,12 +2,12 @@
   "components": {
     "designers-working-with-color": {
       "id": "designers-working-with-color",
-      "path": "./stories/designers/working-with-color/CreatingColorVariants.stories.js",
+      "path": "./stories/designers/working-with-color/ColorPaletteGenerator.stories.js",
       "name": "WorkingWithColor",
       "jsDocTags": {},
       "error": {
         "name": "No component found",
-        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/designers/working-with-color/CreatingColorVariants.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/designers/working-with-color/CreatingColorVariants.stories.js:\nimport StoryCreatingVariants from './StoryCreatingColorVariants';\n\nexport default {\n    title: 'Designers/Working With Color',\n};\n\nexport const CreatingColorVariants = {\n    name: 'Creating Color Variants: Why LCH Makes It Better',\n    render: StoryCreatingVariants,\n    tags: ['no-panel'],\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n    },\n};\n"
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/designers/working-with-color/ColorPaletteGenerator.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/designers/working-with-color/ColorPaletteGenerator.stories.js:\nimport StoryColorPaletteGenerator from './StoryColorPaletteGenerator';\n\nexport default {\n    title: 'Designers/Working With Color',\n};\n\nexport const ColorPaletteGenerator = {\n    name: 'Color Palette Generator',\n    render: StoryColorPaletteGenerator,\n    tags: ['no-panel'],\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n    },\n};\n"
       }
     }
   }

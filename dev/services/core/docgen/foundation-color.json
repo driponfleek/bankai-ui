@@ -2,12 +2,12 @@
   "components": {
     "foundation-color": {
       "id": "foundation-color",
-      "path": "./stories/foundation/colors/Color.stories.js",
+      "path": "./stories/foundation/color/CreatingColorVariants.stories.js",
       "name": "Color",
       "jsDocTags": {},
       "error": {
         "name": "No component found",
-        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/foundation/colors/Color.stories.js: (14:0)\n> 14 | export default {\n     | ^\n\n./stories/foundation/colors/Color.stories.js:\nimport StoryColorCore from './StoryColorCore';\nimport StoryColorDataVis from './StoryColorDataVis';\nimport StoryColorSemantic from './StoryColorSemantic';\n\nconst parameters = {\n    a11y: {\n        disable: true,\n    },\n    actions: {\n        disable: true,\n    },\n};\n\nexport default {\n    title: 'Foundation/Color',\n    tags: ['no-panel'],\n};\n\nexport const Core = {\n    name: 'Core',\n    render: StoryColorCore,\n    parameters,\n};\n\nexport const DataVisualization = {\n    name: 'Data Visualization',\n    render: StoryColorDataVis,\n    parameters,\n};\n\nexport const Semantic = {\n    name: 'Semantic',\n    render: StoryColorSemantic,\n    parameters,\n};\n"
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/foundation/color/CreatingColorVariants.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/foundation/color/CreatingColorVariants.stories.js:\nimport StoryCreatingVariants from './StoryCreatingColorVariants';\n\nexport default {\n    title: 'Foundation/Color',\n};\n\nexport const CreatingColorVariants = {\n    name: 'Creating Color Variants: Why LCH Makes It Better',\n    render: StoryCreatingVariants,\n    tags: ['no-panel'],\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n    },\n};\n"
       }
     }
   }

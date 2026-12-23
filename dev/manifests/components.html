@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">28/28 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">28/28 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">19/84 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">21/84 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">31/31 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">31/31 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">19/84 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">21/84 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -3540,7 +3540,7 @@ export const Tooltip = {
   </div>
 </article>
 <article
-  id="developers-best-practices"
+  id="foundation-color"
   class="card 
   has-error
   has-info
@@ -3549,28 +3549,28 @@ export const Tooltip = {
   
   no-doc-error"
   role="listitem"
-  aria-label="BestPractices">
+  aria-label="Color">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> BestPractices</h2>
+      <h2><span class="status-dot dot-err"></span> Color</h2>
       <div class="badges">
-        <label for="c-20-developers-best-practices-err" class="badge err as-toggle">API error</label>
-        <label for="c-20-developers-best-practices-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-20-developers-best-practices-stories" class="badge err as-toggle">4/4 story errors</label>
+        <label for="c-20-foundation-color-err" class="badge err as-toggle">API error</label>
+        <label for="c-20-foundation-color-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-20-foundation-color-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./stories/developers/best-practice/BestPractices.stories.js">developers-best-practices · ./stories/developers/best-practice/BestPractices.stories.js</div>
+    <div class="meta" title="./stories/foundation/color/CreatingColorVariants.stories.js">foundation-color · ./stories/foundation/color/CreatingColorVariants.stories.js</div>
     
     
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-20-developers-best-practices-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-20-developers-best-practices-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-20-developers-best-practices-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-20-foundation-color-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-20-foundation-color-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-foundation-color-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -3582,11 +3582,603 @@ export const Tooltip = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/developers/best-practice/BestPractices.stories.js: (15:0)
+stories/foundation/color/CreatingColorVariants.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/foundation/color/CreatingColorVariants.stories.js:
+import StoryCreatingVariants from &#39;./StoryCreatingColorVariants&#39;;
+
+export default {
+    title: &#39;Foundation/Color&#39;,
+};
+
+export const CreatingColorVariants = {
+    name: &#39;Creating Color Variants: Why LCH Makes It Better&#39;,
+    render: StoryCreatingVariants,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Color } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Creating Color Variants: Why LCH Makes It Better</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="foundation-design-tokens-color"
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Color">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Color</h2>
+      <div class="badges">
+        <label for="c-21-foundation-design-tokens-color-err" class="badge err as-toggle">API error</label>
+        <label for="c-21-foundation-design-tokens-color-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-21-foundation-design-tokens-color-stories" class="badge err as-toggle">3/3 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/foundation/tokens/color/Color.stories.js">foundation-design-tokens-color · ./stories/foundation/tokens/color/Color.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-21-foundation-design-tokens-color-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-21-foundation-design-tokens-color-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-foundation-design-tokens-color-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/foundation/tokens/color/Color.stories.js: (14:0)
+&gt; 14 | export default {
+     | ^
+
+./stories/foundation/tokens/color/Color.stories.js:
+import StoryColorCore from &#39;./StoryColorCore&#39;;
+import StoryColorDataVis from &#39;./StoryColorDataVis&#39;;
+import StoryColorSemantic from &#39;./StoryColorSemantic&#39;;
+
+const parameters = {
+    a11y: {
+        disable: true,
+    },
+    actions: {
+        disable: true,
+    },
+};
+
+export default {
+    title: &#39;Foundation/Design Tokens/Color&#39;,
+    tags: [&#39;no-panel&#39;],
+};
+
+export const Core = {
+    name: &#39;Core&#39;,
+    render: StoryColorCore,
+    parameters,
+};
+
+export const Semantic = {
+    name: &#39;Semantic&#39;,
+    render: StoryColorSemantic,
+    parameters,
+};
+
+export const DataVisualization = {
+    name: &#39;Data Visualization&#39;,
+    render: StoryColorDataVis,
+    parameters,
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Color } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Core</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Semantic</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Data Visualization</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="color-tools-color-variants-generator"
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ColorVariantsGenerator">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> ColorVariantsGenerator</h2>
+      <div class="badges">
+        <label for="c-22-color-tools-color-variants-generator-err" class="badge err as-toggle">API error</label>
+        <label for="c-22-color-tools-color-variants-generator-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-22-color-tools-color-variants-generator-stories" class="badge err as-toggle">1/1 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/color-tools/ColorVariantsGenerator.stories.js">color-tools-color-variants-generator · ./stories/color-tools/ColorVariantsGenerator.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-22-color-tools-color-variants-generator-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-22-color-tools-color-variants-generator-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-color-tools-color-variants-generator-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/color-tools/ColorVariantsGenerator.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/color-tools/ColorVariantsGenerator.stories.js:
+import StoryColorVariantsGen from &#39;./StoryColorVariantsGen&#39;;
+
+export default {
+    title: &#39;Color Tools/Color Variants Generator&#39;,
+};
+
+export const ColorVariantsGenerator = {
+    name: &#39;Color Variants Generator&#39;,
+    render: StoryColorVariantsGen,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ColorVariantsGenerator } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Color Variants Generator</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="foundation-design-tokens"
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DesignTokens">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
+      <div class="badges">
+        <label for="c-23-foundation-design-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-23-foundation-design-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-23-foundation-design-tokens-stories" class="badge err as-toggle">2/2 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/foundation/tokens/WhatAreDesignTokens.stories.js">foundation-design-tokens · ./stories/foundation/tokens/WhatAreDesignTokens.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-23-foundation-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-23-foundation-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-foundation-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/foundation/tokens/WhatAreDesignTokens.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/foundation/tokens/WhatAreDesignTokens.stories.js:
+import StoryWhatAreDesignTokens from &#39;./StoryWhatAreDesignTokens&#39;;
+
+export default {
+    title: &#39;Foundation/Design Tokens&#39;,
+};
+
+export const WhatAreDesignTokens = {
+    name: &#39;What Are Design Tokens&#39;,
+    render: StoryWhatAreDesignTokens,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Naming Convention and Strategy</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">What Are Design Tokens</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="everyone-design-tokens"
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DesignTokens">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
+      <div class="badges">
+        <label for="c-24-everyone-design-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-24-everyone-design-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-24-everyone-design-tokens-stories" class="badge err as-toggle">1/1 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/everyone/tokens/DesignTokenGenerator.stories.js">everyone-design-tokens · ./stories/everyone/tokens/DesignTokenGenerator.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-24-everyone-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-24-everyone-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-everyone-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/everyone/tokens/DesignTokenGenerator.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/everyone/tokens/DesignTokenGenerator.stories.js:
+import StoryDesignTokenGen from &#39;./StoryDesignTokenGen&#39;;
+
+export default {
+    title: &#39;Everyone/Design Tokens&#39;,
+};
+
+export const DesignTokenGenerator = {
+    name: &#39;Design Token Generator&#39;,
+    render: StoryDesignTokenGen,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Design Token Generator</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="guides-developer-best-practices"
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DeveloperBestPractices">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DeveloperBestPractices</h2>
+      <div class="badges">
+        <label for="c-25-guides-developer-best-practices-err" class="badge err as-toggle">API error</label>
+        <label for="c-25-guides-developer-best-practices-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-25-guides-developer-best-practices-stories" class="badge err as-toggle">4/4 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/guides/developer-best-practices/BestPractices.stories.js">guides-developer-best-practices · ./stories/guides/developer-best-practices/BestPractices.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-25-guides-developer-best-practices-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-25-guides-developer-best-practices-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-25-guides-developer-best-practices-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/guides/developer-best-practices/BestPractices.stories.js: (15:0)
 &gt; 15 | export default {
      | ^
 
-./stories/developers/best-practice/BestPractices.stories.js:
+./stories/guides/developer-best-practices/BestPractices.stories.js:
 import StoryCSSBestPractices from &#39;./StoryCSSBestPractices&#39;;
 import StoryFolderAndFileBestPractices from &#39;./StoryFolderAndFileBestPractices&#39;;
 import StoryJSBestPractices from &#39;./StoryJSBestPractices&#39;;
@@ -3602,7 +4194,7 @@ const parameters = {
 };
 
 export default {
-    title: &#39;Developers/Best Practices&#39;,
+    title: &#39;Guides/Developer Best Practices&#39;,
     tags: [&#39;no-panel&#39;],
 };
 
@@ -3641,7 +4233,7 @@ export const ReactBestPractices = {
     </div>
     <div class="note info">
       <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { BestPractices } from &#39;my-design-system&#39;;</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DeveloperBestPractices } from &#39;my-design-system&#39;;</div>
     </div>
         </div>
     
@@ -3707,286 +4299,6 @@ export const ReactBestPractices = {
   </div>
 </article>
 <article
-  id="foundation-color"
-  class="card 
-  has-error
-  has-info
-  has-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="Color">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> Color</h2>
-      <div class="badges">
-        <label for="c-21-foundation-color-err" class="badge err as-toggle">API error</label>
-        <label for="c-21-foundation-color-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-21-foundation-color-stories" class="badge err as-toggle">3/3 story errors</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./stories/foundation/colors/Color.stories.js">foundation-color · ./stories/foundation/colors/Color.stories.js</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-21-foundation-color-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-21-foundation-color-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-21-foundation-color-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/foundation/colors/Color.stories.js: (14:0)
-&gt; 14 | export default {
-     | ^
-
-./stories/foundation/colors/Color.stories.js:
-import StoryColorCore from &#39;./StoryColorCore&#39;;
-import StoryColorDataVis from &#39;./StoryColorDataVis&#39;;
-import StoryColorSemantic from &#39;./StoryColorSemantic&#39;;
-
-const parameters = {
-    a11y: {
-        disable: true,
-    },
-    actions: {
-        disable: true,
-    },
-};
-
-export default {
-    title: &#39;Foundation/Color&#39;,
-    tags: [&#39;no-panel&#39;],
-};
-
-export const Core = {
-    name: &#39;Core&#39;,
-    render: StoryColorCore,
-    parameters,
-};
-
-export const DataVisualization = {
-    name: &#39;Data Visualization&#39;,
-    render: StoryColorDataVis,
-    parameters,
-};
-
-export const Semantic = {
-    name: &#39;Semantic&#39;,
-    render: StoryColorSemantic,
-    parameters,
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Color } from &#39;my-design-system&#39;;</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Core</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Data Visualization</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Semantic</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-          
-          
-          
-          
-          
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  id="everyone-design-tokens"
-  class="card 
-  has-error
-  has-info
-  has-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="DesignTokens">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
-      <div class="badges">
-        <label for="c-22-everyone-design-tokens-err" class="badge err as-toggle">API error</label>
-        <label for="c-22-everyone-design-tokens-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-22-everyone-design-tokens-stories" class="badge err as-toggle">3/3 story errors</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./stories/everyone/tokens/WhatAreDesignTokens.stories.js">everyone-design-tokens · ./stories/everyone/tokens/WhatAreDesignTokens.stories.js</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-22-everyone-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-22-everyone-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-22-everyone-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/everyone/tokens/WhatAreDesignTokens.stories.js: (3:0)
-&gt; 3 | export default {
-    | ^
-
-./stories/everyone/tokens/WhatAreDesignTokens.stories.js:
-import StoryWhatAreDesignTokens from &#39;./StoryWhatAreDesignTokens&#39;;
-
-export default {
-    title: &#39;Everyone/Design Tokens&#39;,
-};
-
-export const WhatAreDesignTokens = {
-    name: &#39;What Are Design Tokens&#39;,
-    render: StoryWhatAreDesignTokens,
-    tags: [&#39;no-panel&#39;],
-    parameters: {
-        a11y: {
-            disable: true,
-        },
-        actions: {
-            disable: true,
-        },
-    },
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Design Token Generator</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Naming Convention and Strategy</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">What Are Design Tokens</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-          
-          
-          
-          
-          
-        </div>
-    
-    
-  </div>
-</article>
-<article
   id="foundation"
   class="card 
   has-error
@@ -4001,9 +4313,9 @@ export const WhatAreDesignTokens = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Foundation</h2>
       <div class="badges">
-        <label for="c-23-foundation-err" class="badge err as-toggle">API error</label>
-        <label for="c-23-foundation-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-23-foundation-stories" class="badge err as-toggle">1/1 story errors</label>
+        <label for="c-26-foundation-err" class="badge err as-toggle">API error</label>
+        <label for="c-26-foundation-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-26-foundation-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
@@ -4015,9 +4327,9 @@ export const WhatAreDesignTokens = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-23-foundation-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-23-foundation-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-foundation-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-foundation-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-26-foundation-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-foundation-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4095,6 +4407,114 @@ export const GuidingPrinciples = {
   </div>
 </article>
 <article
+  id="components-iconography"
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Iconography">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Iconography</h2>
+      <div class="badges">
+        <label for="c-27-components-iconography-err" class="badge err as-toggle">API error</label>
+        <label for="c-27-components-iconography-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-27-components-iconography-stories" class="badge err as-toggle">1/1 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/components/icons/Icons.stories.js">components-iconography · ./stories/components/icons/Icons.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-27-components-iconography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-27-components-iconography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-27-components-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/components/icons/Icons.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/components/icons/Icons.stories.js:
+import StoryIcons from &#39;./StoryIcons&#39;;
+
+export default {
+    title: &#39;Components/Iconography&#39;,
+};
+
+export const Icons = {
+    name: &#39;Icons&#39;,
+    render: StoryIcons,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Iconography } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Icons</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="foundation-iconography"
   class="card 
   has-error
@@ -4109,9 +4529,9 @@ export const GuidingPrinciples = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Iconography</h2>
       <div class="badges">
-        <label for="c-24-foundation-iconography-err" class="badge err as-toggle">API error</label>
-        <label for="c-24-foundation-iconography-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-24-foundation-iconography-stories" class="badge err as-toggle">2/2 story errors</label>
+        <label for="c-28-foundation-iconography-err" class="badge err as-toggle">API error</label>
+        <label for="c-28-foundation-iconography-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-28-foundation-iconography-stories" class="badge err as-toggle">2/2 story errors</label>
         
         
       </div>
@@ -4123,9 +4543,9 @@ export const GuidingPrinciples = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-24-foundation-iconography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-24-foundation-iconography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-24-foundation-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-foundation-iconography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-28-foundation-iconography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-foundation-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4224,114 +4644,6 @@ export const Icons = {
   </div>
 </article>
 <article
-  id="components-iconography"
-  class="card 
-  has-error
-  has-info
-  has-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="Iconography">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> Iconography</h2>
-      <div class="badges">
-        <label for="c-25-components-iconography-err" class="badge err as-toggle">API error</label>
-        <label for="c-25-components-iconography-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-25-components-iconography-stories" class="badge err as-toggle">1/1 story errors</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./stories/components/icons/Icons.stories.js">components-iconography · ./stories/components/icons/Icons.stories.js</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-25-components-iconography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-25-components-iconography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-components-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/components/icons/Icons.stories.js: (3:0)
-&gt; 3 | export default {
-    | ^
-
-./stories/components/icons/Icons.stories.js:
-import StoryIcons from &#39;./StoryIcons&#39;;
-
-export default {
-    title: &#39;Components/Iconography&#39;,
-};
-
-export const Icons = {
-    name: &#39;Icons&#39;,
-    render: StoryIcons,
-    tags: [&#39;no-panel&#39;],
-    parameters: {
-        a11y: {
-            disable: true,
-        },
-        actions: {
-            disable: true,
-        },
-    },
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Iconography } from &#39;my-design-system&#39;;</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Icons</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-          
-          
-          
-          
-          
-        </div>
-    
-    
-  </div>
-</article>
-<article
   id="foundation-structure"
   class="card 
   has-error
@@ -4346,9 +4658,9 @@ export const Icons = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Structure</h2>
       <div class="badges">
-        <label for="c-26-foundation-structure-err" class="badge err as-toggle">API error</label>
-        <label for="c-26-foundation-structure-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-26-foundation-structure-stories" class="badge err as-toggle">1/1 story errors</label>
+        <label for="c-29-foundation-structure-err" class="badge err as-toggle">API error</label>
+        <label for="c-29-foundation-structure-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-29-foundation-structure-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
@@ -4360,9 +4672,9 @@ export const Icons = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-26-foundation-structure-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-26-foundation-structure-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-26-foundation-structure-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-foundation-structure-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-29-foundation-structure-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-29-foundation-structure-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4456,23 +4768,23 @@ export const ColorPalette = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> WorkingWithColor</h2>
       <div class="badges">
-        <label for="c-27-designers-working-with-color-err" class="badge err as-toggle">API error</label>
-        <label for="c-27-designers-working-with-color-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-27-designers-working-with-color-stories" class="badge err as-toggle">3/3 story errors</label>
+        <label for="c-30-designers-working-with-color-err" class="badge err as-toggle">API error</label>
+        <label for="c-30-designers-working-with-color-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-30-designers-working-with-color-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./stories/designers/working-with-color/CreatingColorVariants.stories.js">designers-working-with-color · ./stories/designers/working-with-color/CreatingColorVariants.stories.js</div>
+    <div class="meta" title="./stories/designers/working-with-color/ColorPaletteGenerator.stories.js">designers-working-with-color · ./stories/designers/working-with-color/ColorPaletteGenerator.stories.js</div>
     
     
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-27-designers-working-with-color-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-27-designers-working-with-color-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-27-designers-working-with-color-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-designers-working-with-color-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-30-designers-working-with-color-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-30-designers-working-with-color-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4484,20 +4796,20 @@ export const ColorPalette = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/designers/working-with-color/CreatingColorVariants.stories.js: (3:0)
+stories/designers/working-with-color/ColorPaletteGenerator.stories.js: (3:0)
 &gt; 3 | export default {
     | ^
 
-./stories/designers/working-with-color/CreatingColorVariants.stories.js:
-import StoryCreatingVariants from &#39;./StoryCreatingColorVariants&#39;;
+./stories/designers/working-with-color/ColorPaletteGenerator.stories.js:
+import StoryColorPaletteGenerator from &#39;./StoryColorPaletteGenerator&#39;;
 
 export default {
     title: &#39;Designers/Working With Color&#39;,
 };
 
-export const CreatingColorVariants = {
-    name: &#39;Creating Color Variants: Why LCH Makes It Better&#39;,
-    render: StoryCreatingVariants,
+export const ColorPaletteGenerator = {
+    name: &#39;Color Palette Generator&#39;,
+    render: StoryColorPaletteGenerator,
     tags: [&#39;no-panel&#39;],
     parameters: {
         a11y: {
@@ -4530,30 +4842,6 @@ export const CreatingColorVariants = {
             <div class="note err">
               <div class="row">
                 <span class="ex-name">Color Palette Generator</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Color Variants Generator</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Creating Color Variants: Why LCH Makes It Better</span>
                 <span class="badge err">story error</span>
                 
               </div>
@@ -7390,7 +7678,7 @@ export const Tooltip = {
           <label for="no-component-found-toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">No component found</span>
-            <span class="group-count">9</span>
+            <span class="group-count">12</span>
           </label>
           <div class="group-cards">
 <article
@@ -7511,28 +7799,28 @@ export const AccessibleColorPalettes = {
   
   no-doc-error"
   role="listitem"
-  aria-label="BestPractices">
+  aria-label="Color">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> BestPractices</h2>
+      <h2><span class="status-dot dot-err"></span> Color</h2>
       <div class="badges">
-        <label for="c-error-1-developers-best-practices-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-1-developers-best-practices-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-1-developers-best-practices-stories" class="badge err as-toggle">4/4 story errors</label>
+        <label for="c-error-1-foundation-color-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-foundation-color-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-1-foundation-color-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./stories/developers/best-practice/BestPractices.stories.js">developers-best-practices · ./stories/developers/best-practice/BestPractices.stories.js</div>
+    <div class="meta" title="./stories/foundation/color/CreatingColorVariants.stories.js">foundation-color · ./stories/foundation/color/CreatingColorVariants.stories.js</div>
     
     
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-1-developers-best-practices-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-1-developers-best-practices-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-1-developers-best-practices-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-1-foundation-color-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-foundation-color-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-foundation-color-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -7544,11 +7832,603 @@ export const AccessibleColorPalettes = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/developers/best-practice/BestPractices.stories.js: (15:0)
+stories/foundation/color/CreatingColorVariants.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/foundation/color/CreatingColorVariants.stories.js:
+import StoryCreatingVariants from &#39;./StoryCreatingColorVariants&#39;;
+
+export default {
+    title: &#39;Foundation/Color&#39;,
+};
+
+export const CreatingColorVariants = {
+    name: &#39;Creating Color Variants: Why LCH Makes It Better&#39;,
+    render: StoryCreatingVariants,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Color } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Creating Color Variants: Why LCH Makes It Better</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Color">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Color</h2>
+      <div class="badges">
+        <label for="c-error-2-foundation-design-tokens-color-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-foundation-design-tokens-color-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-2-foundation-design-tokens-color-stories" class="badge err as-toggle">3/3 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/foundation/tokens/color/Color.stories.js">foundation-design-tokens-color · ./stories/foundation/tokens/color/Color.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-2-foundation-design-tokens-color-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-foundation-design-tokens-color-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-foundation-design-tokens-color-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/foundation/tokens/color/Color.stories.js: (14:0)
+&gt; 14 | export default {
+     | ^
+
+./stories/foundation/tokens/color/Color.stories.js:
+import StoryColorCore from &#39;./StoryColorCore&#39;;
+import StoryColorDataVis from &#39;./StoryColorDataVis&#39;;
+import StoryColorSemantic from &#39;./StoryColorSemantic&#39;;
+
+const parameters = {
+    a11y: {
+        disable: true,
+    },
+    actions: {
+        disable: true,
+    },
+};
+
+export default {
+    title: &#39;Foundation/Design Tokens/Color&#39;,
+    tags: [&#39;no-panel&#39;],
+};
+
+export const Core = {
+    name: &#39;Core&#39;,
+    render: StoryColorCore,
+    parameters,
+};
+
+export const Semantic = {
+    name: &#39;Semantic&#39;,
+    render: StoryColorSemantic,
+    parameters,
+};
+
+export const DataVisualization = {
+    name: &#39;Data Visualization&#39;,
+    render: StoryColorDataVis,
+    parameters,
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Color } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Core</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Semantic</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Data Visualization</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ColorVariantsGenerator">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> ColorVariantsGenerator</h2>
+      <div class="badges">
+        <label for="c-error-3-color-tools-color-variants-generator-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-3-color-tools-color-variants-generator-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-3-color-tools-color-variants-generator-stories" class="badge err as-toggle">1/1 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/color-tools/ColorVariantsGenerator.stories.js">color-tools-color-variants-generator · ./stories/color-tools/ColorVariantsGenerator.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-3-color-tools-color-variants-generator-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-3-color-tools-color-variants-generator-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-3-color-tools-color-variants-generator-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/color-tools/ColorVariantsGenerator.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/color-tools/ColorVariantsGenerator.stories.js:
+import StoryColorVariantsGen from &#39;./StoryColorVariantsGen&#39;;
+
+export default {
+    title: &#39;Color Tools/Color Variants Generator&#39;,
+};
+
+export const ColorVariantsGenerator = {
+    name: &#39;Color Variants Generator&#39;,
+    render: StoryColorVariantsGen,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ColorVariantsGenerator } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Color Variants Generator</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DesignTokens">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
+      <div class="badges">
+        <label for="c-error-4-foundation-design-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-4-foundation-design-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-4-foundation-design-tokens-stories" class="badge err as-toggle">2/2 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/foundation/tokens/WhatAreDesignTokens.stories.js">foundation-design-tokens · ./stories/foundation/tokens/WhatAreDesignTokens.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-4-foundation-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-4-foundation-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-4-foundation-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/foundation/tokens/WhatAreDesignTokens.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/foundation/tokens/WhatAreDesignTokens.stories.js:
+import StoryWhatAreDesignTokens from &#39;./StoryWhatAreDesignTokens&#39;;
+
+export default {
+    title: &#39;Foundation/Design Tokens&#39;,
+};
+
+export const WhatAreDesignTokens = {
+    name: &#39;What Are Design Tokens&#39;,
+    render: StoryWhatAreDesignTokens,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Naming Convention and Strategy</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">What Are Design Tokens</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DesignTokens">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
+      <div class="badges">
+        <label for="c-error-5-everyone-design-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-5-everyone-design-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-5-everyone-design-tokens-stories" class="badge err as-toggle">1/1 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/everyone/tokens/DesignTokenGenerator.stories.js">everyone-design-tokens · ./stories/everyone/tokens/DesignTokenGenerator.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-5-everyone-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-5-everyone-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-5-everyone-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/everyone/tokens/DesignTokenGenerator.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/everyone/tokens/DesignTokenGenerator.stories.js:
+import StoryDesignTokenGen from &#39;./StoryDesignTokenGen&#39;;
+
+export default {
+    title: &#39;Everyone/Design Tokens&#39;,
+};
+
+export const DesignTokenGenerator = {
+    name: &#39;Design Token Generator&#39;,
+    render: StoryDesignTokenGen,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Design Token Generator</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DeveloperBestPractices">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DeveloperBestPractices</h2>
+      <div class="badges">
+        <label for="c-error-6-guides-developer-best-practices-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-6-guides-developer-best-practices-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-6-guides-developer-best-practices-stories" class="badge err as-toggle">4/4 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/guides/developer-best-practices/BestPractices.stories.js">guides-developer-best-practices · ./stories/guides/developer-best-practices/BestPractices.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-6-guides-developer-best-practices-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-6-guides-developer-best-practices-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-6-guides-developer-best-practices-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/guides/developer-best-practices/BestPractices.stories.js: (15:0)
 &gt; 15 | export default {
      | ^
 
-./stories/developers/best-practice/BestPractices.stories.js:
+./stories/guides/developer-best-practices/BestPractices.stories.js:
 import StoryCSSBestPractices from &#39;./StoryCSSBestPractices&#39;;
 import StoryFolderAndFileBestPractices from &#39;./StoryFolderAndFileBestPractices&#39;;
 import StoryJSBestPractices from &#39;./StoryJSBestPractices&#39;;
@@ -7564,7 +8444,7 @@ const parameters = {
 };
 
 export default {
-    title: &#39;Developers/Best Practices&#39;,
+    title: &#39;Guides/Developer Best Practices&#39;,
     tags: [&#39;no-panel&#39;],
 };
 
@@ -7603,7 +8483,7 @@ export const ReactBestPractices = {
     </div>
     <div class="note info">
       <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { BestPractices } from &#39;my-design-system&#39;;</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DeveloperBestPractices } from &#39;my-design-system&#39;;</div>
     </div>
         </div>
     
@@ -7678,294 +8558,14 @@ export const ReactBestPractices = {
   
   no-doc-error"
   role="listitem"
-  aria-label="Color">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> Color</h2>
-      <div class="badges">
-        <label for="c-error-2-foundation-color-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-2-foundation-color-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-2-foundation-color-stories" class="badge err as-toggle">3/3 story errors</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./stories/foundation/colors/Color.stories.js">foundation-color · ./stories/foundation/colors/Color.stories.js</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-2-foundation-color-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-2-foundation-color-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-2-foundation-color-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/foundation/colors/Color.stories.js: (14:0)
-&gt; 14 | export default {
-     | ^
-
-./stories/foundation/colors/Color.stories.js:
-import StoryColorCore from &#39;./StoryColorCore&#39;;
-import StoryColorDataVis from &#39;./StoryColorDataVis&#39;;
-import StoryColorSemantic from &#39;./StoryColorSemantic&#39;;
-
-const parameters = {
-    a11y: {
-        disable: true,
-    },
-    actions: {
-        disable: true,
-    },
-};
-
-export default {
-    title: &#39;Foundation/Color&#39;,
-    tags: [&#39;no-panel&#39;],
-};
-
-export const Core = {
-    name: &#39;Core&#39;,
-    render: StoryColorCore,
-    parameters,
-};
-
-export const DataVisualization = {
-    name: &#39;Data Visualization&#39;,
-    render: StoryColorDataVis,
-    parameters,
-};
-
-export const Semantic = {
-    name: &#39;Semantic&#39;,
-    render: StoryColorSemantic,
-    parameters,
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Color } from &#39;my-design-system&#39;;</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Core</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Data Visualization</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Semantic</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-          
-          
-          
-          
-          
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  has-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="DesignTokens">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
-      <div class="badges">
-        <label for="c-error-3-everyone-design-tokens-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-3-everyone-design-tokens-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-3-everyone-design-tokens-stories" class="badge err as-toggle">3/3 story errors</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./stories/everyone/tokens/WhatAreDesignTokens.stories.js">everyone-design-tokens · ./stories/everyone/tokens/WhatAreDesignTokens.stories.js</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-3-everyone-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-3-everyone-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-3-everyone-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/everyone/tokens/WhatAreDesignTokens.stories.js: (3:0)
-&gt; 3 | export default {
-    | ^
-
-./stories/everyone/tokens/WhatAreDesignTokens.stories.js:
-import StoryWhatAreDesignTokens from &#39;./StoryWhatAreDesignTokens&#39;;
-
-export default {
-    title: &#39;Everyone/Design Tokens&#39;,
-};
-
-export const WhatAreDesignTokens = {
-    name: &#39;What Are Design Tokens&#39;,
-    render: StoryWhatAreDesignTokens,
-    tags: [&#39;no-panel&#39;],
-    parameters: {
-        a11y: {
-            disable: true,
-        },
-        actions: {
-            disable: true,
-        },
-    },
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Design Token Generator</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Naming Convention and Strategy</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">What Are Design Tokens</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-          
-          
-          
-          
-          
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  has-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
   aria-label="Foundation">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Foundation</h2>
       <div class="badges">
-        <label for="c-error-4-foundation-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-4-foundation-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-4-foundation-stories" class="badge err as-toggle">1/1 story errors</label>
+        <label for="c-error-7-foundation-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-7-foundation-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-7-foundation-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
@@ -7977,9 +8577,9 @@ export const WhatAreDesignTokens = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-4-foundation-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-4-foundation-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-4-foundation-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-7-foundation-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-7-foundation-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-7-foundation-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -8071,9 +8671,117 @@ export const GuidingPrinciples = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Iconography</h2>
       <div class="badges">
-        <label for="c-error-5-foundation-iconography-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-5-foundation-iconography-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-5-foundation-iconography-stories" class="badge err as-toggle">2/2 story errors</label>
+        <label for="c-error-8-components-iconography-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-8-components-iconography-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-8-components-iconography-stories" class="badge err as-toggle">1/1 story errors</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/components/icons/Icons.stories.js">components-iconography · ./stories/components/icons/Icons.stories.js</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-8-components-iconography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-8-components-iconography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-8-components-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/components/icons/Icons.stories.js: (3:0)
+&gt; 3 | export default {
+    | ^
+
+./stories/components/icons/Icons.stories.js:
+import StoryIcons from &#39;./StoryIcons&#39;;
+
+export default {
+    title: &#39;Components/Iconography&#39;,
+};
+
+export const Icons = {
+    name: &#39;Icons&#39;,
+    render: StoryIcons,
+    tags: [&#39;no-panel&#39;],
+    parameters: {
+        a11y: {
+            disable: true,
+        },
+        actions: {
+            disable: true,
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Iconography } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Icons</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+          
+          
+          
+          
+          
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  has-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Iconography">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Iconography</h2>
+      <div class="badges">
+        <label for="c-error-9-foundation-iconography-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-9-foundation-iconography-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-9-foundation-iconography-stories" class="badge err as-toggle">2/2 story errors</label>
         
         
       </div>
@@ -8085,9 +8793,9 @@ export const GuidingPrinciples = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-5-foundation-iconography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-5-foundation-iconography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-5-foundation-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-9-foundation-iconography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-9-foundation-iconography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-9-foundation-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -8195,122 +8903,14 @@ export const Icons = {
   
   no-doc-error"
   role="listitem"
-  aria-label="Iconography">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> Iconography</h2>
-      <div class="badges">
-        <label for="c-error-6-components-iconography-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-6-components-iconography-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-6-components-iconography-stories" class="badge err as-toggle">1/1 story errors</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./stories/components/icons/Icons.stories.js">components-iconography · ./stories/components/icons/Icons.stories.js</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-6-components-iconography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-6-components-iconography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-6-components-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/components/icons/Icons.stories.js: (3:0)
-&gt; 3 | export default {
-    | ^
-
-./stories/components/icons/Icons.stories.js:
-import StoryIcons from &#39;./StoryIcons&#39;;
-
-export default {
-    title: &#39;Components/Iconography&#39;,
-};
-
-export const Icons = {
-    name: &#39;Icons&#39;,
-    render: StoryIcons,
-    tags: [&#39;no-panel&#39;],
-    parameters: {
-        a11y: {
-            disable: true,
-        },
-        actions: {
-            disable: true,
-        },
-    },
-};
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Iconography } from &#39;my-design-system&#39;;</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Icons</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-          
-          
-          
-          
-          
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  has-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
   aria-label="Structure">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Structure</h2>
       <div class="badges">
-        <label for="c-error-7-foundation-structure-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-7-foundation-structure-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-7-foundation-structure-stories" class="badge err as-toggle">1/1 story errors</label>
+        <label for="c-error-10-foundation-structure-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-10-foundation-structure-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-10-foundation-structure-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
@@ -8322,9 +8922,9 @@ export const Icons = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-7-foundation-structure-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-7-foundation-structure-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-7-foundation-structure-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-10-foundation-structure-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-10-foundation-structure-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-10-foundation-structure-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -8418,23 +9018,23 @@ export const ColorPalette = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> WorkingWithColor</h2>
       <div class="badges">
-        <label for="c-error-8-designers-working-with-color-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-8-designers-working-with-color-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-8-designers-working-with-color-stories" class="badge err as-toggle">3/3 story errors</label>
+        <label for="c-error-11-designers-working-with-color-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-11-designers-working-with-color-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-11-designers-working-with-color-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./stories/designers/working-with-color/CreatingColorVariants.stories.js">designers-working-with-color · ./stories/designers/working-with-color/CreatingColorVariants.stories.js</div>
+    <div class="meta" title="./stories/designers/working-with-color/ColorPaletteGenerator.stories.js">designers-working-with-color · ./stories/designers/working-with-color/ColorPaletteGenerator.stories.js</div>
     
     
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-8-designers-working-with-color-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-8-designers-working-with-color-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-8-designers-working-with-color-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-11-designers-working-with-color-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-11-designers-working-with-color-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-11-designers-working-with-color-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -8446,20 +9046,20 @@ export const ColorPalette = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/designers/working-with-color/CreatingColorVariants.stories.js: (3:0)
+stories/designers/working-with-color/ColorPaletteGenerator.stories.js: (3:0)
 &gt; 3 | export default {
     | ^
 
-./stories/designers/working-with-color/CreatingColorVariants.stories.js:
-import StoryCreatingVariants from &#39;./StoryCreatingColorVariants&#39;;
+./stories/designers/working-with-color/ColorPaletteGenerator.stories.js:
+import StoryColorPaletteGenerator from &#39;./StoryColorPaletteGenerator&#39;;
 
 export default {
     title: &#39;Designers/Working With Color&#39;,
 };
 
-export const CreatingColorVariants = {
-    name: &#39;Creating Color Variants: Why LCH Makes It Better&#39;,
-    render: StoryCreatingVariants,
+export const ColorPaletteGenerator = {
+    name: &#39;Color Palette Generator&#39;,
+    render: StoryColorPaletteGenerator,
     tags: [&#39;no-panel&#39;],
     parameters: {
         a11y: {
@@ -8492,30 +9092,6 @@ export const CreatingColorVariants = {
             <div class="note err">
               <div class="row">
                 <span class="ex-name">Color Palette Generator</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Color Variants Generator</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Could not generate snippet without component name.</code></pre>
-            </div>
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">Creating Color Variants: Why LCH Makes It Better</span>
                 <span class="badge err">story error</span>
                 
               </div>

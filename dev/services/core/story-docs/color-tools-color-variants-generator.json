@@ -1,0 +1,20 @@
+{
+  "components": {
+    "color-tools-color-variants-generator": {
+      "id": "color-tools-color-variants-generator",
+      "name": "ColorVariantsGenerator",
+      "path": "./stories/color-tools/ColorVariantsGenerator.stories.js",
+      "stories": {
+        "color-tools-color-variants-generator--color-variants-generator": {
+          "id": "color-tools-color-variants-generator--color-variants-generator",
+          "name": "Color Variants Generator",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

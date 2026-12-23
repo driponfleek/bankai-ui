@@ -1,0 +1,28 @@
+{
+  "components": {
+    "foundation-design-tokens": {
+      "id": "foundation-design-tokens",
+      "name": "DesignTokens",
+      "path": "./stories/foundation/tokens/WhatAreDesignTokens.stories.js",
+      "stories": {
+        "foundation-design-tokens--naming-convention-and-strategy": {
+          "id": "foundation-design-tokens--naming-convention-and-strategy",
+          "name": "Naming Convention and Strategy",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "foundation-design-tokens--what-are-design-tokens": {
+          "id": "foundation-design-tokens--what-are-design-tokens",
+          "name": "What Are Design Tokens",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

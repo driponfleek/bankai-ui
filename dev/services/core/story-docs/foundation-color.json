@@ -3,27 +3,11 @@
     "foundation-color": {
       "id": "foundation-color",
       "name": "Color",
-      "path": "./stories/foundation/colors/Color.stories.js",
+      "path": "./stories/foundation/color/CreatingColorVariants.stories.js",
       "stories": {
-        "foundation-color--core": {
-          "id": "foundation-color--core",
-          "name": "Core",
-          "error": {
-            "name": "Error",
-            "message": "Could not generate snippet without component name."
-          }
-        },
-        "foundation-color--data-visualization": {
-          "id": "foundation-color--data-visualization",
-          "name": "Data Visualization",
-          "error": {
-            "name": "Error",
-            "message": "Could not generate snippet without component name."
-          }
-        },
-        "foundation-color--semantic": {
-          "id": "foundation-color--semantic",
-          "name": "Semantic",
+        "foundation-color--creating-color-variants": {
+          "id": "foundation-color--creating-color-variants",
+          "name": "Creating Color Variants: Why LCH Makes It Better",
           "error": {
             "name": "Error",
             "message": "Could not generate snippet without component name."

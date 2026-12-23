@@ -1,0 +1,36 @@
+{
+  "components": {
+    "foundation-design-tokens-color": {
+      "id": "foundation-design-tokens-color",
+      "name": "Color",
+      "path": "./stories/foundation/tokens/color/Color.stories.js",
+      "stories": {
+        "foundation-design-tokens-color--core": {
+          "id": "foundation-design-tokens-color--core",
+          "name": "Core",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "foundation-design-tokens-color--semantic": {
+          "id": "foundation-design-tokens-color--semantic",
+          "name": "Semantic",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        },
+        "foundation-design-tokens-color--data-visualization": {
+          "id": "foundation-design-tokens-color--data-visualization",
+          "name": "Data Visualization",
+          "error": {
+            "name": "Error",
+            "message": "Could not generate snippet without component name."
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
