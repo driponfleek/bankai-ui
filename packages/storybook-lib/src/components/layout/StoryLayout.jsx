@@ -44,6 +44,7 @@ const getIsDarkMode = () =>
 /**
  * @param {Object} props
  * @param {string} [props.contextCls] - Additional CSS class name(s) to apply to the root element
+ * @param {boolean} [props.isFullWidth] - When true, the page fills the available width instead of stopping at its max width
  * @param {string} [props.title] - Page title rendered as an h1 heading
  * @param {string} [props.pkgVer] - Package version string passed to PackageBadges
  * @param {string} [props.pkgVerAltText] - Alt text for the package version badge
@@ -58,6 +59,7 @@ const StoryLayout = (props) => {
         pkgVer,
         pkgVerAltText,
         contextCls,
+        isFullWidth = false,
         onColorSchemeChange = () => Promise.resolve(),
     } = props;
     const htmlRef = useRef(document.documentElement);
@@ -82,7 +84,16 @@ const StoryLayout = (props) => {
     }, [isDarkMode]);
 
     return (
-        <div className={cx(baseCls, { [darkModeCls]: isDarkMode }, contextCls)}>
+        <div
+            className={cx(
+                baseCls,
+                {
+                    [darkModeCls]: isDarkMode,
+                    [`${baseCls}--full-width`]: isFullWidth,
+                },
+                contextCls,
+            )}
+        >
             <div className={`${baseCls}__inner`}>
                 {createPortal(<style>{theme}</style>, document.head)}
                 <div className={`${baseCls}__header`}>
