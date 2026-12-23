@@ -41,6 +41,11 @@ body,
         margin: 0 auto;
     }
 
+    // Pages that need the whole screen, such as the Theme Builder
+    &--full-width &__inner {
+        max-width: none;
+    }
+
     &__header {
         // @include bankai-shadow-elevation-low;
         background-color: var(--bankai-semantic-color-canvas, theme-utils.bankai-get-light-theme-map-value('semantic-color-canvas'));

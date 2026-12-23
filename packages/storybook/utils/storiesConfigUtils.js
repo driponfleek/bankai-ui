@@ -11,11 +11,21 @@ export const getComponentsTitle = (title = '') =>
 // export const getComponentsTitle = (title = '') =>
 //     `${getLocale('titles.components')} > ${title}`;
 
-export const getDevelopersTitle = (title = '') =>
-    genPageBreadcrumb([getLocale('titles.developers'), title]);
+/**
+ * Builds the breadcrumb for a page in the Guides section.
+ * @param {...string} titles - Titles of the levels below Guides, in order
+ * @returns {string} The breadcrumb, starting with Guides
+ */
+export const getGuidesTitle = (...titles) =>
+    genPageBreadcrumb([getLocale('titles.guides'), ...titles]);
 
-// export const getDevelopersTitle = (title = '') =>
-//     `${getLocale('titles.developers')}/${title}`;
+/**
+ * Builds the breadcrumb for a page in the Color Tools section.
+ * @param {...string} titles - Titles of the levels below Color Tools, in order
+ * @returns {string} The breadcrumb, starting with Color Tools
+ */
+export const getColorToolsTitle = (...titles) =>
+    genPageBreadcrumb([getLocale('titles.colorTools'), ...titles]);
 
 export const getDesignersTitle = (title = '') =>
     genPageBreadcrumb([getLocale('titles.designers'), title]);
@@ -25,8 +35,13 @@ export const getEveryoneTitle = (title = '') =>
 // export const getDesignersTitle = (title = '') =>
 //     `${getLocale('titles.designers')}/${title}`;
 
-export const getFoundationTitle = (title = '') =>
-    genPageBreadcrumb([getLocale('titles.foundation'), title]);
+/**
+ * Builds the breadcrumb for a page in the Foundation section.
+ * @param {...string} titles - Titles of the levels below Foundation, in order
+ * @returns {string} The breadcrumb, starting with Foundation
+ */
+export const getFoundationTitle = (...titles) =>
+    genPageBreadcrumb([getLocale('titles.foundation'), ...titles]);
 // export const getFoundationTitle = (title = '') =>
 //
 

@@ -19,7 +19,7 @@ import {
 } from '@driponfleek/bankai-lib-theme-utils';
 import { DynamicFormRow } from '@driponfleek/bankai-ui-layouts';
 // import { v4 as uuidv4 } from 'uuid';
-import { getColorSwatchData } from './utils/colorVariantsGenStoryUtils';
+import { getColorSwatchData } from '../../color-tools/utils/colorVariantsGenStoryUtils';
 import {
     genPaletteSeedsFile,
     getAutoMappedSeeds,

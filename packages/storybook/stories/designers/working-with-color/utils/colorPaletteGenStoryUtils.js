@@ -7,7 +7,7 @@ import {
     generateNeutralSeed,
     SEMANTIC_COLOR_TOKEN_NAMES,
 } from '@driponfleek/bankai-lib-theme-utils';
-import { getColorSwatchData } from './colorVariantsGenStoryUtils';
+import { getColorSwatchData } from '../../../color-tools/utils/colorVariantsGenStoryUtils';
 
 const {
     ANALOGOUS,

@@ -5,9 +5,22 @@ import { mergeConfig } from 'vite';
 //     return dirname(require.resolve(join(value, 'package.json')));
 // }
 
+// Pages still being built show only in local dev (`storybook dev`), so the
+// published Storybook, built with `storybook build`, leaves them out until
+// they ship. Remove a folder from this list when its page is ready.
+const WIP_STORY_DIRS = ['theme-builder'];
+const isDevServer = process.argv.includes('dev');
+const wipStories = WIP_STORY_DIRS.map(
+    (dir) => `../stories/${dir}/**/*.stories.@(js|jsx)`,
+);
+
 /** @type { import('@storybook/react-vite').StorybookConfig } */
 const config = {
-    stories: ['../stories/**/**/*.mdx', '../stories/**/**/*.stories.@(js|jsx)'],
+    stories: [
+        '../stories/**/**/*.mdx',
+        `../stories/!(${WIP_STORY_DIRS.join('|')})/**/*.stories.@(js|jsx)`,
+        ...(isDevServer ? wipStories : []),
+    ],
 
     addons: [
         '@storybook/addon-links',
@@ -62,10 +75,20 @@ const config = {
         {
             method: 'alphabetical',
             order: [
-                'Foundation',
-                ['Guiding Principles', 'Accessibility'],
                 'Components',
-                'Developers',
+                'Guides',
+                'Foundation',
+                [
+                    'Guiding Principles',
+                    'Accessibility',
+                    'Color',
+                    'Design Tokens',
+                    'Iconography',
+                    'Structure',
+                ],
+                'Builders',
+                'Color Tools',
+                // Pages the Theme Builder replaces; removed once it ships
                 'Designers',
                 'Everyone',
                 '*',
