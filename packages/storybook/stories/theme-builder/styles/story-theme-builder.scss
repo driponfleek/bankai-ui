@@ -1,6 +1,65 @@
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
 // ========================================================
 // Theme Builder page
 // ========================================================
+// The page fills the viewport and never grows past it: each step's
+// content handles its own scrolling, so the tab bar stays in view
 .bankai-sb-theme-builder {
-    // Page-specific layout styles go here
+    @include bankai-flex-column;
+    padding: 0;
+    overflow: hidden;
+
+    .bankai-sb-layout__content {
+        padding: 0;
+    }
+
+    .bankai-sb-layout__inner {
+        @include bankai-flex-column;
+        background: transparent;
+        width: 100%;
+        min-height: 0;
+        border-radius: 0;
+        box-shadow: none;
+        flex: 1 1 auto;
+    }
+
+    .bankai-sb-layout__header {
+        border-radius: 0;
+        flex: none;
+    }
+
+    .bankai-sb-layout__content {
+        @include bankai-flex-column;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    &__steps {
+        @include bankai-flex-column;
+        flex: 1 1 auto;
+        min-height: 0;
+
+        .bankai-tab-panel {
+            background: transparent;
+        }
+
+        .bankai-tabs__content-container {
+            @include bankai-flex-column;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .bankai-tab-panel:not([hidden]) {
+            @include bankai-flex-column;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .bankai-sb-theme-builder-step {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+    }
 }
