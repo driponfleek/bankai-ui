@@ -1,0 +1,14 @@
+{
+  "components": {
+    "color-tools-color-variants-generator": {
+      "id": "color-tools-color-variants-generator",
+      "path": "./stories/color-tools/ColorVariantsGenerator.stories.js",
+      "name": "ColorVariantsGenerator",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/color-tools/ColorVariantsGenerator.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/color-tools/ColorVariantsGenerator.stories.js:\nimport StoryColorVariantsGen from './StoryColorVariantsGen';\n\nexport default {\n    title: 'Color Tools/Color Variants Generator',\n};\n\nexport const ColorVariantsGenerator = {\n    name: 'Color Variants Generator',\n    render: StoryColorVariantsGen,\n    tags: ['no-panel'],\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n    },\n};\n"
+      }
+    }
+  }
+}

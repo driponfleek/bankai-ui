@@ -1,0 +1,14 @@
+{
+  "components": {
+    "foundation-design-tokens": {
+      "id": "foundation-design-tokens",
+      "path": "./stories/foundation/tokens/WhatAreDesignTokens.stories.js",
+      "name": "DesignTokens",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/foundation/tokens/WhatAreDesignTokens.stories.js: (3:0)\n> 3 | export default {\n    | ^\n\n./stories/foundation/tokens/WhatAreDesignTokens.stories.js:\nimport StoryWhatAreDesignTokens from './StoryWhatAreDesignTokens';\n\nexport default {\n    title: 'Foundation/Design Tokens',\n};\n\nexport const WhatAreDesignTokens = {\n    name: 'What Are Design Tokens',\n    render: StoryWhatAreDesignTokens,\n    tags: ['no-panel'],\n    parameters: {\n        a11y: {\n            disable: true,\n        },\n        actions: {\n            disable: true,\n        },\n    },\n};\n"
+      }
+    }
+  }
+}

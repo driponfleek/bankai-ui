@@ -1,56 +1,6 @@
 {
   "v": 1,
   "components": {
-    "foundation": {
-      "id": "foundation",
-      "name": "Foundation",
-      "docgen": {
-        "$ref": "../services/core/docgen/foundation.json#/components/foundation"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/foundation.json#/components/foundation"
-      }
-    },
-    "foundation-accessibility": {
-      "id": "foundation-accessibility",
-      "name": "Accessibility",
-      "docgen": {
-        "$ref": "../services/core/docgen/foundation-accessibility.json#/components/foundation-accessibility"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/foundation-accessibility.json#/components/foundation-accessibility"
-      }
-    },
-    "foundation-color": {
-      "id": "foundation-color",
-      "name": "Color",
-      "docgen": {
-        "$ref": "../services/core/docgen/foundation-color.json#/components/foundation-color"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/foundation-color.json#/components/foundation-color"
-      }
-    },
-    "foundation-iconography": {
-      "id": "foundation-iconography",
-      "name": "Iconography",
-      "docgen": {
-        "$ref": "../services/core/docgen/foundation-iconography.json#/components/foundation-iconography"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/foundation-iconography.json#/components/foundation-iconography"
-      }
-    },
-    "foundation-structure": {
-      "id": "foundation-structure",
-      "name": "Structure",
-      "docgen": {
-        "$ref": "../services/core/docgen/foundation-structure.json#/components/foundation-structure"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/foundation-structure.json#/components/foundation-structure"
-      }
-    },
     "components-accordions": {
       "id": "components-accordions",
       "name": "BankaiAccordion",
@@ -251,14 +201,94 @@
         "$ref": "../services/core/story-docs/components-typography.json#/components/components-typography"
       }
     },
-    "developers-best-practices": {
-      "id": "developers-best-practices",
-      "name": "BestPractices",
+    "guides-developer-best-practices": {
+      "id": "guides-developer-best-practices",
+      "name": "DeveloperBestPractices",
       "docgen": {
-        "$ref": "../services/core/docgen/developers-best-practices.json#/components/developers-best-practices"
+        "$ref": "../services/core/docgen/guides-developer-best-practices.json#/components/guides-developer-best-practices"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/developers-best-practices.json#/components/developers-best-practices"
+        "$ref": "../services/core/story-docs/guides-developer-best-practices.json#/components/guides-developer-best-practices"
+      }
+    },
+    "foundation": {
+      "id": "foundation",
+      "name": "Foundation",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation.json#/components/foundation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation.json#/components/foundation"
+      }
+    },
+    "foundation-accessibility": {
+      "id": "foundation-accessibility",
+      "name": "Accessibility",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-accessibility.json#/components/foundation-accessibility"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-accessibility.json#/components/foundation-accessibility"
+      }
+    },
+    "foundation-color": {
+      "id": "foundation-color",
+      "name": "Color",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-color.json#/components/foundation-color"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-color.json#/components/foundation-color"
+      }
+    },
+    "foundation-design-tokens": {
+      "id": "foundation-design-tokens",
+      "name": "DesignTokens",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-design-tokens.json#/components/foundation-design-tokens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-design-tokens.json#/components/foundation-design-tokens"
+      }
+    },
+    "foundation-design-tokens-color": {
+      "id": "foundation-design-tokens-color",
+      "name": "Color",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-design-tokens-color.json#/components/foundation-design-tokens-color"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-design-tokens-color.json#/components/foundation-design-tokens-color"
+      }
+    },
+    "foundation-iconography": {
+      "id": "foundation-iconography",
+      "name": "Iconography",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-iconography.json#/components/foundation-iconography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-iconography.json#/components/foundation-iconography"
+      }
+    },
+    "foundation-structure": {
+      "id": "foundation-structure",
+      "name": "Structure",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-structure.json#/components/foundation-structure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-structure.json#/components/foundation-structure"
+      }
+    },
+    "color-tools-color-variants-generator": {
+      "id": "color-tools-color-variants-generator",
+      "name": "ColorVariantsGenerator",
+      "docgen": {
+        "$ref": "../services/core/docgen/color-tools-color-variants-generator.json#/components/color-tools-color-variants-generator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/color-tools-color-variants-generator.json#/components/color-tools-color-variants-generator"
       }
     },
     "designers-working-with-color": {
