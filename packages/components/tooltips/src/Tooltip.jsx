@@ -28,6 +28,7 @@ import './styles/tooltip.scss';
  * @param {boolean} [props.shouldEnableInlinePositioning] - Whether to enable inline positioning for text selections
  * @param {boolean} [props.shouldHideOnClick] - Whether clicking the trigger hides the tooltip
  * @param {boolean} [props.shouldShowOnCreate] - Whether to show the tooltip immediately on creation
+ * @param {boolean} [props.shouldWrapChildrenInBtn] - Whether to wrap children in the tooltip's own trigger button. Set to false when the child is already interactive (e.g. a Button), so buttons aren't nested; the child must accept a ref
  * @param {Object} [props.popperOptions] - Options passed directly to Popper.js
  * @param {Object} [props.aria] - ARIA configuration object (supports `content` and `expanded`)
  * @param {string|Element|Function} [props.appendTo] - Element or selector to append the tooltip to
@@ -64,6 +65,7 @@ const Tooltip = (props) => {
         shouldEnableInlinePositioning = false,
         shouldHideOnClick = false,
         shouldShowOnCreate = false,
+        shouldWrapChildrenInBtn = true,
         sticky = false,
         touch = true,
         onAfterUpdate = Tooltip.onAfterUpdate,
@@ -130,14 +132,18 @@ const Tooltip = (props) => {
             theme="bankai"
             content={renderTooltipContent()}
         >
-            <button
-                className={`${baseCls}__trigger`}
-                aria-label={ariaLabel}
-                type="button"
-                disabled={isDisabled}
-            >
-                {children}
-            </button>
+            {shouldWrapChildrenInBtn ? (
+                <button
+                    className={`${baseCls}__trigger`}
+                    aria-label={ariaLabel}
+                    type="button"
+                    disabled={isDisabled}
+                >
+                    {children}
+                </button>
+            ) : (
+                children
+            )}
         </Tippy>
     );
 };
