@@ -1,1 +1,0 @@
-import{j as r}from"./iframe-DLH6ueBt.js";import{r as c,c as o,b as i}from"./shared-DObAxqtb.js";const n=s=>{const{contextCls:e,className:a,...t}=s;return r.jsx(c,{...t,className:o(`${i}-circle-question`,a,e)})};export{n as B};
