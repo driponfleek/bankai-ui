@@ -1,0 +1,19 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-contrast-badge {
+    @include bankai-flex-row;
+    white-space: nowrap;
+    gap: bankai-to-rem($bankai-core-spacing-01x);
+    align-items: center;
+
+    &__icon {
+        @include bankai-flex-row;
+        height: 1lh;
+        align-items: center;
+    }
+}

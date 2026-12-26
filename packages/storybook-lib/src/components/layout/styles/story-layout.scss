@@ -21,6 +21,10 @@ body,
 }
 /* stylelint-enable selector-max-id */
 
+html {
+    overflow: hidden;
+}
+
 .sb-show-main.sb-main-padded {
     padding: 0;
 }

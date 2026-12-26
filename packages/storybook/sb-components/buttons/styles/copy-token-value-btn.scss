@@ -1,6 +1,7 @@
 // ========================================================
 // Dependencies
 // ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/a11y';
 @use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout';
 @use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils';
 @use '@driponfleek/bankai-lib-theme-utils/src/styles/utils/theme-utils';
@@ -21,6 +22,10 @@
         &__icon-container-inner {
             display: block;
         }
+    }
+
+    &__status {
+        @include a11y.bankai-visibly-hidden;
     }
 
     &--copied {

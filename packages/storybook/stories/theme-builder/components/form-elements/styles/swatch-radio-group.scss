@@ -1,0 +1,89 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/a11y' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/states' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-swatch-radio-group {
+    @include bankai-flex-row;
+    align-items: flex-start;
+    gap: bankai-to-rem($bankai-core-spacing-halfx);
+
+    &__option {
+        @include bankai-flex-column;
+        min-width: 0;
+        cursor: pointer;
+        position: relative;
+        flex: 1 1 0;
+        align-items: center;
+
+        // The default shares the row like the others, but never gets
+        // narrower than its text
+        &--labeled {
+            min-width: max-content;
+        }
+    }
+
+    // Hidden but still focusable and in the tab order; the ring shows focus
+    &__input {
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        position: absolute;
+        opacity: 0;
+    }
+
+    // Transparent border keeps the size the same when checked
+    &__ring {
+        width: 100%;
+        box-sizing: border-box;
+        padding: bankai-to-rem($bankai-core-spacing-halfx);
+        border: 2px solid transparent;
+        border-radius: bankai-to-rem($bankai-core-radius-02x);
+        transition: box-shadow 0.15s ease-in-out;
+        display: block;
+    }
+
+    &__input:checked + &__ring {
+        border-color: var(--bankai-semantic-color-text);
+    }
+
+    &__input:focus-visible + &__ring {
+        @include bankai-focus-state-inner-outer-box-shadow;
+    }
+
+    // Checked keeps its text-colored border while focused
+    &__input:checked:focus-visible + &__ring {
+        border-color: var(--bankai-semantic-color-text);
+    }
+
+    &__swatch {
+        display: block;
+        height: bankai-to-rem($bankai-core-spacing-08x);
+        box-sizing: border-box;
+        border: 1px solid var(--bankai-semantic-color-accessible-border);
+        border-radius: bankai-to-rem($bankai-core-radius-01x);
+    }
+
+    &__text {
+        @include bankai-sub-text;
+        margin-top: bankai-to-rem($bankai-core-spacing-quarterx);
+    }
+
+    &__divider {
+        width: 1px;
+        background-color: var(--bankai-semantic-color-accessible-border);
+        margin: 0 bankai-to-rem($bankai-core-spacing-01x);
+        flex: 0 0 auto;
+        align-self: stretch;
+    }
+
+    &__sr-only {
+        @include bankai-visibly-hidden;
+    }
+}

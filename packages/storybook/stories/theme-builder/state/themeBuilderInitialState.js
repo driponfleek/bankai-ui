@@ -1,7 +1,11 @@
 /* eslint-disable import-x/prefer-default-export */
 import { COLOR_HARMONIES } from '@driponfleek/bankai-lib-color-utils';
 import { SEMANTIC_COLOR_TOKEN_NAMES } from '@driponfleek/bankai-lib-theme-utils';
-import { SEED_KEYS } from '../const/themeBuilderConst';
+import {
+    RADIUS_SHAPES,
+    SEED_KEYS,
+    STYLE_FAMILIES,
+} from '../const/themeBuilderConst';
 
 const {
     SEMANTIC_COLOR_CANVAS_BRAND,
@@ -27,6 +31,8 @@ const {
  */
 export const THEME_BUILDER_INITIAL_STATE = {
     settings: {
+        styleFamily: STYLE_FAMILIES.MODERN,
+        shape: RADIUS_SHAPES.MEDIUM,
         shouldAutoCorrectForA11y: true,
         shouldUnderlineLinks: false,
     },
@@ -50,9 +56,10 @@ export const THEME_BUILDER_INITIAL_STATE = {
         btnSecondary: SEMANTIC_COLOR_SECONDARY,
         formInputs: SEMANTIC_COLOR_PRIMARY,
         formMenus: SEMANTIC_COLOR_PRIMARY,
-        loadingIconAccent: SEMANTIC_COLOR_ACCENT_PRIMARY,
         loadingIconPrimary: SEMANTIC_COLOR_PRIMARY,
         loadingIconSecondary: SEMANTIC_COLOR_SECONDARY,
+        // The library's loadingIconAccent until it's renamed to tertiary
+        loadingIconTertiary: SEMANTIC_COLOR_ACCENT_PRIMARY,
         tabs: SEMANTIC_COLOR_PRIMARY,
         toggleInputs: SEMANTIC_COLOR_PRIMARY,
         toggleSwitch: SEMANTIC_COLOR_PRIMARY,

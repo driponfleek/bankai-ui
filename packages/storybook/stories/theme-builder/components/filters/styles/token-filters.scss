@@ -1,0 +1,27 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-token-filters {
+    @include bankai-flex-row;
+    flex-wrap: wrap;
+    gap: bankai-to-rem($bankai-core-spacing-03x);
+    align-items: center;
+
+    &__search {
+        min-width: 0;
+        flex: 1 1 bankai-to-rem($bankai-core-spacing-12-x * 4);
+    }
+
+    &__group {
+        min-width: 0;
+        flex: 0 1 bankai-to-rem($bankai-core-spacing-12-x * 5);
+    }
+
+    &__failing-only {
+        flex: 0 0 auto;
+    }
+}

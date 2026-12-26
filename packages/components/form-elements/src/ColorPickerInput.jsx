@@ -68,6 +68,8 @@ const ColorPickerInput = (props) => {
     const handleColorPickerClose = () => {
         setShouldShowPicker(false);
     };
+    // TODO: Move the Escape and click-outside checks into helper-utils
+    // (getIsEscapeKey, getIsEvtOutsideEl) and share them; see the task list
     const handleKeyDown = useCallback(
         (evt) => {
             if (

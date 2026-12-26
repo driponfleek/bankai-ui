@@ -1,0 +1,23 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/effects' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+
+.bankai-sb-theme-builder-step-layout-with-preview {
+    &__previews {
+        @include bankai-shadow-elevation-low;
+        min-width: 0;
+        background-color: var(--bankai-semantic-color-canvas);
+        border: 1px solid var(--bankai-semantic-color-decorative-border);
+        border-radius: bankai-to-rem($bankai-core-radius-02x);
+        overflow: hidden auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        .bankai-sb-theme-builder-preview + .bankai-sb-theme-builder-preview {
+            border-left: 1px solid var(--bankai-semantic-color-decorative-border);
+        }
+    }
+}

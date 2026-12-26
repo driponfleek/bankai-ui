@@ -5,7 +5,6 @@
 @use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
 @use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
 @use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
-@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
 
 .bankai-sb-theme-builder-tab-bar {
     @include bankai-flex-row;
@@ -23,8 +22,6 @@
         padding-bottom: bankai-to-rem($bankai-core-spacing-02-x);
     }
 
-    // The tabs and the lock message sit together, so the message reads
-    // as part of the locked tabs rather than of the actions
     &__steps {
         @include bankai-flex-row;
         flex: 1 1 auto;

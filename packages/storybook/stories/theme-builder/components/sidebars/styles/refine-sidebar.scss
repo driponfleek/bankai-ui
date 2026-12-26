@@ -1,0 +1,11 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-theme-builder-refine-sidebar {
+    .bankai-sb-theme-builder-sidebar-tile + .bankai-accordion {
+        margin-top: bankai-to-rem($bankai-core-spacing-03x);
+    }
+}
