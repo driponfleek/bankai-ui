@@ -1,0 +1,1 @@
+import{j as a}from"./iframe-Abm2LPWE.js";import{c as e}from"./localeUtils-DLd2wQi7.js";import{a as r}from"./BannerInfo-Dw8KY9rC.js";const m=s=>{const{contextCls:n,...t}=s;return a.jsx(r,{...t,contextCls:e("bankai-banner--affirmative",n)})},b=s=>{const{contextCls:n,...t}=s;return a.jsx(r,{...t,contextCls:e("bankai-banner--danger",n)})};export{m as B,b as a};

@@ -1,1 +1,0 @@
-import{j as l}from"./iframe-Bwtjv6M8.js";import{a as o,c as r,b as m}from"./shared-Cabq7_zr.js";const i=s=>{const{contextCls:a,className:t,...e}=s;return l.jsx(o,{...e,className:r(`${m}-plus`,t,a)})};export{i as B};
