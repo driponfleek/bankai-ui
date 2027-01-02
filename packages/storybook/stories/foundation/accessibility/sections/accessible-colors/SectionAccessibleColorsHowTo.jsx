@@ -7,18 +7,18 @@ import {
 import SectionStep1 from './SectionAccessibleColorsHowToS1';
 import SectionStep2 from './SectionAccessibleColorsHowToS2';
 import SectionStep3 from './SectionAccessibleColorsHowToS3';
-
-// Const
 import SectionFinalResult from './SectionFinalResult';
+
+// Utils
 import { getHowWeGetAccessibleColorsData } from '../../utils/guideUtils';
+import { getLocale } from '../../../../../utils/localeUtils';
+
+// Constants
 import {
     TEXT_COLOR_NAME,
     BG_COLOR_NAME,
     TEXT_CONTRAST_RATIO,
 } from '../../const/guideConst';
-
-// Utils
-import { getLocale } from '../../../../../utils/localeUtils';
 
 /**
  * @param {Object} props

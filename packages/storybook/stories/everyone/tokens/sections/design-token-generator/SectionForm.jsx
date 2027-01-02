@@ -8,13 +8,17 @@ import { StorySection, StickySection } from '@driponfleek/bankai-lib-storybook';
 // import CanvasVariantSwatch from '../../components/design-token-gen/CanvasVariantSwatch';
 import DesignTokenColorPicker from '../../components/design-token-gen/DesignTokenColorPicker';
 import CheckboxField from '../../../../../sb-components/form-elements/CheckboxField';
-import { FIELD_IDS } from '../../const/designTokenGenConst';
+
+// Utils
+import { getLocale } from '../../../../../utils/localeUtils';
 import {
     getCanLinksBeUnunderlined,
     // getCanvasVariantOps,
     getMode,
 } from '../../utils/designTokenGenStoryUtils';
-import { getLocale } from '../../../../../utils/localeUtils';
+
+// Constants
+import { FIELD_IDS } from '../../const/designTokenGenConst';
 
 const LOCALE_PREFIX = 'stories.everyone.designTokens.designTokenGenerator';
 

@@ -1,3 +1,6 @@
+import { THEME_BUILDER_INITIAL_STATE } from '../../state/themeBuilderInitialState';
+
+// Utils
 import {
     getAreSeedsComplete,
     getHasAnySettings,
@@ -5,8 +8,10 @@ import {
     getResolvedSeeds,
     getUnsetSeedCount,
 } from '../themeBuilderStateUtils';
+
+// Constants
 import { SEED_KEYS } from '../../const/themeBuilderConst';
-import { THEME_BUILDER_INITIAL_STATE } from '../../state/themeBuilderInitialState';
+
 import {
     mockAdjustedState,
     mockBrandColor,

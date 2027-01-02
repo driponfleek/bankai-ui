@@ -72,6 +72,7 @@ const BadgeCompPreview = (props) => {
                 variant ? `${variantLowercase}-` : ''
             }preview`}
         >
+            {/* eslint-disable-next-line react-hooks/static-components -- Removed with the old generators in chore/remove-old-generators */}
             <Comp>Badge Text</Comp>
         </CompPreviewWithOps>
     );

@@ -1,10 +1,4 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { getBtnStoryPlaygroundComp } from './utils/storyUtils';
-import {
-    BTNS_STORY_SUB_TITLE,
-    PKG_JSON,
-    BUTTON_VARIANTS,
-} from './const/storyConst';
 import SectionDesign from './sections/SectionDesign';
 import SectionImplementation from './sections/SectionImplementation';
 import SectionOverview from './sections/button-primary/SectionOverview';
@@ -14,6 +8,13 @@ import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import {
+    BTNS_STORY_SUB_TITLE,
+    PKG_JSON,
+    BUTTON_VARIANTS,
+} from './const/storyConst';
 
 const { PRIMARY } = BUTTON_VARIANTS;
 
@@ -27,11 +28,7 @@ const StoryButtonPrimary = (props) => {
             title={getLocale('stories.components.buttons.buttonPrimary.title')}
             subTitle={BTNS_STORY_SUB_TITLE}
         >
-            <SectionPlayground
-                {...props}
-                variant={PRIMARY}
-                getPlaygroundComp={getBtnStoryPlaygroundComp}
-            />
+            <SectionPlayground {...props} variant={PRIMARY} />
             <SectionOverview />
             <SectionImplementation {...props} variant="Primary" />
             <SectionUsage />

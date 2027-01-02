@@ -19,6 +19,14 @@ import {
 } from '@driponfleek/bankai-lib-theme-utils';
 import { DynamicFormRow } from '@driponfleek/bankai-ui-layouts';
 // import { v4 as uuidv4 } from 'uuid';
+import SectionStatusPalette from './sections/color-palette-generator/SectionStatusPalette';
+import SectionPalette from './sections/color-palette-generator/SectionPalette';
+import SectionPaletteChoices from './sections/color-palette-generator/SectionPaletteChoices';
+import PaletteGenActions from './components/PaletteGenActions';
+import StoryLayout from '../../../sb-components/layout/StoryLayout';
+import ColorPickerField from '../../../sb-components/form-elements/ColorPickerField';
+
+// Utils
 import { getColorSwatchData } from '../../color-tools/utils/colorVariantsGenStoryUtils';
 import {
     genPaletteSeedsFile,
@@ -33,13 +41,9 @@ import {
     harmonyDropdownOps,
     initialState,
 } from './utils/colorPaletteGenStoryUtils';
+
+// Constants
 import { STORY_SUB_TITLE } from './const/storyConst';
-import SectionStatusPalette from './sections/color-palette-generator/SectionStatusPalette';
-import SectionPalette from './sections/color-palette-generator/SectionPalette';
-import SectionPaletteChoices from './sections/color-palette-generator/SectionPaletteChoices';
-import PaletteGenActions from './components/PaletteGenActions';
-import StoryLayout from '../../../sb-components/layout/StoryLayout';
-import ColorPickerField from '../../../sb-components/form-elements/ColorPickerField';
 
 // Styles
 import './styles/story-color-palette-gen.scss';

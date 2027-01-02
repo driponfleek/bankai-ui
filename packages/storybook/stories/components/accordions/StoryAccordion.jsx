@@ -1,5 +1,4 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 import ExampleDynamicItems from './components/ExampleDynamicItems';
 import SectionExamples from './sections/SectionExamples';
 import SectionFurtherReading from './sections/SectionFurtherReading';
@@ -10,6 +9,9 @@ import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 
 // Styles
 import './styles/story-accordions.scss';

@@ -10,11 +10,13 @@ import StepReviewAndExport from './components/steps/StepReviewAndExport';
 import ThemeBuilderContext from './context/ThemeBuilderContext';
 import themeBuilderReducer from './state/themeBuilderReducer';
 import { THEME_BUILDER_INITIAL_STATE } from './state/themeBuilderInitialState';
-import { THEME_BUILDER_ACTIONS } from './state/themeBuilderActionTypes';
+
+// Utils
 import { getAreSeedsComplete } from './utils/themeBuilderStateUtils';
 import { getLocale } from '../../utils/localeUtils';
 
 // Constants
+import { THEME_BUILDER_ACTIONS } from './const/themeBuilderActionTypesConst';
 import {
     LOCALE_PREFIX,
     LOCK_MESSAGE_ID,

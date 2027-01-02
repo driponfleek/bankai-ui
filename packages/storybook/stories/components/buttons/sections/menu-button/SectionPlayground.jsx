@@ -1,10 +1,21 @@
 import {
+    MenuButton,
+    MenuButtonPrimary,
+    MenuButtonSecondary,
+} from '@driponfleek/bankai-ui-buttons';
+import {
     StorySection,
     ComponentPreview,
 } from '@driponfleek/bankai-lib-storybook';
 
-// Utils
-import { getMenuBtnStoryPlaygroundComp } from '../../utils/storyUtils';
+// Constants
+import { BUTTON_VARIANTS } from '../../const/storyConst';
+
+const { PRIMARY, SECONDARY } = BUTTON_VARIANTS;
+const VARIANT_COMPS = {
+    [PRIMARY]: MenuButtonPrimary,
+    [SECONDARY]: MenuButtonSecondary,
+};
 
 /**
  * @param {Object} props
@@ -12,12 +23,12 @@ import { getMenuBtnStoryPlaygroundComp } from '../../utils/storyUtils';
  */
 const SectionPlayground = (props) => {
     const { variant, ...rest } = props;
-    const Button = getMenuBtnStoryPlaygroundComp(variant);
+    const ButtonComp = VARIANT_COMPS[variant] ?? MenuButton;
 
     return (
         <StorySection>
             <ComponentPreview shouldCheckA11Y>
-                <Button {...rest} />
+                <ButtonComp {...rest} />
             </ComponentPreview>
         </StorySection>
     );

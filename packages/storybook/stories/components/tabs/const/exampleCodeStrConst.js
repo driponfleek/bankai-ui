@@ -13,6 +13,24 @@ import { ButtonSecondary } from '@driponfleek/bankai-ui-buttons';
 import { BankaiX } from '@driponfleek/bankai-ui-icons';
 import { Tab, Tabs, TabsList, TabItem } from '@driponfleek/bankai-ui-tabs';
 
+// Mouse-only close button; keyboard users press Delete
+const RemovableTabCloseButton = ({ tabId, onRemove }) => {
+    const handleClick = () => {
+        onRemove(tabId);
+    };
+
+    return (
+        <button
+            type="button"
+            aria-hidden="true"
+            tabIndex={-1}
+            onClick={handleClick}
+        >
+            <BankaiX />
+        </button>
+    );
+};
+
 const [tabs, setTabs] = useState(initialTabs);
 const [activeTabId, setActiveTabId] = useState(initialTabs[0].id);
 
@@ -27,18 +45,10 @@ const handleAddTab = () => {
     setActiveTabId(newTab.id);
 };
 
-// Mouse-only close button; keyboard users press Delete
 const renderRemovableTab = (tabProps, { id }) => (
     <div className="removable-tab" role="presentation">
         <Tab {...tabProps} />
-        <button
-            type="button"
-            aria-hidden="true"
-            tabIndex={-1}
-            onClick={() => handleTabRemove(id)}
-        >
-            <BankaiX />
-        </button>
+        <RemovableTabCloseButton tabId={id} onRemove={handleTabRemove} />
     </div>
 );
 

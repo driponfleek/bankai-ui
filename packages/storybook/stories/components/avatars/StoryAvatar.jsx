@@ -1,11 +1,13 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 import SectionImplementation from './sections/avatar/SectionImplementation';
 import SectionPlayground from './sections/avatar/SectionPlayground';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 
 const StoryAvatar = (props) => {
     const baseCls = genSBBaseCls('avatar');

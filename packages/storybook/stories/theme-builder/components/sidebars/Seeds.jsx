@@ -17,10 +17,10 @@ import {
 } from '@driponfleek/bankai-ui-layouts';
 import { Paragraph } from '@driponfleek/bankai-ui-typography';
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import useThemeBuilder from '../../hooks/useThemeBuilder';
-import useFindColorsPalette from '../../hooks/useFindColorsPalette';
 import SeedField from './SeedField';
 import SeedsAutoMap from './SeedsAutoMap';
+import useThemeBuilder from '../../hooks/useThemeBuilder';
+import useFindColorsPalette from '../../hooks/useFindColorsPalette';
 
 // Utils
 import { getLocale } from '../../../../utils/localeUtils';
@@ -37,7 +37,7 @@ import {
     SEED_FIELD_GROUPS,
     SEED_OPTION_KEYS,
 } from '../../const/themeBuilderConst';
-import { THEME_BUILDER_ACTIONS } from '../../state/themeBuilderActionTypes';
+import { THEME_BUILDER_ACTIONS } from '../../const/themeBuilderActionTypesConst';
 
 // Styles
 import './styles/seeds.scss';

@@ -4,6 +4,7 @@ import AccordionHeader from '../AccordionHeader';
 import AccordionItem from '../AccordionItem';
 import AccordionPanel from '../AccordionPanel';
 import AccordionTrigger from '../AccordionTrigger';
+import RemoveItemButton from './RemoveItemButton';
 
 const RemovableAccordion = (props) => {
     const { initialIds = [], ...rest } = props;
@@ -19,9 +20,7 @@ const RemovableAccordion = (props) => {
                 <AccordionItem key={id} id={id}>
                     <AccordionHeader>
                         <AccordionTrigger>{id}</AccordionTrigger>
-                        <button type="button" onClick={() => removeItem(id)}>
-                            {`Remove ${id}`}
-                        </button>
+                        <RemoveItemButton itemId={id} onRemove={removeItem} />
                     </AccordionHeader>
                     <AccordionPanel>{`${id} content`}</AccordionPanel>
                 </AccordionItem>

@@ -230,6 +230,45 @@ $duration-reduced: 100ms;
     }
 }
 
+// In an AccordionHeader the trigger stands for the whole row: a click anywhere in it toggles, and the row shows the focus ring
+@mixin bar-header() {
+    .bankai-accordion-header {
+        transition: box-shadow 0.15s ease-in-out;
+        position: relative;
+
+        // Above the stretched trigger, so they stay clickable
+        > :not(.bankai-accordion-trigger-heading, .bankai-accordion-trigger) {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bankai-accordion-trigger::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+
+        .bankai-accordion-trigger:focus-visible {
+            box-shadow: none;
+        }
+
+        &:has(.bankai-accordion-trigger:focus-visible) {
+            @include states.bankai-focus-state-inner-outer-box-shadow;
+        }
+
+        @media (forced-colors: active) {
+            .bankai-accordion-trigger:focus-visible {
+                outline: none;
+            }
+
+            &:has(.bankai-accordion-trigger:focus-visible) {
+                outline: 2px solid CanvasText;
+                outline-offset: 2px;
+            }
+        }
+    }
+}
+
 // Hover fills the whole bar: the trigger alone, or the whole header when there is one
 @mixin bar-hover($radius) {
     .bankai-accordion-header {

@@ -237,6 +237,23 @@ describe('<Tabs />', () => {
         expect(getTab('Two')).toHaveAttribute('aria-selected', 'true');
     });
 
+    it('should move focus again when a later Delete focuses the same tab', async () => {
+        const { user } = render(
+            <RemovableTabs
+                initialTabs={[...defaultTabs, { id: 'four', text: 'Four' }]}
+            />,
+        );
+
+        await user.click(getTab('Two'));
+        await user.keyboard('{Delete}');
+        expect(getTab('Three')).toHaveFocus();
+
+        await user.click(getTab('Four'));
+        await user.keyboard('{Delete}');
+        expect(getTab('Three')).toHaveFocus();
+        expect(getTab('Three')).toHaveAttribute('aria-selected', 'true');
+    });
+
     it('should ignore Delete when onTabRemove is not provided', async () => {
         const { user } = render(<Tabs>{renderPanels(defaultTabs)}</Tabs>);
 

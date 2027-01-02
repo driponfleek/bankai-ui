@@ -1,7 +1,3 @@
-import {
-    STORY_SUB_TITLE,
-    BASE_CLS_NAMING_CONVENTION_STRAT,
-} from './const/storyConst';
 import SectionIntro from './sections/naming-convention-and-strat/SectionIntro';
 import SectionComponentTokens from './sections/naming-convention-and-strat/SectionComponentTokens';
 import SectionCoreTokens from './sections/naming-convention-and-strat/SectionCoreTokens';
@@ -11,6 +7,12 @@ import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import {
+    STORY_SUB_TITLE,
+    BASE_CLS_NAMING_CONVENTION_STRAT,
+} from './const/storyConst';
 
 const StoryDesignTokenNamingConventionAndStrat = () => {
     return (

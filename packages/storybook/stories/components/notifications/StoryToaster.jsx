@@ -1,12 +1,14 @@
 import { useRef } from 'react';
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { toasterInit } from './utils/toasterStoryUtils';
-import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 import SectionPlayground from './sections/SectionPlayground';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
+import { toasterInit } from './utils/toasterStoryUtils';
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 
 /**
  * @param {Object} props

@@ -23,7 +23,7 @@ const ExampleVariants = () => {
                 styles. Card shows each item as a card, Tree leads with a
                 turning chevron, and Link looks like a Show more link.
                 AccordionLink leaves out headings, since a lone Show details
-                toggle isn't a section heading.
+                toggle isn&apos;t a section heading.
             </Paragraph>
             <ComponentPreviewWithCodeBlock
                 codeString={CODE_STR_VARIANTS}

@@ -235,7 +235,7 @@ export const getAccordionWarnings = (
 };
 
 export const getExpansionWarnings = (requestedIds, expandedIds, options) => {
-    const { isMultiExpand, shouldKeepOneExpanded, itemIds } = options;
+    const { isMultiExpand, itemIds } = options;
     const warnings = [];
     const requestedItemIds = getUniqueIds(requestedIds).filter((id) =>
         itemIds.includes(id),
@@ -244,17 +244,6 @@ export const getExpansionWarnings = (requestedIds, expandedIds, options) => {
     if (!isMultiExpand && requestedItemIds.length > 1) {
         warnings.push(
             `Only one item can be expanded unless isMultiExpand is set. Expanded "${expandedIds[0]}" and collapsed the rest.`,
-        );
-    }
-
-    if (
-        shouldKeepOneExpanded &&
-        itemIds.length &&
-        !requestedItemIds.length &&
-        requestedIds.length === 0
-    ) {
-        warnings.push(
-            'shouldKeepOneExpanded is set but no item was expanded. The first item was expanded.',
         );
     }
 

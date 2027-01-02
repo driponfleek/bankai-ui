@@ -94,6 +94,7 @@ const ButtonCompPreview = (props) => {
                 variant ? `-${variantLowercase}` : ''
             }${isDestructive ? `-destructive` : ''}-preview`}
         >
+            {/* eslint-disable-next-line react-hooks/static-components -- Removed with the old generators in chore/remove-old-generators */}
             <Comp text="Button Text" isDestructive={isDestructive} />
         </CompPreviewWithOps>
     );

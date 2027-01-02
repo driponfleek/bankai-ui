@@ -18,8 +18,10 @@ import {
     SectionTitle,
     genSBBaseCls,
 } from '@driponfleek/bankai-lib-storybook';
-import { getLocale } from '../../../../../utils/localeUtils';
 import ColorPaletteGenSwatch from '../../components/ColorPaletteGenSwatch';
+
+// Utils
+import { getLocale } from '../../../../../utils/localeUtils';
 import { getSwatchLabel } from '../../utils/colorPaletteGenStoryUtils';
 
 // Styles

@@ -4,8 +4,8 @@ import {
     AccordionTrigger,
 } from '@driponfleek/bankai-ui-accordions';
 import { FormLayout, FormLayoutSection } from '@driponfleek/bankai-ui-layouts';
-import useThemeBuilder from '../../hooks/useThemeBuilder';
 import RefineField from './RefineField';
+import useThemeBuilder from '../../hooks/useThemeBuilder';
 
 // Utils
 import { getLocale } from '../../../../utils/localeUtils';
@@ -13,7 +13,7 @@ import { getBrandSeedOptions } from '../../utils/themeBuilderOptionsUtils';
 
 // Constants
 import { LOCALE_PREFIX } from '../../const/themeBuilderConst';
-import { THEME_BUILDER_ACTIONS } from '../../state/themeBuilderActionTypes';
+import { THEME_BUILDER_ACTIONS } from '../../const/themeBuilderActionTypesConst';
 
 const { SET_COMPONENT_SEED } = THEME_BUILDER_ACTIONS;
 

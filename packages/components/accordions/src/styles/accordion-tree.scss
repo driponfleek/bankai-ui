@@ -48,5 +48,6 @@
     }
 
     @include shared.bar-hover(shared.token('accordion-border-radius'));
+    @include shared.bar-header;
     @include shared.panel-motion;
 }

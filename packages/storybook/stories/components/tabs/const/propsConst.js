@@ -179,7 +179,7 @@ export const TAB_PROPS = [
         type: 'object',
         isRequired: true,
         description:
-            'The props renderTab receives: role, id, ARIA attributes, tabIndex, ref and event handlers. Always spread them.',
+            'The props renderTab receives: role, id, ARIA attributes, tabIndex and event handlers. Always spread them.',
     },
     {
         name: 'text',

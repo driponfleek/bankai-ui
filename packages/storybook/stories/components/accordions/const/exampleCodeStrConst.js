@@ -88,16 +88,22 @@ import {
 import { Paragraph } from '@driponfleek/bankai-ui-typography';
 
 const accordion = useAccordionState({ isMultiExpand: true });
+const handleExpandAll = () => {
+    accordion.expandAll();
+};
+const handleCollapseAll = () => {
+    accordion.collapseAll();
+};
 
 <ButtonSecondary
     text="Expand all"
     isDisabled={!accordion.canExpandAll}
-    onClick={accordion.expandAll}
+    onClick={handleExpandAll}
 />
 <ButtonSecondary
     text="Collapse all"
     isDisabled={!accordion.canCollapseAll}
-    onClick={accordion.collapseAll}
+    onClick={handleCollapseAll}
 />
 <AccordionCard headingLvl={4} {...accordion.props}>
     ${ITEMS_CODE}

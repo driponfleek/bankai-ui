@@ -19,9 +19,7 @@ const Tab = (props) => {
         contextCls,
         isActive = false,
         isDisabled = false,
-        // eslint-disable-next-line no-unused-vars
         isFocused,
-        // eslint-disable-next-line no-unused-vars
         tabId,
         children,
         ref,

@@ -10,7 +10,6 @@ import './styles/tab-panel.scss';
  * @param {string} [props.tabId] - The consumer's ID for the panel's tab
  */
 const TabPanel = (props) => {
-    // eslint-disable-next-line no-unused-vars
     const { contextCls, isActive, tabId, children, ...rest } = props;
     const baseCls = 'bankai-tab-panel';
 
