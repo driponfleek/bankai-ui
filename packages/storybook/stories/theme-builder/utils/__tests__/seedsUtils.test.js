@@ -3,6 +3,7 @@ import { THEME_BUILDER_INITIAL_STATE } from '../../state/themeBuilderInitialStat
 // Utils
 import {
     genAutoMappedSeeds,
+    getAreSeedsComplete,
     getAutoMapText,
     getMappableSeedNames,
     genSeedColorOptions,
@@ -83,6 +84,16 @@ describe('getSeedCounts', () => {
 
     it('should count nothing empty when every seed is set', () => {
         expect(getSeedCounts(mockCompleteState).empty).toBe(0);
+    });
+});
+
+describe('getAreSeedsComplete', () => {
+    it('should return false while any seed is empty', () => {
+        expect(getAreSeedsComplete(mockParentsOnlyState)).toBe(false);
+    });
+
+    it('should return true when every seed has a color', () => {
+        expect(getAreSeedsComplete(mockCompleteState)).toBe(true);
     });
 });
 

@@ -71,13 +71,12 @@ const ColorSuggestions = (props) => {
                 ))}
             </DynamicFormRow>
             {isOpen && (
-                // TODO: Switch to i18next interpolation
                 <AdjustColor
                     colors={genAdjustOptions(openSuggestion.hex)}
                     defaultColor={openSuggestion.hex}
-                    legend={getLocale(
-                        `${LOCALE_PREFIX}.adjustColor.legend`,
-                    ).replace('{name}', openSuggestion.label)}
+                    legend={getLocale(`${LOCALE_PREFIX}.adjustColor.legend`, {
+                        name: openSuggestion.label,
+                    })}
                     value={getAdjustedHex(openSuggestion.hex, adjustments)}
                     onCancelClick={onCancel}
                     onColorChange={handleColorChange}

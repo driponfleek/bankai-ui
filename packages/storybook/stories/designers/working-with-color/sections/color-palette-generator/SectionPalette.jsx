@@ -25,9 +25,10 @@ const SectionPalette = (props) => {
     const isMissingColors = Boolean(
         requestedCount && listData.length < requestedCount,
     );
-    const fewerColorsMsg = getLocale(`${LOCALE_PREFIX}.msg`)
-        .replace('{distinct}', listData.length)
-        .replace('{requested}', requestedCount);
+    const fewerColorsMsg = getLocale(`${LOCALE_PREFIX}.msg`, {
+        distinct: listData.length,
+        requested: requestedCount,
+    });
 
     return (
         <StorySection contextCls={baseCls}>

@@ -1,6 +1,7 @@
 {
     "author": "",
     "dependencies": {
+        "@driponfleek/bankai-lib-internationalization": "^0.1.0",
         "@driponfleek/bankai-lib-storybook": "^0.1.0",
         "@driponfleek/bankai-ui-accordions": "^0.1.0",
         "@driponfleek/bankai-ui-aria": "^0.1.0",
