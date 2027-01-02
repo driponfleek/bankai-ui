@@ -1,0 +1,57 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+// Banner danger colors, for their guaranteed text contrast
+.bankai-sb-token-warning-accordion {
+    $gap: bankai-to-rem($bankai-core-spacing-02-x);
+    color: var(--bankai-banner-danger-text-color);
+    background-color: var(--bankai-banner-danger-bg-color);
+    border-radius: var(--bankai-banner-border-radius);
+    padding: $gap bankai-to-rem($bankai-core-spacing-03x);
+
+    &__header {
+        @include bankai-flex-row;
+        align-items: flex-start;
+        gap: $gap;
+    }
+
+    &__icon {
+        @include bankai-flex-row;
+        height: 1lh;
+        color: var(--bankai-banner-danger-icon-color);
+        flex: none;
+        align-items: center;
+    }
+
+    &__summary,
+    &__list-item {
+        text-wrap: pretty;
+    }
+
+    &__summary {
+        margin: 0;
+        flex: 1 1 auto;
+    }
+
+    // The link color isn't guaranteed to contrast with the banner background
+    .bankai-accordion-trigger {
+        color: inherit;
+        min-height: 1lh;
+        line-height: inherit;
+        padding: 0;
+        flex: none;
+
+        .bankai-accordion-trigger__text {
+            text-decoration: underline;
+        }
+    }
+
+    &__list {
+        padding-inline-start: bankai-to-rem($bankai-core-spacing-05x);
+        margin: 0;
+    }
+}

@@ -1,0 +1,41 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+
+.bankai-sb-theme-builder-adjust-color {
+    border: 1px solid var(--bankai-semantic-color-decorative-border);
+    border-radius: bankai-to-px($bankai-core-radius-02x);
+    box-sizing: border-box;
+    padding: bankai-to-px($bankai-core-spacing-03x);
+    position: relative;
+
+    .bankai-fieldset__legend {
+        @include bankai-body-font-shared;
+        font-size: var(--bankai-semantic-typography-small-font-size);
+        display: contents;
+    }
+
+    .bankai-fieldset__legend + * {
+        margin-top: 0;
+    }
+
+    .bankai-paragraph {
+        font-size: var(--bankai-semantic-typography-small-font-size);
+        margin-top: 0;
+    }
+
+    .bankai-paragraph,
+    .bankai-fieldset__legend {
+        color: var(--bankai-semantic-color-text-alt);
+    }
+
+    &__cancel-btn {
+        position: absolute;
+        top: bankai-to-px($bankai-core-spacing-02-x);
+        right: bankai-to-px($bankai-core-spacing-02-x);
+    }
+}

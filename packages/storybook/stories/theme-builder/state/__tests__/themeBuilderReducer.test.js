@@ -1,6 +1,7 @@
 import themeBuilderReducer from '../themeBuilderReducer';
 import { THEME_BUILDER_ACTIONS } from '../themeBuilderActionTypes';
 import { THEME_BUILDER_INITIAL_STATE } from '../themeBuilderInitialState';
+import { CUT_SHAPES, STYLE_FAMILIES } from '../../const/themeBuilderConst';
 import {
     mockAdjustedHex,
     mockAdjustedState,
@@ -23,6 +24,7 @@ const {
     SET_SEED,
     SET_SEED_OPTION,
     SET_SETTING,
+    SET_STYLE_FAMILY,
 } = THEME_BUILDER_ACTIONS;
 
 describe('themeBuilderReducer', () => {
@@ -33,6 +35,18 @@ describe('themeBuilderReducer', () => {
         });
 
         expect(state.settings.shouldUnderlineLinks).toBe(true);
+    });
+
+    it('should set the style family and its default shape', () => {
+        const state = themeBuilderReducer(THEME_BUILDER_INITIAL_STATE, {
+            type: SET_STYLE_FAMILY,
+            payload: { value: STYLE_FAMILIES.CYBERPUNK },
+        });
+
+        expect(state.settings).toMatchObject({
+            styleFamily: STYLE_FAMILIES.CYBERPUNK,
+            shape: CUT_SHAPES.ALL_CORNERS,
+        });
     });
 
     it('should set a palette input', () => {

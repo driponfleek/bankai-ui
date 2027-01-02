@@ -1,0 +1,88 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/a11y' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+
+.bankai-sb-theme-builder-preview {
+    box-sizing: border-box;
+    background-color: var(--bankai-semantic-color-canvas);
+    padding: bankai-to-rem($bankai-core-spacing-04x);
+
+    &__content > * + * {
+        margin-top: bankai-to-rem($bankai-core-spacing-06-x);
+    }
+
+    &__title {
+        @include bankai-h5;
+        margin: 0 0 bankai-to-rem($bankai-core-spacing-04x);
+    }
+
+    &__example {
+        border: 1px dashed var(--bankai-semantic-color-decorative-border);
+        border-radius: bankai-to-px($bankai-core-radius-02x);
+        padding: bankai-to-px($bankai-core-spacing-04x);
+    }
+
+    &__example-title {
+        @include bankai-sub-text;
+        color: var(--bankai-semantic-color-text-alt);
+        text-transform: uppercase;
+
+        + * {
+            margin-top: bankai-to-rem($bankai-core-spacing-02-x);
+        }
+    }
+
+    &__typography-example {
+        .bankai-paragraph {
+            margin-bottom: 0;
+            margin-top: bankai-to-rem($bankai-core-spacing-02-x);
+        }
+    }
+
+    &__typography-example-heading-and-sub-text {
+        .bankai-paragraph {
+            @include bankai-sub-text;
+            color: var(--bankai-semantic-color-text-alt);
+            margin: 0;
+        }
+    }
+
+    &__button-example &__example-inner,
+    &__avatars-example &__example-inner,
+    &__badges-example &__example-inner,
+    &__loading-example &__example-inner {
+        @include bankai-flex-row;
+        gap: bankai-to-rem($bankai-core-spacing-03x);
+        flex-wrap: wrap;
+    }
+
+    &__banners-example &__example-inner {
+        > * + * {
+            margin-top: bankai-to-rem($bankai-core-spacing-02-x);
+        }
+    }
+
+    // Tall enough for the open tooltip beside the icon, so it doesn't spill
+    // over the example's title
+    &__tooltips-example &__example-inner {
+        @include bankai-flex-row;
+        min-height: bankai-to-rem($bankai-core-spacing-12-x * 1.5);
+        align-items: center;
+    }
+
+    &__callouts-example &__example-inner {
+        > * + * {
+            margin-top: bankai-to-rem($bankai-core-spacing-06-x);
+        }
+    }
+
+    &__visually-hidden {
+        @include bankai-visibly-hidden;
+    }
+}

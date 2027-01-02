@@ -1,5 +1,6 @@
 import { THEME_BUILDER_ACTIONS } from './themeBuilderActionTypes';
 import { THEME_BUILDER_INITIAL_STATE } from './themeBuilderInitialState';
+import { getDefaultShape } from '../utils/themeBuilderOptionsUtils';
 
 const {
     ADJUST_COLOR,
@@ -13,6 +14,7 @@ const {
     SET_SEED,
     SET_SEED_OPTION,
     SET_SETTING,
+    SET_STYLE_FAMILY,
 } = THEME_BUILDER_ACTIONS;
 
 /**
@@ -73,6 +75,16 @@ const themeBuilderReducer = (state, action) => {
     switch (type) {
         case SET_SETTING:
             return updateState(state, 'settings', payload.key, payload.value);
+        // Shapes differ by family, so a new family starts on its default shape
+        case SET_STYLE_FAMILY:
+            return {
+                ...state,
+                settings: {
+                    ...state.settings,
+                    styleFamily: payload.value,
+                    shape: getDefaultShape(payload.value),
+                },
+            };
         case SET_PALETTE_INPUT:
             return updateState(state, 'palette', payload.key, payload.value);
         // A new base color starts over: adjustments made to the old base's

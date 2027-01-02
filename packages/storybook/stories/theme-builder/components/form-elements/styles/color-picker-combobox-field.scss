@@ -1,0 +1,25 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-color-picker-combobox-field {
+    .bankai-sb-color-picker-combobox {
+        gap: bankai-to-rem($bankai-core-spacing-02-x);
+        align-items: center;
+
+        &__combobox .rw-input-addon.rw-picker-btn {
+            border-left: none;
+        }
+
+        &__trigger-container {
+            width: 22px;
+            height: 22px;
+        }
+
+        &__trigger {
+            border-radius: 100%;
+        }
+    }
+}

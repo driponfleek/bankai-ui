@@ -1,0 +1,38 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-theme-builder-step-layout {
+    @include bankai-flex-row;
+    height: 100%;
+    box-sizing: border-box;
+    padding: bankai-to-rem($bankai-core-spacing-02-x);
+    overflow: hidden;
+    gap: bankai-to-rem($bankai-core-spacing-02-x);
+
+    &__sidebar {
+        min-width: 0;
+        max-width: 46.4rem;
+        overflow-y: auto;
+        flex: 1 1 auto;
+    }
+
+    &__main {
+        min-width: 0;
+        display: flex;
+        flex: 2 1 0;
+
+        > * {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+    }
+
+    &__sidebar,
+    &__main {
+        padding: bankai-to-rem($bankai-core-spacing-02-x);
+    }
+}

@@ -1,11 +1,7 @@
 @use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
-@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
-@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
 // ========================================================
 // Theme Builder page
 // ========================================================
-// The page fills the viewport and never grows past it: each step's
-// content handles its own scrolling, so the tab bar stays in view
 .bankai-sb-theme-builder {
     @include bankai-flex-column;
     padding: 0;
@@ -57,7 +53,9 @@
             min-height: 0;
         }
 
-        .bankai-sb-theme-builder-step {
+        .bankai-sb-theme-builder-step__setup,
+        .bankai-sb-theme-builder-step__refine,
+        .bankai-sb-theme-builder-step__review-and-export {
             flex: 1 1 auto;
             min-height: 0;
         }

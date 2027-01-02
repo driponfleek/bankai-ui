@@ -1,0 +1,100 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/resets' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/effects' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/states' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-color-picker-combobox {
+    @include bankai-flex-row;
+    align-items: stretch;
+    position: relative;
+    $border: 1px solid var(--bankai-semantic-color-accessible-border);
+    $radius: var(--bankai-form-input-border-radius);
+    $this: &;
+
+    &__input-container {
+        min-width: 1px;
+        flex: 1 1 auto;
+    }
+
+    &__combobox {
+        width: 100%;
+
+        .rw-widget-picker {
+            border-right: none;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    &__trigger-container {
+        width: 35px;
+        flex: 0 0 auto;
+    }
+
+    &__trigger {
+        @include bankai-button-reset;
+        @include bankai-focus-state-halo;
+        @include bankai-enabled-hover-state;
+        @include bankai-disabled-state;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        // Checkerboard shows through when the field has no valid color
+        background: #fff url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==') left center;
+        border: $border;
+        border-radius: 0 $radius $radius 0;
+        display: block;
+        overflow: hidden;
+        position: relative;
+    }
+
+    &__trigger-swatch {
+        position: absolute;
+        inset: 0;
+    }
+
+    &__picker-container {
+        position: absolute;
+        top: calc(100% + 3px);
+        right: 0;
+        z-index: 3;
+
+        .bankai-color-picker {
+            @include bankai-shadow-elevation-high;
+        }
+    }
+
+    &__group {
+        font-weight: bold;
+    }
+
+    &__option {
+        @include bankai-flex-row;
+        align-items: center;
+        gap: bankai-to-rem($bankai-core-spacing-02-x);
+    }
+
+    &__option-swatch {
+        width: bankai-to-rem($bankai-core-spacing-04x);
+        height: bankai-to-rem($bankai-core-spacing-04x);
+        border: 1px solid var(--bankai-semantic-color-accessible-border);
+        border-radius: bankai-to-rem($bankai-core-radius-halfx);
+        flex: none;
+    }
+
+    &__option-note {
+        color: var(--bankai-semantic-color-text-alt);
+    }
+
+    &--has-error {
+        #{$this}__trigger {
+            border-color: var(--bankai-form-input-error-border-color);
+        }
+    }
+}

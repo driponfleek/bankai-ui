@@ -80,3 +80,36 @@ export const mockSeedKeys = {
     link: SEMANTIC_COLOR_LINK,
     primary: SEMANTIC_COLOR_PRIMARY,
 };
+
+/**
+ * A failing contrast check.
+ * @type {Object}
+ */
+export const mockFailingCheck = {
+    isPassing: false,
+    contrast: 4.1,
+    against: 'canvas',
+    required: 4.5,
+};
+
+/**
+ * A passing contrast check.
+ * @type {Object}
+ */
+export const mockPassingCheck = {
+    isPassing: true,
+    contrast: 7.2,
+    against: 'canvas-alt',
+    required: 4.5,
+};
+
+/**
+ * Generated status colors, keyed as generateStatusPalette returns them.
+ * @type {Object<string, string>}
+ */
+export const mockStatusColors = {
+    affirmative: '#00815c',
+    cautionary: '#c2aa4d',
+    error: mockGeneratedHex,
+    info: '#006fa3',
+};

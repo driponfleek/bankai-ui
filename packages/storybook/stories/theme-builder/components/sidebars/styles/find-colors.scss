@@ -1,0 +1,20 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-theme-builder-find-colors {
+    .bankai-form-layout-section + .bankai-form-layout-section {
+        margin-top: bankai-to-rem($bankai-core-spacing-04x);
+    }
+
+    &__description {
+        color: var(--bankai-semantic-color-text-alt);
+        font-size: var(--bankai-semantic-typography-small-font-size);
+    }
+
+    &__fewer-colors {
+        margin-top: bankai-to-rem($bankai-core-spacing-04x);
+    }
+}

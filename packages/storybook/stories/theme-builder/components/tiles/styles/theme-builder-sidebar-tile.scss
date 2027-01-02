@@ -1,0 +1,19 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+
+.bankai-sb-theme-builder-sidebar-tile {
+    border-radius: bankai-to-px($bankai-core-radius-02x);
+
+    .bankai-tile__heading {
+        @include bankai-h6;
+        font-weight: bold;
+
+        &-container {
+            padding-bottom: 0;
+        }
+    }
+}
