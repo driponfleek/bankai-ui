@@ -1,0 +1,30 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-token-table {
+    &__heading {
+        margin: 0 0 bankai-to-rem($bankai-core-spacing-03x);
+    }
+
+    &__table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    &__col-header,
+    &__row-header,
+    &__cell {
+        text-align: left;
+        border-bottom: 1px solid var(--bankai-semantic-color-accessible-border);
+        padding: bankai-to-rem($bankai-core-spacing-02-x) bankai-to-rem($bankai-core-spacing-03x);
+        vertical-align: middle;
+    }
+
+    &__row-header {
+        font-weight: normal;
+        overflow-wrap: anywhere;
+    }
+}

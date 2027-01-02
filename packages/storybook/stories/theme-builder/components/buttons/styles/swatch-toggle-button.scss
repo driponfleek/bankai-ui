@@ -1,0 +1,69 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/a11y' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/resets' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/states' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-swatch-toggle-button {
+    @include bankai-button-reset;
+    @include bankai-flex-column;
+    @include bankai-focus-state-halo;
+    @include bankai-enabled-hover-state;
+    @include bankai-disabled-state;
+    color: var(--bankai-semantic-color-text);
+    // Transparent border keeps the size the same when pressed
+    border: 2px solid transparent;
+    gap: bankai-to-rem($bankai-core-spacing-quarterx);
+    box-sizing: border-box;
+    padding: bankai-to-rem($bankai-core-spacing-halfx);
+    align-items: center;
+    border-radius: bankai-to-rem($bankai-core-radius-02x);
+    $this: &;
+
+    &--pressed {
+        border-color: var(--bankai-semantic-color-text);
+    }
+
+    &__swatch {
+        width: bankai-to-rem($bankai-core-spacing-12-x + $bankai-core-spacing-02-x);
+        height: bankai-to-rem($bankai-core-spacing-10x);
+        box-sizing: border-box;
+        border: 1px solid var(--bankai-semantic-color-accessible-border);
+        border-radius: bankai-to-rem($bankai-core-radius-01x);
+        display: block;
+    }
+
+    &--empty &__swatch {
+        border-style: dashed;
+    }
+
+    &__label {
+        @include bankai-sub-text;
+        color: var(--bankai-semantic-color-text-alt);
+    }
+
+    &:not(&--label-visible) &__hex,
+    &--label-visible &__label {
+        margin-top: bankai-to-rem($bankai-core-spacing-halfx);
+    }
+
+    &:not(&--label-visible) &__label,
+    &__sr-only {
+        @include bankai-visibly-hidden;
+    }
+
+    &__hex {
+        @include bankai-sub-text;
+    }
+
+    &__note {
+        @include bankai-sub-text;
+        color: var(--bankai-semantic-color-text-alt);
+    }
+}

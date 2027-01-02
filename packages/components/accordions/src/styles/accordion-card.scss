@@ -57,7 +57,7 @@
     }
 
     .bankai-accordion-panel__content-inner {
-        padding: 0 #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)} #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-04x)};
+        padding: #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)} #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-03x)} #{unit-conversion-utils.bankai-to-rem(spacing-vars.$bankai-core-spacing-04x)};
     }
 
     @include shared.bar-hover($inner-radius);

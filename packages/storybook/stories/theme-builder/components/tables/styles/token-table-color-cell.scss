@@ -1,0 +1,18 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+
+.bankai-sb-token-table-color-cell {
+    @include bankai-flex-row;
+    gap: bankai-to-rem($bankai-core-spacing-02-x);
+    align-items: center;
+
+    // Wide enough for a 7-digit hex, so the badges after it line up
+    &__value {
+        min-width: 8ch;
+        font-variant-numeric: tabular-nums;
+    }
+}

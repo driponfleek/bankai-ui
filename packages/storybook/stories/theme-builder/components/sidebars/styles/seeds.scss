@@ -1,0 +1,75 @@
+// ========================================================
+// Dependencies
+// ========================================================
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/a11y' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/mixins/layout' as *;
+@use '@driponfleek/bankai-lib-style-utils/src/styles/utils/unit-conversion-utils' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-radii-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/vars/core-spacing-vars.scss' as *;
+@use '@driponfleek/bankai-lib-theme-utils/src/styles/mixins/typography' as *;
+
+.bankai-sb-theme-builder-seeds {
+    .bankai-form-layout-section + .bankai-form-layout-section {
+        margin-top: bankai-to-rem($bankai-core-spacing-06-x);
+    }
+
+    &__description {
+        color: var(--bankai-semantic-color-text-alt);
+        font-size: var(--bankai-semantic-typography-small-font-size);
+    }
+
+    &__auto-map {
+        background-color: var(--bankai-semantic-color-canvas-alt);
+        border-radius: bankai-to-rem($bankai-core-radius-02x);
+        padding: bankai-to-rem($bankai-core-spacing-03x);
+
+        .bankai-form-layout-section__content-container {
+            @include bankai-flex-row;
+            gap: bankai-to-rem($bankai-core-spacing-03x);
+            align-items: center;
+        }
+
+        .bankai-button {
+            flex: 0 0 auto;
+        }
+    }
+
+    &__auto-map-text {
+        @include bankai-flex-column;
+        min-width: 0;
+        gap: bankai-to-rem($bankai-core-spacing-quarterx);
+        flex: 1 1 auto;
+    }
+
+    &__auto-map-count {
+        font-weight: 600;
+    }
+
+    &__auto-map-hint {
+        color: var(--bankai-semantic-color-text-alt);
+        font-size: var(--bankai-semantic-typography-small-font-size);
+        margin: 0;
+    }
+
+    &__sr-only {
+        @include bankai-visibly-hidden;
+    }
+
+    &__field-group {
+        > .bankai-fieldset__legend {
+            @include bankai-body-font-shared;
+            font-size: inherit;
+        }
+
+        > .bankai-fieldset__legend + *,
+        .bankai-form-layout-row + .bankai-form-layout-row {
+            margin-top: bankai-to-rem($bankai-core-spacing-02-x);
+        }
+    }
+
+    &__mappable-field .bankai-form-label__content::after {
+        content: '†' / '';
+        font-size: 0.75em;
+        vertical-align: super;
+    }
+}

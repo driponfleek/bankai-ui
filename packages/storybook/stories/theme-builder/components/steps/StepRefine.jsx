@@ -1,4 +1,6 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
+import ThemeBuilderStepLayoutWithPreview from '../layouts/ThemeBuilderStepLayoutWithPreview';
+import RefineSidebar from '../sidebars/RefineSidebar';
 
 /**
  * Content of the Refine step.
@@ -7,7 +9,11 @@ import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 const StepRefine = () => {
     const baseCls = genSBBaseCls('theme-builder-step');
 
-    return <div className={`${baseCls} ${baseCls}--refine`} />;
+    return (
+        <ThemeBuilderStepLayoutWithPreview contextCls={`${baseCls}__refine`}>
+            <RefineSidebar />
+        </ThemeBuilderStepLayoutWithPreview>
+    );
 };
 
 export default StepRefine;
