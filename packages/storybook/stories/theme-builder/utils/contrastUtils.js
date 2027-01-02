@@ -3,19 +3,13 @@ import { LOCALE_PREFIX } from '../const/themeBuilderConst';
 
 const CONTRAST_PREFIX = `${LOCALE_PREFIX}.contrast`;
 
-// TODO: The .replace calls here fill locale placeholders by hand; switch
-// them to i18next interpolation once the i18n library lands (task list)
-
 /**
  * Describes a contrast check, e.g. "4.1:1 against canvas, needs 4.5:1".
  * @param {{ contrast: number, against: string, required: number }} check - The contrast check
  * @returns {string} The detail
  */
 export const getContrastDetail = ({ contrast, against, required }) =>
-    getLocale(`${CONTRAST_PREFIX}.detail`)
-        .replace('{contrast}', contrast)
-        .replace('{against}', against)
-        .replace('{required}', required);
+    getLocale(`${CONTRAST_PREFIX}.detail`, { contrast, against, required });
 
 /**
  * Gets the one-word result of a contrast check.
@@ -32,6 +26,7 @@ export const getContrastStatus = ({ isPassing }) =>
  * @returns {string} The label
  */
 export const getContrastBadgeLabel = (check, modeLabel) =>
-    getLocale(`${CONTRAST_PREFIX}.badgeLabel`)
-        .replace('{status}', getContrastStatus(check))
-        .replace('{mode}', modeLabel);
+    getLocale(`${CONTRAST_PREFIX}.badgeLabel`, {
+        status: getContrastStatus(check),
+        mode: modeLabel,
+    });

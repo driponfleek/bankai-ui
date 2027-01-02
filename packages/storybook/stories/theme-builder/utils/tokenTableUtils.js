@@ -9,9 +9,6 @@ import { LOCALE_PREFIX } from '../const/themeBuilderConst';
 
 const TABLE_PREFIX = `${LOCALE_PREFIX}.tokenTable`;
 
-// TODO: The .replace calls here fill locale placeholders by hand; switch
-// them to i18next interpolation once the i18n library lands (task list)
-
 /**
  * Gets a color's hex without alpha and its display text, e.g.
  * "#000000, 50% opacity" or "transparent".
@@ -37,9 +34,10 @@ export const getTokenColorMeta = (color) => {
     }
 
     if (alpha < 1) {
-        const text = getLocale(`${TABLE_PREFIX}.opacity`)
-            .replace('{value}', hex)
-            .replace('{opacity}', Math.round(alpha * 100));
+        const text = getLocale(`${TABLE_PREFIX}.opacity`, {
+            value: hex,
+            opacity: Math.round(alpha * 100),
+        });
 
         return { hex, isTransparent, text };
     }
@@ -53,7 +51,4 @@ export const getTokenColorMeta = (color) => {
  * @returns {string} The label
  */
 export const getTokenCopyLabel = ({ token, modeLabel, value }) =>
-    getLocale(`${TABLE_PREFIX}.copy`)
-        .replace('{token}', token)
-        .replace('{mode}', modeLabel)
-        .replace('{value}', value);
+    getLocale(`${TABLE_PREFIX}.copy`, { token, mode: modeLabel, value });

@@ -85,11 +85,9 @@ export const genAdjustOptions = (hex) => {
 export const getHarmonySuggestions = (colors = []) =>
     colors.map((hex, index) => ({
         hex,
-        // TODO: Switch to i18next interpolation
-        label: getLocale(`${LOCALE_PREFIX}.findColors.harmonyColor`).replace(
-            '{number}',
-            index + 1,
-        ),
+        label: getLocale(`${LOCALE_PREFIX}.findColors.harmonyColor`, {
+            number: index + 1,
+        }),
     }));
 
 /**

@@ -197,12 +197,12 @@ const FindColors = (props) => {
                         )}
                     </FormLayoutSection>
                     {isMissingColors && (
-                        // TODO: Switch to i18next interpolation
                         <BannerInfo
                             contextCls={`${baseCls}__fewer-colors`}
-                            msg={getLocale(`${LOCALE_KEY}.fewerColors.msg`)
-                                .replace('{distinct}', harmonyColors.length)
-                                .replace('{requested}', numberOfColors)}
+                            msg={getLocale(`${LOCALE_KEY}.fewerColors.msg`, {
+                                distinct: harmonyColors.length,
+                                requested: numberOfColors,
+                            })}
                             title={getLocale(`${LOCALE_KEY}.fewerColors.title`)}
                         />
                     )}

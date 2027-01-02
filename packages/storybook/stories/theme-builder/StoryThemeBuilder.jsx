@@ -12,7 +12,7 @@ import themeBuilderReducer from './state/themeBuilderReducer';
 import { THEME_BUILDER_INITIAL_STATE } from './state/themeBuilderInitialState';
 
 // Utils
-import { getAreSeedsComplete } from './utils/themeBuilderStateUtils';
+import { getAreSeedsComplete } from './utils/seedsUtils';
 import { getLocale } from '../../utils/localeUtils';
 
 // Constants

@@ -31,21 +31,6 @@ export const getResolvedSeeds = (state) =>
     );
 
 /**
- * Counts the seeds without a color.
- * @param {Object} state - Theme Builder state
- * @returns {number} How many seeds still need a color
- */
-export const getUnsetSeedCount = (state) =>
-    SEED_KEYS.filter((key) => !getResolvedSeed(state, key)).length;
-
-/**
- * Checks whether every seed has a color.
- * @param {Object} state - Theme Builder state
- * @returns {boolean}
- */
-export const getAreSeedsComplete = (state) => getUnsetSeedCount(state) === 0;
-
-/**
  * Checks whether anything has changed from the initial state.
  * @param {Object} state - Theme Builder state
  * @returns {boolean}
