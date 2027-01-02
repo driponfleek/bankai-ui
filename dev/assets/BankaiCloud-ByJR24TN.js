@@ -1,0 +1,1 @@
+import{j as e}from"./iframe-CcwNy2Ba.js";import{m as l,c as m,b as r}from"./shared-CAJ-J8MU.js";const i=s=>{const{contextCls:a,className:o,...t}=s;return e.jsx(l,{...t,className:m(`${r}-cloud`,o,a)})};export{i as B};
