@@ -41,10 +41,9 @@ const PaletteGenActions = (props) => {
                         id={unmappedNoteId}
                         contextCls={`${baseCls}__hint`}
                     >
-                        {getLocale(`${LOCALE_PREFIX}.unmapped`).replace(
-                            '{count}',
-                            unmappedSeedCount,
-                        )}
+                        {getLocale(`${LOCALE_PREFIX}.unmapped`, {
+                            count: unmappedSeedCount,
+                        })}
                     </Paragraph>
                 )}
                 <Paragraph contextCls={`${baseCls}__legend`}>

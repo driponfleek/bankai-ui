@@ -76,6 +76,13 @@ export const getSeedCounts = (state) => {
 };
 
 /**
+ * Checks whether every seed in Seeds has a color, which unlocks the later steps.
+ * @param {Object} state - Theme Builder state
+ * @returns {boolean}
+ */
+export const getAreSeedsComplete = (state) => getSeedCounts(state).empty === 0;
+
+/**
  * Gets a seed's own color when it's valid, else the fallback.
  * @param {Object} state - Theme Builder state
  * @param {string} key - Seed key
@@ -162,12 +169,7 @@ export const genSeedColorOptions = ({
  * @returns {string} The string
  */
 export const getAutoMapText = (key, counts) =>
-    // TODO: Switch to i18next interpolation
-    getLocale(`${LOCALE_PREFIX}.seeds.autoMap.${key}`)
-        .replace('{empty}', counts.empty)
-        .replace('{total}', counts.total)
-        .replace('{mappable}', counts.mappable)
-        .replace('{manual}', counts.manual);
+    getLocale(`${LOCALE_PREFIX}.seeds.autoMap.${key}`, counts);
 
 /**
  * Lists the names of the seeds Auto-Map fills.

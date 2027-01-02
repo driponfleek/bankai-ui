@@ -11,10 +11,8 @@ import {
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import ThemeBuilderResetModal from '../reset/ThemeBuilderResetModal';
 import useThemeBuilder from '../../hooks/useThemeBuilder';
-import {
-    getHasAnySettings,
-    getUnsetSeedCount,
-} from '../../utils/themeBuilderStateUtils';
+import { getSeedCounts } from '../../utils/seedsUtils';
+import { getHasAnySettings } from '../../utils/themeBuilderStateUtils';
 import { getLocale } from '../../../../utils/localeUtils';
 
 // Constants
@@ -22,19 +20,6 @@ import { LOCALE_PREFIX, LOCK_MESSAGE_ID } from '../../const/themeBuilderConst';
 
 // Styles
 import './styles/theme-builder-tab-bar.scss';
-
-/**
- * Builds the message saying how many seeds are left to set.
- * @param {number} count - Seeds still without a color
- * @returns {string} The message, worded for one seed or several
- */
-const getLockMessage = (count) =>
-    count === 1
-        ? getLocale(`${LOCALE_PREFIX}.lockMessage.one`)
-        : getLocale(`${LOCALE_PREFIX}.lockMessage.other`).replace(
-              '{count}',
-              count,
-          );
 
 /**
  * The row above the steps: the step tabs on one side and the settings
@@ -70,7 +55,7 @@ const ThemeBuilderTabBar = (props) => {
         resetBuilder();
         setIsResetModalOpen(false);
     };
-    const unsetSeedCount = getUnsetSeedCount(state);
+    const unsetSeedCount = getSeedCounts(state).empty;
     const importLabel = getLocale(`${LOCALE_PREFIX}.actions.importSettings`);
     const exportLabel = getLocale(`${LOCALE_PREFIX}.actions.exportSettings`);
     const resetLabel = getLocale(`${LOCALE_PREFIX}.actions.reset`);
@@ -87,7 +72,9 @@ const ThemeBuilderTabBar = (props) => {
                         contextCls={`${baseCls}__lock-message`}
                         id={LOCK_MESSAGE_ID}
                     >
-                        {getLockMessage(unsetSeedCount)}
+                        {getLocale(`${LOCALE_PREFIX}.lockMessage`, {
+                            count: unsetSeedCount,
+                        })}
                     </Paragraph>
                 )}
             </div>
