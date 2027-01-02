@@ -1,1 +1,0 @@
-import{j as r}from"./iframe-Bwtjv6M8.js";import{p as t,c as n,b as c}from"./shared-Cabq7_zr.js";const l=s=>{const{contextCls:a,className:e,...o}=s;return r.jsx(t,{...o,className:n(`${c}-chevron-up`,e,a)})};export{l as B};

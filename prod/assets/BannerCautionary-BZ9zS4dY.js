@@ -1,1 +1,0 @@
-import{j as n}from"./iframe-Bwtjv6M8.js";import{c as r}from"./localeUtils-DYQec-yL.js";import{a as o}from"./BannerInfo-DKBEiqbl.js";const x=s=>{const{contextCls:t,...a}=s;return n.jsx(o,{...a,contextCls:r("bankai-banner--cautionary",t)})};export{x as B};

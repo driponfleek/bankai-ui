@@ -1,5 +1,0 @@
-import{j as e,a as i}from"./iframe-Bwtjv6M8.js";import{S as a,g as t}from"./localeUtils-DYQec-yL.js";import{C as p}from"./ComponentPreview-vlydQJjs.js";import{H as n}from"./Hyperlink-C8QJuu4D.js";import{S as c}from"./StoryLayout-BcXn6wqG.js";import{a as l}from"./storiesConfigUtils-BsX5FbYY.js";import"./preload-helper-D9Z9MdNV.js";const m=r=>e.jsx(a,{children:e.jsx(p,{shouldCheckA11Y:!0,children:e.jsx(n,{...r,children:"Link Text"})})}),y="0.1.0",d={version:y},k=l(t("stories.components.nav.categoryTitle")),S=d,u=r=>{const s=i("hyperlink");return e.jsx(c,{contextCls:s,pkgVer:S.version,title:t("stories.components.nav.hyperlink.title"),subTitle:k,children:e.jsx(m,{...r})})},C={title:"Components/Navigation",component:n,args:{href:"javascript: void(0)",shouldOpenInNewWindow:!1},argTypes:{href:{control:!1}}},o={name:"Hyperlink",render:u,component:n},T=["Hyperlink"];o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-    name: 'Hyperlink',
-    render: StoryHyperlink,
-    component: BankaiHyperlink,
-}`,...o.parameters?.docs?.source}}};export{o as Hyperlink,T as __namedExportsOrder,C as default};
