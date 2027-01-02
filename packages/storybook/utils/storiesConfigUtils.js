@@ -3,8 +3,10 @@ import {
     genSBBaseCls,
     genPageBreadcrumb,
 } from '@driponfleek/bankai-lib-storybook';
-import { getLocale } from './localeUtils';
 import Markdown from '../sb-components/docblocks/Markdown';
+
+// Utils
+import { getLocale } from './localeUtils';
 
 export const getComponentsTitle = (title = '') =>
     genPageBreadcrumb([getLocale('titles.components'), title]);

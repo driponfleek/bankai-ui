@@ -16,6 +16,12 @@ import { CODE_STR_EXPAND_ALL } from '../const/exampleCodeStrConst';
 
 const ExampleExpandAll = () => {
     const accordion = useAccordionState({ isMultiExpand: true });
+    const handleExpandAll = () => {
+        accordion.expandAll();
+    };
+    const handleCollapseAll = () => {
+        accordion.collapseAll();
+    };
 
     return (
         <StorySection>
@@ -36,12 +42,12 @@ const ExampleExpandAll = () => {
                     <ButtonSecondary
                         text="Expand all"
                         isDisabled={!accordion.canExpandAll}
-                        onClick={accordion.expandAll}
+                        onClick={handleExpandAll}
                     />
                     <ButtonSecondary
                         text="Collapse all"
                         isDisabled={!accordion.canCollapseAll}
-                        onClick={accordion.collapseAll}
+                        onClick={handleCollapseAll}
                     />
                 </div>
                 <AccordionCard headingLvl={4} {...accordion.props}>

@@ -1,15 +1,9 @@
 import cx from 'classnames';
-import {
-    LoadingState,
-    LoadingBars,
-    LOADING_BARS_VARIANTS,
-} from '@driponfleek/bankai-ui-loading';
+import { LoadingState, LoadingBars } from '@driponfleek/bankai-ui-loading';
 import ARIAModal from './ARIAModal';
 
 // Styles
 import './styles/status-modal.scss';
-
-const { FREQUENCY } = LOADING_BARS_VARIANTS;
 
 /**
  * @param {Object} props

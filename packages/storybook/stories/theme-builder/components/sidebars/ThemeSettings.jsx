@@ -29,7 +29,7 @@ import {
     LOCALE_PREFIX,
     SHOULD_SHOW_STYLE_SETTINGS,
 } from '../../const/themeBuilderConst';
-import { THEME_BUILDER_ACTIONS } from '../../state/themeBuilderActionTypes';
+import { THEME_BUILDER_ACTIONS } from '../../const/themeBuilderActionTypesConst';
 
 const CheckboxField = FormFieldComposer(Checkbox);
 const DropdownField = IFLFormFieldComposer(Dropdown);

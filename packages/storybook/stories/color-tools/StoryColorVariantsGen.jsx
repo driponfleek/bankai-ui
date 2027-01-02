@@ -1,15 +1,19 @@
 import { useState, useMemo } from 'react';
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import { CORE_COLOR_NEUTRAL_SEED_DEFAULT } from '@driponfleek/bankai-lib-theme-utils';
+import SectionCVGForm from './sections/color-variant-generator/SectionForm';
+import SectionCVGVariants from './sections/color-variant-generator/SectionVariants';
+import StoryLayout from '../../sb-components/layout/StoryLayout';
+
+// Utils
 import {
     getColorVariants,
     getHiddenVariantsSummary,
 } from './utils/colorVariantsGenStoryUtils';
-import { STORY_SUB_TITLE } from './const/storyConst';
-import SectionCVGForm from './sections/color-variant-generator/SectionForm';
-import SectionCVGVariants from './sections/color-variant-generator/SectionVariants';
-import StoryLayout from '../../sb-components/layout/StoryLayout';
 import { getLocale } from '../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE } from './const/storyConst';
 
 // Styles
 import './styles/story-color-variants-gen.scss';

@@ -13,7 +13,7 @@ import {
     BankaiCircleInfo,
 } from '@driponfleek/bankai-ui-icons';
 
-const CalloutPreview = (props) => {
+const CalloutsPreview = (props) => {
     const { baseCls, headingLvl = 2 } = props;
 
     return (
@@ -32,7 +32,7 @@ const CalloutPreview = (props) => {
                 />
                 <CalloutAffirmative
                     title="All Done"
-                    msg="You're up to date'."
+                    msg="You're up to date."
                     renderIcon={BankaiCheck}
                 />
                 <CalloutCautionary
@@ -55,4 +55,4 @@ const CalloutPreview = (props) => {
     );
 };
 
-export default CalloutPreview;
+export default CalloutsPreview;

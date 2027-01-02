@@ -1,7 +1,7 @@
 import { Tabs, TabsList } from '@driponfleek/bankai-ui-tabs';
 import { StorySection, SectionTitle } from '@driponfleek/bankai-lib-storybook';
-import ComponentPreviewWithCodeBlock from '../../../../sb-components/docblocks/ComponentPreviewWithCodeBlock';
 import { Paragraph } from '@driponfleek/bankai-ui-typography';
+import ComponentPreviewWithCodeBlock from '../../../../sb-components/docblocks/ComponentPreviewWithCodeBlock';
 import DemoTabItems from './DemoTabItems';
 
 // Constants

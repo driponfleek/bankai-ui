@@ -1,6 +1,10 @@
-import { THEME_BUILDER_ACTIONS } from './themeBuilderActionTypes';
 import { THEME_BUILDER_INITIAL_STATE } from './themeBuilderInitialState';
+
+// Utils
 import { getDefaultShape } from '../utils/themeBuilderOptionsUtils';
+
+// Constants
+import { THEME_BUILDER_ACTIONS } from '../const/themeBuilderActionTypesConst';
 
 const {
     ADJUST_COLOR,

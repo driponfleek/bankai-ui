@@ -1,11 +1,13 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 import SectionImplementation from './sections/ifl-form-field-composer/SectionImplementation';
 import SectionPlayground from './sections/ifl-form-field-composer/SectionPlayground';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 
 const StoryIFLFormFieldComposer = (props) => {
     const baseCls = genSBBaseCls('ifl-form-field-composer');

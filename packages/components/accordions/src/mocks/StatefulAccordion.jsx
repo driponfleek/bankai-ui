@@ -7,13 +7,19 @@ import useAccordionState from '../useAccordionState';
 const StatefulAccordion = (props) => {
     const { ids = [], ...options } = props;
     const accordion = useAccordionState(options);
+    const handleExpandAll = () => {
+        accordion.expandAll();
+    };
+    const handleCollapseAll = () => {
+        accordion.collapseAll();
+    };
 
     return (
         <>
-            <button type="button" onClick={accordion.expandAll}>
+            <button type="button" onClick={handleExpandAll}>
                 Expand all
             </button>
-            <button type="button" onClick={accordion.collapseAll}>
+            <button type="button" onClick={handleCollapseAll}>
                 Collapse all
             </button>
             <output>{accordion.expandedIds.join(',')}</output>

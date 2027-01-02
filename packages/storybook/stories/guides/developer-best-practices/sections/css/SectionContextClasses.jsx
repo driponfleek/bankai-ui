@@ -4,8 +4,11 @@ import {
     OmniListItem,
 } from '@driponfleek/bankai-ui-typography';
 import { StorySection, SectionTitle } from '@driponfleek/bankai-lib-storybook';
-import { getLocale } from '../../../../../utils/localeUtils';
 import CodeBlock from '../../../../../sb-components/docblocks/CodeBlock';
+
+// Utils
+import { getLocale } from '../../../../../utils/localeUtils';
+
 import { codeStrContextClsExample } from '../../code-strings/codeStrCSSBestPractices';
 
 const SectionContextClasses = () => {

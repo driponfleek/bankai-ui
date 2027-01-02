@@ -1,10 +1,25 @@
 import {
+    Badge,
+    BadgeAffirmative,
+    BadgeCautionary,
+    BadgeDanger,
+    BadgeInfo,
+} from '@driponfleek/bankai-ui-badges';
+import {
     StorySection,
     ComponentPreview,
 } from '@driponfleek/bankai-lib-storybook';
 
-// Utils
-import { getBadgeStoryPlaygroundComp } from '../utils/badgeStoryUtils';
+// Constants
+import { BADGE_VARIANTS } from '../const/storyConst';
+
+const { AFFIRMATIVE, CAUTIONARY, DANGER, INFO } = BADGE_VARIANTS;
+const VARIANT_COMPS = {
+    [AFFIRMATIVE]: BadgeAffirmative,
+    [CAUTIONARY]: BadgeCautionary,
+    [DANGER]: BadgeDanger,
+    [INFO]: BadgeInfo,
+};
 
 /**
  * @param {Object} props
@@ -12,12 +27,12 @@ import { getBadgeStoryPlaygroundComp } from '../utils/badgeStoryUtils';
  */
 const SectionPlayground = (props) => {
     const { variant, ...rest } = props;
-    const Badge = getBadgeStoryPlaygroundComp(variant);
+    const BadgeComp = VARIANT_COMPS[variant] ?? Badge;
 
     return (
         <StorySection>
             <ComponentPreview shouldCheckA11Y>
-                <Badge {...rest}>10</Badge>
+                <BadgeComp {...rest}>10</BadgeComp>
             </ComponentPreview>
         </StorySection>
     );

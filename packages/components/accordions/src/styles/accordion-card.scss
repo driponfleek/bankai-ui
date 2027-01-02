@@ -61,5 +61,6 @@
     }
 
     @include shared.bar-hover($inner-radius);
+    @include shared.bar-header;
     @include shared.panel-motion;
 }

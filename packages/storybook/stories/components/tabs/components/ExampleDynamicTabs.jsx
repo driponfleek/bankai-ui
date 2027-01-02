@@ -1,11 +1,11 @@
 import { useCallback, useRef, useState } from 'react';
 import { ButtonSecondary } from '@driponfleek/bankai-ui-buttons';
 import { Tab, Tabs, TabsList } from '@driponfleek/bankai-ui-tabs';
-import { BankaiX } from '@driponfleek/bankai-ui-icons';
 import { StorySection, SectionTitle } from '@driponfleek/bankai-lib-storybook';
-import ComponentPreviewWithCodeBlock from '../../../../sb-components/docblocks/ComponentPreviewWithCodeBlock';
 import { Paragraph } from '@driponfleek/bankai-ui-typography';
+import ComponentPreviewWithCodeBlock from '../../../../sb-components/docblocks/ComponentPreviewWithCodeBlock';
 import DemoTabItems from './DemoTabItems';
+import RemovableTabCloseButton from './RemovableTabCloseButton';
 
 // Constants
 import { DEMO_IMAGES, DEMO_TABS } from '../const/demoTabsConst';
@@ -47,15 +47,11 @@ const ExampleDynamicTabs = (props) => {
     const renderRemovableTab = (tabProps, { id }) => (
         <div className={removableTabCls} role="presentation">
             <Tab {...tabProps} />
-            <button
-                className={`${removableTabCls}-close`}
-                type="button"
-                aria-hidden="true"
-                tabIndex={-1}
-                onClick={() => handleTabRemove(id)}
-            >
-                <BankaiX />
-            </button>
+            <RemovableTabCloseButton
+                contextCls={`${removableTabCls}-close`}
+                tabId={id}
+                onRemove={handleTabRemove}
+            />
         </div>
     );
 

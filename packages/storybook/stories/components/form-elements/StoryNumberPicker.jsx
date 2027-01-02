@@ -1,11 +1,13 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { STORY_SUB_TITLE, PKG_JSON_RW } from './const/storyConst';
 import SectionImplementation from './sections/number-picker/SectionImplementation';
 import SectionPlayground from './sections/number-picker/SectionPlayground';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE, PKG_JSON_RW } from './const/storyConst';
 
 const StoryNumberPicker = (props) => {
     const baseCls = genSBBaseCls('number-picker');

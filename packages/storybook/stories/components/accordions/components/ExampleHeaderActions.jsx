@@ -24,7 +24,9 @@ const ExampleHeaderActions = () => {
             <Paragraph>
                 AccordionHeader puts actions beside the trigger. Only the
                 trigger goes inside the heading, so the actions are never nested
-                in the button and no absolute positioning is needed.
+                in the button. The whole row still acts as the trigger: a click
+                anywhere outside the actions toggles the item, and the row shows
+                the focus ring.
             </Paragraph>
             <ComponentPreviewWithCodeBlock
                 codeString={CODE_STR_HEADER_ACTIONS}

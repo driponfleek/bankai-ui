@@ -1,11 +1,13 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { STORY_SUB_TITLE, PKG_JSON_RW } from './const/storyConst';
 import SectionImplementation from './sections/combobox/SectionImplementation';
 import SectionPlayground from './sections/combobox/SectionPlayground';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE, PKG_JSON_RW } from './const/storyConst';
 
 const StoryCombobox = (props) => {
     const baseCls = genSBBaseCls('combobox');

@@ -1,11 +1,13 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { STORY_SUB_TITLE, PKG_JSON, INPUTS } from './const/storyConst';
 import SectionImplementation from './sections/text-input/SectionImplementation';
 import SectionPlayground from './sections/text-input/SectionPlayground';
 import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE, PKG_JSON, INPUTS } from './const/storyConst';
 
 const StoryTextarea = (props) => {
     const baseCls = genSBBaseCls('textarea');

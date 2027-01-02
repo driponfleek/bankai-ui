@@ -5,12 +5,15 @@ import {
     selectArg,
     funcArg,
 } from '@driponfleek/bankai-lib-storybook';
+
+// Constants
+import { TABS_PROPS } from '../const/propsConst';
+
 import {
     contextClsArgType,
     contextClsArg,
     variantArgType,
 } from '../../../../args/sharedArgs';
-import { TABS_PROPS } from '../const/propsConst';
 
 const { OVERLINE_SEGMENTED } = VARIANTS;
 

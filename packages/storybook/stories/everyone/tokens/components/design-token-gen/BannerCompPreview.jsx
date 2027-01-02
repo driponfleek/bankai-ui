@@ -93,6 +93,7 @@ const BannerCompPreview = (props) => {
                 variant ? `${variantLowercase}-` : ''
             }preview`}
         >
+            {/* eslint-disable-next-line react-hooks/static-components -- Removed with the old generators in chore/remove-old-generators */}
             <Comp
                 renderIcon={Icon}
                 title="Banner Title"
