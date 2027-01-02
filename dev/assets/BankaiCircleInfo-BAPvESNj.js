@@ -1,0 +1,1 @@
+import{j as r}from"./iframe-Bwtjv6M8.js";import{h as t,c,b as i}from"./shared-Cabq7_zr.js";const m=s=>{const{contextCls:a,className:e,...o}=s;return r.jsx(t,{...o,className:c(`${i}-circle-info`,e,a)})};export{m as B};
