@@ -1,0 +1,1 @@
+import{j as o}from"./iframe-Bwtjv6M8.js";import{u as l,c as r,b as c}from"./shared-Cabq7_zr.js";const i=s=>{const{contextCls:t,className:a,...e}=s;return o.jsx(l,{...e,className:r(`${c}-color-palette`,a,t)})};export{i as B};

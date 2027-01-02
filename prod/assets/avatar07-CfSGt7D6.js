@@ -1,1 +1,0 @@
-import{g as t}from"./localeUtils-PZVZPrCc.js";import{a}from"./storiesConfigUtils-0SyPNVZ8.js";const o="0.1.0",s={version:o},n=a(t("stories.components.avatars.categoryTitle")),c=s,m=""+new URL("avatar07-BVXuzJkK.jpg",import.meta.url).href;export{c as P,n as S,m as a};
