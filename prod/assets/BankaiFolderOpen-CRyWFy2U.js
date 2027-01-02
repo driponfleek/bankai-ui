@@ -1,0 +1,1 @@
+import{j as r}from"./iframe-CcwNy2Ba.js";import{s as t,c as l,b as n}from"./shared-CAJ-J8MU.js";const p=s=>{const{contextCls:e,className:a,...o}=s;return r.jsx(t,{...o,className:l(`${n}-folder-open`,a,e)})};export{p as B};

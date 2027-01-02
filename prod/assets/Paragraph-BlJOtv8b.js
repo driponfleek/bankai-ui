@@ -1,1 +1,0 @@
-import{j as o}from"./iframe-DLH6ueBt.js";import{c as e}from"./localeUtils-Ckyxr8H7.js";const m=s=>{const{contextCls:a,children:r,...t}=s;return o.jsx("p",{...t,className:e("bankai-paragraph",a),children:r})};export{m as P};
