@@ -61,6 +61,7 @@ const Accordion = (props) => {
     const [uncontrolledExpandedIds, setUncontrolledExpandedIds] =
         useState(defaultExpandedIds);
     const [focusedId, setFocusedId] = useState();
+    const [correction, setCorrection] = useState();
     const requestedIds = isControlled
         ? controlledExpandedIds
         : uncontrolledExpandedIds;
@@ -94,18 +95,36 @@ const Accordion = (props) => {
     });
     const expandedIdsKey = getIdsKey(expandedIds);
     const requestedIdsKey = getIdsKey(requestedIds);
+    const isNewCorrection =
+        expandedIdsKey !== requestedIdsKey &&
+        (!isControlled ||
+            correction?.fromKey !== requestedIdsKey ||
+            correction?.toKey !== expandedIdsKey);
+
+    // Corrected during render; the effect below only reports it
+    if (isNewCorrection) {
+        setCorrection({
+            fromKey: requestedIdsKey,
+            toKey: expandedIdsKey,
+            warnings: getExpansionWarnings(requestedIds, expandedIds, {
+                isMultiExpand,
+                itemIds,
+            }),
+        });
+
+        if (!isControlled) {
+            setUncontrolledExpandedIds(expandedIds);
+        }
+    }
+
     const lockedId = getLockedId(itemIds, expandedIds, shouldKeepOneExpanded);
     const triggerRefs = useRef(new Map());
     const callbacksRef = useRef({});
     // Joined so the warning effect only re-runs when the warnings change
-    const warningsKey = [
-        ...getAccordionWarnings(itemIds, { missingIdCount, unknownCount }),
-        ...getExpansionWarnings(requestedIds, expandedIds, {
-            isMultiExpand,
-            shouldKeepOneExpanded,
-            itemIds,
-        }),
-    ].join('\n');
+    const warningsKey = getAccordionWarnings(itemIds, {
+        missingIdCount,
+        unknownCount,
+    }).join('\n');
 
     useEffect(() => {
         callbacksRef.current = { onChange, onItemIdsChange };
@@ -122,20 +141,18 @@ const Accordion = (props) => {
     }, [itemIdsKey]);
 
     useEffect(() => {
-        if (expandedIdsKey === requestedIdsKey) {
+        if (!correction) {
             return;
         }
 
-        const nextIds = getIdsFromKey(expandedIdsKey);
-
-        if (!isControlled) {
-            setUncontrolledExpandedIds(nextIds);
-        }
-
+        correction.warnings.forEach(warn);
         callbacksRef.current.onChange(
-            getChange(getIdsFromKey(requestedIdsKey), nextIds),
+            getChange(
+                getIdsFromKey(correction.fromKey),
+                getIdsFromKey(correction.toKey),
+            ),
         );
-    }, [expandedIdsKey, requestedIdsKey, isControlled]);
+    }, [correction]);
 
     useEffect(() => {
         if (focusId === undefined) {
@@ -147,9 +164,8 @@ const Accordion = (props) => {
         if (!activeElement || activeElement === document.body) {
             triggerRefs.current.get(focusId)?.focus();
         }
-
-        setItemsState((prevState) => ({ ...prevState, focusId: undefined }));
-    }, [focusId]);
+        // itemIdsKey re-runs it for each removal, even when focusId is the same
+    }, [focusId, itemIdsKey]);
 
     const toggle = (itemId) => {
         if (itemId === lockedId) {

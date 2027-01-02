@@ -17,11 +17,11 @@ import {
 import { Paragraph } from '@driponfleek/bankai-ui-typography';
 import { BannerInfo, genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import { isValidHexColor } from '@driponfleek/bankai-lib-color-utils';
+import ColorSuggestions from './ColorSuggestions';
+import ColorPickerField from '../../../../sb-components/form-elements/ColorPickerField';
 import useThemeBuilder from '../../hooks/useThemeBuilder';
 import useFindColorsPalette from '../../hooks/useFindColorsPalette';
 import { findColorsReducer, initialState } from './state/findColorsReducer';
-import ColorSuggestions from './ColorSuggestions';
-import ColorPickerField from '../../../../sb-components/form-elements/ColorPickerField';
 
 // Utils
 import { getLocale } from '../../../../utils/localeUtils';
@@ -41,7 +41,7 @@ import {
     SPREAD_LIMITS,
     SUGGESTION_GROUPS,
 } from '../../const/themeBuilderConst';
-import { THEME_BUILDER_ACTIONS } from '../../state/themeBuilderActionTypes';
+import { THEME_BUILDER_ACTIONS } from '../../const/themeBuilderActionTypesConst';
 
 // Styles
 import './styles/find-colors.scss';

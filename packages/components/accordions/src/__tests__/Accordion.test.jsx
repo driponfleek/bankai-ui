@@ -191,7 +191,7 @@ describe('<Accordion />', () => {
             expect(getTrigger('two')).toHaveAttribute('aria-disabled', 'true');
         });
 
-        it('should expand the first item and warn when none is expanded', () => {
+        it('should expand the first item without a warning when none is expanded', () => {
             const onChange = jest.fn();
 
             render(
@@ -206,9 +206,7 @@ describe('<Accordion />', () => {
                 isExpanded: true,
                 expandedIds: ['one'],
             });
-            expect(warnSpy).toHaveBeenCalledWith(
-                expect.stringContaining('shouldKeepOneExpanded'),
-            );
+            expect(warnSpy).not.toHaveBeenCalled();
         });
     });
 
@@ -318,6 +316,20 @@ describe('<Accordion />', () => {
 
             await user.click(getTrigger('Remove three'));
             expect(getTrigger('one')).toHaveFocus();
+        });
+
+        it('should move focus again when a later removal focuses the same trigger', async () => {
+            const { user } = render(
+                <RemovableAccordion
+                    initialIds={['one', 'two', 'three', 'four']}
+                />,
+            );
+
+            await user.click(getTrigger('Remove three'));
+            expect(getTrigger('four')).toHaveFocus();
+
+            await user.click(getTrigger('Remove two'));
+            expect(getTrigger('four')).toHaveFocus();
         });
 
         it('should drop a removed item from the expanded IDs', async () => {

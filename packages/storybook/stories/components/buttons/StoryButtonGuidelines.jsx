@@ -1,5 +1,4 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { BTNS_STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 import SectionIntro from './sections/button-guidelines/SectionIntro';
 import SectionAccessibility from './sections/button-guidelines/SectionAccessibility';
 // import SectionImplementation from './sections/button/SectionImplementation';
@@ -13,6 +12,9 @@ import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { BTNS_STORY_SUB_TITLE, PKG_JSON } from './const/storyConst';
 
 // TODO: Need to provide guidance on:
 // - Icon Placement

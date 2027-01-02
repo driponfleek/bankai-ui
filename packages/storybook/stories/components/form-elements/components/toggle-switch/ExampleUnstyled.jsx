@@ -13,8 +13,8 @@ const ExampleUnstyled = () => {
             <SectionTitle headingLvl={3}>Unstyled</SectionTitle>
             <Paragraph>
                 ToggleSwitch on its own ships no styles: a native checkbox with
-                role="switch" and empty track, thumb and content elements to
-                style yourself.
+                role=&quot;switch&quot; and empty track, thumb and content
+                elements to style yourself.
             </Paragraph>
             <ComponentPreviewWithCodeBlock
                 codeString={CODE_STR_UNSTYLED}

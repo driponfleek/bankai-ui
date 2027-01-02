@@ -1,5 +1,7 @@
-import { SEED_KEYS, SEED_LINKS } from '../const/themeBuilderConst';
 import { THEME_BUILDER_INITIAL_STATE } from '../state/themeBuilderInitialState';
+
+// Constants
+import { SEED_KEYS, SEED_LINKS } from '../const/themeBuilderConst';
 
 /**
  * Gets a seed's color, following "same as" links.

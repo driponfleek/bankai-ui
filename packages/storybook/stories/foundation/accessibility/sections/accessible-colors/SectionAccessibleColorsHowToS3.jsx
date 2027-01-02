@@ -11,12 +11,12 @@ import {
     ColorSwatch,
 } from '@driponfleek/bankai-lib-storybook';
 
-// Const
-import { getStep3Data } from '../../utils/guideUtils';
-import { TEXT_COLOR_NAME } from '../../const/guideConst';
-
 // Utils
+import { getStep3Data } from '../../utils/guideUtils';
 import { getLocale } from '../../../../../utils/localeUtils';
+
+// Constants
+import { TEXT_COLOR_NAME } from '../../const/guideConst';
 
 /**
  * @param {Object} props

@@ -1,10 +1,37 @@
 import {
+    Banner,
+    BannerAffirmative,
+    BannerCautionary,
+    BannerDanger,
+    BannerInfo,
+} from '@driponfleek/bankai-ui-callouts';
+import {
+    BankaiCloud,
+    BankaiCircleCheck,
+    BankaiCircleInfo,
+    BankaiTriangleAlert,
+} from '@driponfleek/bankai-ui-icons';
+import {
     StorySection,
     ComponentPreview,
 } from '@driponfleek/bankai-lib-storybook';
 
-// Utils
-import { getIcon, getBannerStoryPlaygroundComp } from '../../utils/storyUtils';
+// Constants
+import { CALLOUT_VARIANTS } from '../../const/storyConst';
+
+const { AFFIRMATIVE, CAUTIONARY, DANGER, INFO } = CALLOUT_VARIANTS;
+const VARIANT_COMPS = {
+    [AFFIRMATIVE]: BannerAffirmative,
+    [CAUTIONARY]: BannerCautionary,
+    [DANGER]: BannerDanger,
+    [INFO]: BannerInfo,
+};
+const VARIANT_ICONS = {
+    [AFFIRMATIVE]: BankaiCircleCheck,
+    [CAUTIONARY]: BankaiTriangleAlert,
+    [DANGER]: BankaiTriangleAlert,
+    [INFO]: BankaiCircleInfo,
+};
 
 /**
  * @param {Object} props
@@ -12,8 +39,8 @@ import { getIcon, getBannerStoryPlaygroundComp } from '../../utils/storyUtils';
  */
 const SectionPlayground = (props) => {
     const { variant, ...rest } = props;
-    const Banner = getBannerStoryPlaygroundComp(variant);
-    const Icon = getIcon(variant);
+    const BannerComp = VARIANT_COMPS[variant] ?? Banner;
+    const Icon = VARIANT_ICONS[variant] ?? BankaiCloud;
     const renderIcon = (iconProps) => <Icon {...iconProps} />;
     const compProps = {
         ...rest,
@@ -23,7 +50,7 @@ const SectionPlayground = (props) => {
     return (
         <StorySection>
             <ComponentPreview shouldCheckA11Y>
-                <Banner {...compProps} />
+                <BannerComp {...compProps} />
             </ComponentPreview>
         </StorySection>
     );

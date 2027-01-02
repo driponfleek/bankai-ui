@@ -13,6 +13,7 @@ import {
     getIsTabEnabled,
     getModCls,
     getTabs,
+    getRequestedTabWarnings,
     getTabsWarnings,
     getTargetIndex,
     resolveActiveTabId,
@@ -86,24 +87,49 @@ const Tabs = (props) => {
         useState(defaultActiveTabId);
     const [focusedTabId, setFocusedTabId] = useState();
     const [pendingRemoval, setPendingRemoval] = useState();
+    const [correction, setCorrection] = useState();
     const requestedTabId = isControlled
         ? controlledActiveTabId
         : uncontrolledActiveTabId;
+    // Only while the removed tab is still the requested one
+    const isRemovingActiveTab =
+        !!pendingRemoval && requestedTabId === pendingRemoval.removedTabId;
     const activeTabId = resolveActiveTabId(
         tabs,
         requestedTabId,
-        pendingRemoval?.focusTabId,
+        isRemovingActiveTab ? pendingRemoval.focusTabId : undefined,
     );
+
+    const isNewCorrection =
+        activeTabId !== undefined &&
+        activeTabId !== requestedTabId &&
+        (!isControlled ||
+            correction?.fromTabId !== requestedTabId ||
+            correction?.toTabId !== activeTabId);
+
+    // Corrected during render; the effect below only reports it
+    if (isNewCorrection) {
+        setCorrection({
+            fromTabId: requestedTabId,
+            toTabId: activeTabId,
+            shouldReportChange: isControlled,
+            warnings: getRequestedTabWarnings(tabs, requestedTabId),
+        });
+
+        if (!isControlled) {
+            setUncontrolledActiveTabId(activeTabId);
+        }
+    }
+
     const hasFocusedTab = tabs.some((tab) => tab.id === focusedTabId);
     const rovingTabId = hasFocusedTab
         ? focusedTabId
         : activeTabId ?? tabs[0]?.id;
-    const tabRefs = useRef(new Map());
     const listRef = useRef();
     const callbacksRef = useRef({});
     const prevActiveTabIdRef = useRef();
     // Joined so the warning effect only re-runs when the warnings change
-    const warningsKey = getTabsWarnings(tabs, requestedTabId, {
+    const warningsKey = getTabsWarnings(tabs, {
         missingIdCount,
         unknownCount,
     }).join('\n');
@@ -126,16 +152,16 @@ const Tabs = (props) => {
     }, [warningsKey]);
 
     useEffect(() => {
-        if (activeTabId === undefined || activeTabId === requestedTabId) {
+        if (!correction) {
             return;
         }
 
-        if (isControlled) {
-            callbacksRef.current.onChange(activeTabId);
-        } else {
-            setUncontrolledActiveTabId(activeTabId);
+        correction.warnings.forEach(warn);
+
+        if (correction.shouldReportChange) {
+            callbacksRef.current.onChange(correction.toTabId);
         }
-    }, [activeTabId, requestedTabId, isControlled]);
+    }, [correction]);
 
     useEffect(() => {
         const prevActiveTabId = prevActiveTabIdRef.current;
@@ -160,12 +186,13 @@ const Tabs = (props) => {
             return;
         }
 
-        tabRefs.current.get(pendingRemoval.focusTabId)?.focus();
-        setPendingRemoval();
-    }, [pendingRemoval, isPendingRemovalDone]);
+        const { tabDomId } = getDomIds(prefix, pendingRemoval.focusTabId);
+
+        document.getElementById(tabDomId)?.focus();
+    }, [pendingRemoval, isPendingRemovalDone, prefix]);
 
     const focusTab = (tabId) => {
-        tabRefs.current.get(tabId)?.focus();
+        document.getElementById(getDomIds(prefix, tabId).tabDomId)?.focus();
     };
 
     const requestActivate = (tabId) => {
@@ -291,13 +318,6 @@ const Tabs = (props) => {
                         'aria-controls': panelDomId,
                         'aria-disabled': isDisabled || undefined,
                         tabIndex: tabId === rovingTabId ? 0 : -1,
-                        ref: (node) => {
-                            if (node) {
-                                tabRefs.current.set(tabId, node);
-                            } else {
-                                tabRefs.current.delete(tabId);
-                            }
-                        },
                     },
                     tab,
                 )}

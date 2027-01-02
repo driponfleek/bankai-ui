@@ -1,3 +1,6 @@
+import { THEME_BUILDER_INITIAL_STATE } from '../../state/themeBuilderInitialState';
+
+// Utils
 import {
     genAutoMappedSeeds,
     getAutoMapText,
@@ -8,7 +11,7 @@ import {
     getSeedCounts,
     getSeedFieldKeys,
 } from '../seedsUtils';
-import { THEME_BUILDER_INITIAL_STATE } from '../../state/themeBuilderInitialState';
+
 import {
     mockAdjustedHex,
     mockAdjustedState,

@@ -2,8 +2,10 @@ import {
     CORE_COLOR_NEUTRAL_SEED,
     SEMANTIC_COLOR_TOKEN_NAMES,
 } from '@driponfleek/bankai-lib-theme-utils';
-import { SEED_KEYS } from '../const/themeBuilderConst';
 import { THEME_BUILDER_INITIAL_STATE } from '../state/themeBuilderInitialState';
+
+// Constants
+import { SEED_KEYS } from '../const/themeBuilderConst';
 
 const {
     SEMANTIC_COLOR_BRAND,

@@ -129,7 +129,6 @@ export const warn = (message) => {
 
 export const getTabsWarnings = (
     tabs,
-    requestedId,
     { missingIdCount = 0, unknownCount = 0 } = {},
 ) => {
     const warnings = [];
@@ -160,15 +159,25 @@ export const getTabsWarnings = (
         warnings.push(
             'Every tab is disabled, so no panel can be shown. Render something other than Tabs when there is nothing to show.',
         );
-    } else if (
-        requestedId !== undefined &&
-        ids.includes(requestedId) &&
-        !getIsTabEnabled(tabs, requestedId)
-    ) {
-        warnings.push(
-            `Tab "${requestedId}" is disabled and can't be the active tab. The first enabled tab is shown instead.`,
-        );
     }
 
     return warnings;
+};
+
+/**
+ * Gets the warning for a requested tab that had to be replaced because it's disabled.
+ * @param {Array} tabs - The tabs
+ * @param {string} [requestedId] - ID of the requested active tab
+ * @returns {Array<string>} The warning, or an empty array
+ */
+export const getRequestedTabWarnings = (tabs, requestedId) => {
+    const isDisabledTab =
+        tabs.some((tab) => tab.id === requestedId) &&
+        !getIsTabEnabled(tabs, requestedId);
+
+    return isDisabledTab
+        ? [
+              `Tab "${requestedId}" is disabled and can't be the active tab. The first enabled tab is shown instead.`,
+          ]
+        : [];
 };

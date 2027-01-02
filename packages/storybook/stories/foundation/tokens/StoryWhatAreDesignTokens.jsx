@@ -1,5 +1,4 @@
 import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
-import { STORY_SUB_TITLE } from './const/storyConst';
 import SectionIntro from './sections/what-are-design-tokens/SectionIntro';
 import SectionBridgeTheGap from './sections/what-are-design-tokens/SectionBridgeTheGap';
 import SectionDesignTokenLifecycle from './sections/what-are-design-tokens/SectionDesignTokenLifecycle';
@@ -8,6 +7,9 @@ import StoryLayout from '../../../sb-components/layout/StoryLayout';
 
 // Utils
 import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
+import { STORY_SUB_TITLE } from './const/storyConst';
 
 const StoryWhatAreDesignTokens = () => {
     const baseCls = genSBBaseCls('what-are-design-tokens');

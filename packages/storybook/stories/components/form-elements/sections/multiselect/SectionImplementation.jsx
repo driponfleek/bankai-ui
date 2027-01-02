@@ -1,9 +1,10 @@
 import { StorySection, SectionTitle } from '@driponfleek/bankai-lib-storybook';
 import CompImportAndUsage from '../../../../../sb-components/docblocks/CompImportAndUsage';
-import menuMocks from '../../mocks/menuMocks';
 
 // Utils
 import { getLocale } from '../../../../../utils/localeUtils';
+
+import menuMocks from '../../mocks/menuMocks';
 
 const SectionImplementation = () => {
     const menuOpsStr = JSON.stringify(

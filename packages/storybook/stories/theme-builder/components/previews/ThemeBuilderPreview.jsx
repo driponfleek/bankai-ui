@@ -1,4 +1,6 @@
 import { useId } from 'react';
+import { Heading } from '@driponfleek/bankai-ui-typography';
+import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 import AccordionsPreview from './AccordionsPreview';
 import AvatarsPreview from './AvatarsPreview';
 import BadgesPreview from './BadgesPreview';
@@ -10,8 +12,6 @@ import LoadingPreview from './LoadingPreview';
 import TabsPreview from './TabsPreview';
 import TooltipsPreview from './TooltipsPreview';
 import TypographyPreview from './TypographyPreview';
-import { Heading, Paragraph } from '@driponfleek/bankai-ui-typography';
-import { genSBBaseCls } from '@driponfleek/bankai-lib-storybook';
 
 // Utils
 import { getLocale } from '../../../../utils/localeUtils';

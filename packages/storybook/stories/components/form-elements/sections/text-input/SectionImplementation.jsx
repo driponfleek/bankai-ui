@@ -18,8 +18,10 @@ const SectionImplementation = (props) => {
     switch (compName) {
         case INPUTS.PROTECTED:
             comp = 'ProtectedInput';
+            break;
         case INPUTS.TEXTAREA:
             comp = 'Textarea';
+            break;
         default:
             comp = 'TextInput';
     }

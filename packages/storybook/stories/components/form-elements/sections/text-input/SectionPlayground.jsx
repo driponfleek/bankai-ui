@@ -1,9 +1,20 @@
 import {
+    TextInput,
+    Textarea,
+    ProtectedInput,
+} from '@driponfleek/bankai-ui-form-elements';
+import {
     StorySection,
     ComponentPreview,
 } from '@driponfleek/bankai-lib-storybook';
 
-import { getInputGuidePlaygroundComp } from '../../utils/inputGuideUtils';
+// Constants
+import { INPUTS } from '../../const/storyConst';
+
+const INPUT_COMPS = {
+    [INPUTS.PROTECTED]: ProtectedInput,
+    [INPUTS.TEXTAREA]: Textarea,
+};
 
 /**
  * @param {Object} props
@@ -11,12 +22,12 @@ import { getInputGuidePlaygroundComp } from '../../utils/inputGuideUtils';
  */
 const SectionPlayground = (props) => {
     const { compName, ...rest } = props;
-    const Comp = getInputGuidePlaygroundComp(compName);
+    const InputComp = INPUT_COMPS[compName] ?? TextInput;
 
     return (
         <StorySection>
             <ComponentPreview shouldCheckA11Y>
-                <Comp {...rest} />
+                <InputComp {...rest} />
             </ComponentPreview>
         </StorySection>
     );

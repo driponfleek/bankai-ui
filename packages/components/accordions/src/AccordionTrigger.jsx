@@ -53,10 +53,14 @@ const AccordionTrigger = (props) => {
         onClick(evt);
     };
 
+    const handleRef = (node) => {
+        registerTrigger(id, node);
+    };
+
     const button = (
         <button
             {...rest}
-            ref={(node) => registerTrigger(id, node)}
+            ref={handleRef}
             type="button"
             id={triggerDomId}
             className={cx(baseCls, modCls, contextCls)}
@@ -66,7 +70,7 @@ const AccordionTrigger = (props) => {
             onClick={handleClick}
         >
             <span className={`${baseCls}__text`}>{label}</span>
-            {icon !== undefined && icon !== null && (
+            {!!icon && (
                 <span className={`${baseCls}__icon-container`} aria-hidden>
                     {icon}
                 </span>

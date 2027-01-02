@@ -1,7 +1,10 @@
 import themeBuilderReducer from '../themeBuilderReducer';
-import { THEME_BUILDER_ACTIONS } from '../themeBuilderActionTypes';
 import { THEME_BUILDER_INITIAL_STATE } from '../themeBuilderInitialState';
+
+// Constants
+import { THEME_BUILDER_ACTIONS } from '../../const/themeBuilderActionTypesConst';
 import { CUT_SHAPES, STYLE_FAMILIES } from '../../const/themeBuilderConst';
+
 import {
     mockAdjustedHex,
     mockAdjustedState,

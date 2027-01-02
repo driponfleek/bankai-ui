@@ -13,6 +13,12 @@ import BannerCompPreview from './components/design-token-gen/BannerCompPreview';
 import ButtonCompPreview from './components/design-token-gen/ButtonCompPreview';
 import CalloutCompPreview from './components/design-token-gen/CalloutCompPreview';
 import LinkCompPreview from './components/design-token-gen/LinkCompPreview';
+import SectionForm from './sections/design-token-generator/SectionForm';
+import SectionTokens from './sections/design-token-generator/SectionTokens';
+import SectionButtonTokens from './sections/design-token-generator/SectionButtonTokens';
+import StoryLayout from '../../../sb-components/layout/StoryLayout';
+
+// Utils
 import {
     genTokens,
     getMode,
@@ -20,18 +26,14 @@ import {
     getSeedChangeUpdates,
     getTokensByCategory,
 } from './utils/designTokenGenStoryUtils';
+import { getLocale } from '../../../utils/localeUtils';
+
+// Constants
 import { STORY_SUB_TITLE } from './const/storyConst';
 import {
     FIELD_IDS_TO_VALUE_DEFAULTS as DEFAULTS,
     FIELD_IDS,
 } from './const/designTokenGenConst';
-import SectionForm from './sections/design-token-generator/SectionForm';
-import SectionTokens from './sections/design-token-generator/SectionTokens';
-import SectionButtonTokens from './sections/design-token-generator/SectionButtonTokens';
-import StoryLayout from '../../../sb-components/layout/StoryLayout';
-
-// Utils
-import { getLocale } from '../../../utils/localeUtils';
 
 // Styles
 import './styles/story-design-token-gen.scss';

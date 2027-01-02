@@ -8,6 +8,8 @@ import globals from 'globals';
 import jsLintConfig from './jsLintConfig.js';
 
 const reactLintConfig = [
+    // Flat config only lints .js, .mjs and .cjs unless an entry names other extensions
+    { files: ['**/*.jsx'] },
     ...jsLintConfig,
     {
         plugins: {
@@ -37,6 +39,15 @@ const reactLintConfig = [
             'react-hooks/exhaustive-deps': 2,
             ...jsxA11yPlugin.flatConfigs.recommended.rules,
             ...prettierConfig.rules,
+            'no-restricted-syntax': [
+                2,
+                {
+                    selector:
+                        'JSXAttribute > JSXExpressionContainer > :matches(ArrowFunctionExpression, FunctionExpression)',
+                    message:
+                        'Define the handler in the component body and pass it by name.',
+                },
+            ],
             'class-methods-use-this': [
                 2,
                 {
@@ -61,9 +72,7 @@ const reactLintConfig = [
                         'external',
                         'builtin',
                         'internal',
-                        'sibling',
-                        'parent',
-                        'index',
+                        ['sibling', 'parent', 'index'],
                         'object',
                     ],
                     pathGroups: [
@@ -93,42 +102,49 @@ const reactLintConfig = [
                             pattern: '*',
                             position: 'before',
                         },
+                        // Relative imports are matched by file name (matchBase), so the depth of the path doesn't matter.
+                        // Anything that matches none of these sits between Constants and Styles.
+                        // Styles
                         {
-                            group: 'internal',
-                            pattern: '**/components/**',
+                            group: 'index',
+                            pattern: '*.{scss,css}',
+                            patternOptions: { matchBase: true },
                             position: 'after',
                         },
+                        // Components
                         {
-                            group: 'internal',
-                            pattern: '**/services/**',
-                            position: 'after',
+                            group: 'index',
+                            pattern: '[A-Z]*',
+                            patternOptions: { matchBase: true },
+                            position: 'before',
                         },
+                        // Hooks
                         {
-                            group: 'internal',
-                            pattern: '**/utils/**',
-                            position: 'after',
+                            group: 'index',
+                            pattern: 'use[A-Z]*',
+                            patternOptions: { matchBase: true },
+                            position: 'before',
                         },
+                        // State
                         {
-                            group: 'internal',
-                            pattern: '**/const/**',
-                            position: 'after',
+                            group: 'index',
+                            pattern: '*{Reducer,InitialState}',
+                            patternOptions: { matchBase: true },
+                            position: 'before',
                         },
+                        // Utils
                         {
-                            group: 'internal',
-                            pattern: '**/media/**',
-                            position: 'after',
+                            group: 'index',
+                            pattern: '*{Util,Utils}',
+                            patternOptions: { matchBase: true },
+                            position: 'before',
                         },
+                        // Constants
                         {
-                            group: 'unknown',
-                            pattern: '**/*.scss',
-                            patternOptions: { dot: true },
-                            position: 'after',
-                        },
-                        {
-                            group: 'unknown',
-                            pattern: '**/*.css',
-                            patternOptions: { dot: true },
-                            position: 'after',
+                            group: 'index',
+                            pattern: '*Const',
+                            patternOptions: { matchBase: true },
+                            position: 'before',
                         },
                     ],
                     pathGroupsExcludedImportTypes: ['react'],
@@ -175,7 +191,14 @@ const reactLintConfig = [
             'react/jsx-filename-extension': [2, { extensions: ['.jsx'] }],
             'react/jsx-fragments': 0,
             'react/jsx-handler-names': 2,
-            'react/jsx-no-bind': 2,
+            'react/jsx-no-bind': [
+                2,
+                {
+                    allowArrowFunctions: true,
+                    allowFunctions: true,
+                    allowBind: false,
+                },
+            ],
             'react/jsx-no-script-url': 2,
             'react/jsx-no-target-blank': 0,
             'react/jsx-no-useless-fragment': 2,

@@ -7,9 +7,10 @@ import {
 } from '@driponfleek/bankai-lib-storybook';
 
 // Utils
-import iconData from './data/iconsData';
 import { getLocale } from '../../../utils/localeUtils';
 import { getComponentsTitle } from '../../../utils/storiesConfigUtils';
+
+import iconData from './data/iconsData';
 
 // Data
 
